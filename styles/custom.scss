@@ -125,3 +125,8 @@ main svg .edgeLabel, main svg .edgeLabel p, main svg .edgeLabel span, main svg .
 main .enseignant h2 { margin-top: 0; border-bottom: 0; padding-bottom: 0; margin-bottom: .2rem; }
 .enseignant .fonction { color: var(--c-doux); font-weight: 600; }
 @media (max-width: 767px) { .enseignant { grid-template-columns: 1fr; gap: 1.2rem; } .enseignant img { max-width: 260px; } }
+.contacts ul { list-style: none; padding-left: 0; }
+.contacts li { margin-bottom: .55rem; }
+.contacts li, .contacts li p { display: flex; align-items: center; gap: .75rem; margin-top: 0; }
+.contacts .bi { color: var(--c-titre); font-size: 1.25rem; line-height: 1; }
+.contacts a { overflow-wrap: anywhere; }

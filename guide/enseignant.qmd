@@ -25,12 +25,14 @@ Depuis mars 2025, il s'investit également dans l'initiation des jeunes à l'int
 
 ## Contact
 
-| | |
-|:--|:--|
-| **UCB** | [katembo.muhasa@ucbukavu.ac.cd](mailto:katembo.muhasa@ucbukavu.ac.cd) |
-| **Gmail** | [ernestmuhasa@gmail.com](mailto:ernestmuhasa@gmail.com) |
-| **AIMS** | [ernest.muhasa@aims-cameroon.org](mailto:ernest.muhasa@aims-cameroon.org) |
-| **LinkedIn** | [Ernest Katembo Muhasa](https://www.linkedin.com/in/ernest-katembo-muhasa-a0bab0271/) |
+::: {.contacts}
+
+- []{.bi .bi-envelope-fill role="img" aria-label="E-mail"} [katembo.muhasa@ucbukavu.ac.cd](mailto:katembo.muhasa@ucbukavu.ac.cd)
+- []{.bi .bi-envelope-fill role="img" aria-label="E-mail"} [ernestmuhasa@gmail.com](mailto:ernestmuhasa@gmail.com)
+- []{.bi .bi-envelope-fill role="img" aria-label="E-mail"} [ernest.muhasa@aims-cameroon.org](mailto:ernest.muhasa@aims-cameroon.org)
+- []{.bi .bi-linkedin role="img" aria-label="LinkedIn"} [Ernest Katembo Muhasa](https://www.linkedin.com/in/ernest-katembo-muhasa-a0bab0271/)
+
+:::
 
 ## Poser une question
 
