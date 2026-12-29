@@ -40,7 +40,7 @@ jobs:
         run: python _outils/verifier.py --site
 
       - name: Préparer la publication
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
