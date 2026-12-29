@@ -36,4 +36,4 @@ Depuis mars 2025, il s'investit également dans l'initiation des jeunes à l'int
 
 ## Poser une question
 
-Avant d'écrire, lisez la page [Demander de l'aide](aide.qmd) : elle explique comment formuler une question à laquelle on peut répondre rapidement. Les questions sur les exercices se posent de préférence pendant les travaux pratiques. Pour signaler une faute ou un lien cassé, utilisez le lien « Faire part d'un problème » présent sur chaque page.
+Avant d'écrire, lisez la page [Demander de l'aide](aide.qmd) : elle explique comment formuler une question à laquelle on peut répondre rapidement. Les questions sur les exercices se posent de préférence pendant les travaux pratiques. Vous pouvez aussi écrire à l'une des adresses ci-dessus, notamment pour signaler une faute ou un lien cassé.

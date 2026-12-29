@@ -25,8 +25,6 @@ website:
   title: "Introduction à la programmation avec Python"
   description: "Cours d'introduction à la programmation, Bac 0 Informatique, Université Catholique de Bukavu."
   site-url: https://ernestka.github.io/intro-programmation-python-ucb/
-  repo-url: https://github.com/Ernestka/intro-programmation-python-ucb
-  repo-actions: [source, issue]
   favicon: assets/favicon.svg
   page-navigation: true
   back-to-top-navigation: true
@@ -47,10 +45,6 @@ website:
         href: projets/index.qmd
       - text: "Évaluation"
         href: evaluation.qmd
-    right:
-      - icon: github
-        href: https://github.com/Ernestka/intro-programmation-python-ucb
-        aria-label: "Dépôt GitHub du cours"
   sidebar:
     style: docked
     collapse-level: 1

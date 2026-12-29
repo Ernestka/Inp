@@ -37,4 +37,4 @@ Ne donnez pas la solution. Posez plutôt des questions : « Que vaut cette varia
 
 ## Signaler une erreur dans le cours
 
-Une faute, un lien cassé, une explication obscure ? Utilisez le lien « Faire part d'un problème » présent sur chaque page. Il demande un compte GitHub. Vous pouvez aussi prévenir l'enseignant en classe.
+Une faute, un lien cassé, une explication obscure ? Prévenez l'enseignant en classe ou par e-mail : ses adresses sont sur la page [Enseignant](enseignant.qmd). Indiquez le titre de la page et la phrase concernée.
