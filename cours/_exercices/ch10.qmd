@@ -1,0 +1,89 @@
+::: {.exercice}
+#### Exercice 10.1. Nommer l'erreur [★]{.niveau}
+
+Pour chaque ligne, prévoyez le type d'exception, puis vérifiez : (a) `int("3 000")` ; (b) `[5, 6][2]` ; (c) `len(12)` ; (d) `{"a": 1}["b"]` ; (e) `total + 1` sans avoir créé `total`.
+
+[Fichier : `ch10/ex10_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.2. Conversion sûre [★]{.niveau}
+
+Écrivez `en_entier(texte, defaut=0)`, qui convertit un texte en entier et renvoie la valeur par défaut si c'est impossible.
+
+[Fichier : `ch10/ex10_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.3. Division protégée [★]{.niveau}
+
+Écrivez `diviser(a, b)`, qui renvoie `None` en cas de division par zéro.
+
+[Fichier : `ch10/ex10_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.4. Âge raisonnable [★★]{.niveau}
+
+Écrivez `verifier_age(age)`, qui renvoie l'âge s'il est compris entre 0 et 120 et lève sinon une `ValueError` avec un message en français.
+
+[Fichier : `ch10/ex10_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.5. Somme tolérante [★★]{.niveau}
+
+Écrivez `somme_valide(textes)`, qui reçoit une liste de textes et renvoie le tuple `(somme des nombres valides, liste des textes rejetés)`.
+
+[Fichier : `ch10/ex10_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.6. Un try trop large [★★]{.niveau}
+
+Cette fonction renvoie toujours `"Fichier absent"`, même quand le fichier existe. Trouvez les **deux** problèmes et corrigez-les.
+
+```python
+def premiere_ligne(nom):
+    try:
+        with open(nom, encoding="utf-8") as f:
+            return f.readlines()[0].stripp()
+    except:
+        return "Fichier absent"
+```
+
+[Fichier : `ch10/ex10_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.7. Trouver l'erreur de logique [★★]{.niveau}
+
+Aucun message ne s'affiche, mais le résultat est faux pour certaines listes. Trouvez une liste qui le montre, puis corrigez.
+
+```python
+def minimum(valeurs):
+    petit = 0
+    for v in valeurs:
+        if v < petit:
+            petit = v
+    return petit
+```
+
+[Fichier : `ch10/ex10_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 10.8. Saisie d'un choix [★★★]{.niveau}
+
+Écrivez `lire_entier(message, mini, maxi)`, qui redemande tant que la réponse n'est pas un entier compris entre `mini` et `maxi`. Utilisez-la pour lire un choix de menu entre 1 et 4.
+
+[Fichier : `ch10/ex10_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 10. Transfert entre comptes [★★★]{.niveau}
+
+`comptes` est un dictionnaire nom → solde. Écrivez `transferer(comptes, source, destination, montant)`. Elle lève `KeyError` si un compte n'existe pas et `ValueError` si le montant est incorrect ou le solde insuffisant. **Important :** en cas d'erreur, aucun solde ne doit avoir changé. Écrivez vos propres tests pour le vérifier.
+
+[Fichier : `ch10/ex10_9.py`]{.niveau}
+:::

@@ -1,0 +1,76 @@
+::: {.exercice}
+#### Exercice 7.1. Périmètre [★]{.niveau}
+
+Écrivez `perimetre(longueur, largeur)`, qui renvoie le périmètre d'un rectangle.
+
+[Fichier : `ch07/ex07_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.2. Est pair [★]{.niveau}
+
+Écrivez `est_pair(n)`, qui renvoie `True` si `n` est pair et `False` sinon. Peut-on l'écrire sans `if` ?
+
+[Fichier : `ch07/ex07_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.3. Prix avec remise [★]{.niveau}
+
+Écrivez `prix_final(prix, remise=0)`, où `remise` est un pourcentage. `prix_final(10000, 15)` vaut 8 500.
+
+[Fichier : `ch07/ex07_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.4. Du print au return [★★]{.niveau}
+
+Cette fonction affiche son résultat. Transformez-la pour qu'elle le renvoie, puis calculez la somme des factures pour 40 et 60 kWh.
+
+```python
+def facture(kwh):
+    print(2000 + 100 * kwh)
+```
+
+[Fichier : `ch07/ex07_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.5. Mention [★★]{.niveau}
+
+Écrivez `mention(moyenne)`, qui renvoie `"Échec"` en dessous de 10, `"Satisfaction"` à partir de 10, `"Distinction"` à partir de 14 et `"Grande distinction"` à partir de 16.
+
+[Fichier : `ch07/ex07_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.6. Moyenne sans les extrêmes [★★]{.niveau}
+
+Écrivez `moyenne_olympique(notes)`, qui renvoie la moyenne après avoir retiré la plus haute et la plus basse note. La liste contient au moins trois notes et ne doit pas être modifiée.
+
+[Fichier : `ch07/ex07_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.7. Convertir une durée [★★]{.niveau}
+
+Écrivez `en_hms(secondes)`, qui renvoie un tuple `(heures, minutes, secondes)`.
+
+[Fichier : `ch07/ex07_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 7.8. Nombres premiers [★★★]{.niveau}
+
+Écrivez `est_premier(n)`, puis `premiers(limite)`, qui utilise la première et renvoie la liste des nombres premiers inférieurs ou égaux à `limite`.
+
+[Fichier : `ch07/ex07_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 7. Mini-relevé bancaire [★★★]{.niveau}
+
+Un compte est représenté par la liste de ses opérations : positives pour un dépôt, négatives pour un retrait. Écrivez `solde(operations)`, `retrait_possible(operations, montant)` et `resume(operations)`, qui renvoie le tuple `(total des dépôts, total des retraits, solde)`. Le total des retraits est un nombre positif.
+
+[Fichier : `ch07/ex07_9.py`]{.niveau}
+:::

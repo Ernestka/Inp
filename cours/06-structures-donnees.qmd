@@ -1,0 +1,453 @@
+---
+title: "Chapitre 6. Structures de données"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- regrouper plusieurs valeurs dans une liste, un tuple, un ensemble ou un dictionnaire ;
+- accéder à un élément ou à une tranche d'éléments ;
+- modifier, trier et parcourir une collection ;
+- choisir la structure adaptée à un problème.
+
+**Prérequis :** boucles `for`, accumulateurs ([chapitre 5](05-boucles.qmd)).
+
+Ce chapitre est long. Prévoyez deux semaines : les listes d'abord, puis les tuples, ensembles et dictionnaires.
+:::
+
+## Introduction : ranger beaucoup de valeurs
+
+Pour stocker les notes de 45 étudiants, on ne va pas créer 45 variables `note1`, `note2`, `note3`… Impossible de les parcourir avec une boucle, et tout serait à refaire avec 46 étudiants. Une **structure de données** réunit plusieurs valeurs sous un seul nom.
+
+## Les listes
+
+Une liste est une suite **ordonnée** et **modifiable** de valeurs, écrite entre crochets.
+
+```{python}
+notes = [12, 15, 9, 17]
+villes = ["Bukavu", "Goma", "Uvira"]
+vide = []
+
+print(notes)
+print("Nombre de notes :", len(notes))
+```
+
+`len()` donne la longueur, c'est-à-dire le nombre d'éléments.
+
+### L'indexation
+
+Chaque élément possède une position, appelée **indice**. La numérotation commence à **0**. Les indices négatifs comptent à partir de la fin.
+
+| Élément | `12` | `15` | `9` | `17` |
+|:--|:-:|:-:|:-:|:-:|
+| Indice | 0 | 1 | 2 | 3 |
+| Indice négatif | -4 | -3 | -2 | -1 |
+
+```{python}
+print("Première :", notes[0])
+print("Troisième :", notes[2])
+print("Dernière :", notes[-1])
+```
+
+Demander un indice qui n'existe pas provoque une erreur :
+
+```{python}
+#| error: true
+print(notes[4])
+```
+
+Une liste de 4 éléments a des indices de 0 à 3. Le dernier indice est toujours `len(liste) - 1`.
+
+### Les tranches (*slicing*)
+
+`liste[debut:fin]` extrait une partie de la liste. Comme pour `range()`, la fin est exclue.
+
+```{python}
+jours = ["lun", "mar", "mer", "jeu", "ven", "sam"]
+print(jours[1:4])    # indices 1, 2, 3
+print(jours[:3])     # les trois premiers
+print(jours[3:])     # du quatrième à la fin
+print(jours[::2])    # un sur deux
+print(jours[::-1])   # à l'envers
+```
+
+### Modifier une liste
+
+```{python}
+notes = [12, 15, 9, 17]
+notes[2] = 11            # remplacer
+print(notes)
+
+notes.append(14)         # ajouter à la fin
+print(notes)
+
+notes.insert(0, 10)      # insérer à l'indice 0
+print(notes)
+
+notes.remove(15)         # enlever la première valeur 15
+print(notes)
+
+derniere = notes.pop()   # retirer et récupérer la dernière
+print(notes, "| retirée :", derniere)
+```
+
+### Les principales opérations
+
+| Écriture | Effet |
+|:--|:--|
+| `liste.append(x)` | ajoute `x` à la fin |
+| `liste.insert(i, x)` | insère `x` à l'indice `i` |
+| `liste.remove(x)` | enlève la première occurrence de `x` |
+| `liste.pop(i)` | retire et renvoie l'élément d'indice `i` (le dernier par défaut) |
+| `liste.sort()` | trie la liste sur place |
+| `sorted(liste)` | renvoie une **nouvelle** liste triée |
+| `liste.count(x)` | compte les occurrences de `x` |
+| `liste.index(x)` | donne l'indice de la première occurrence |
+| `x in liste` | vaut `True` si `x` est présent |
+| `sum`, `min`, `max` | somme, minimum, maximum |
+
+```{python}
+prix = [2500, 800, 1500]
+print(sorted(prix), prix)   # prix n'a pas changé
+prix.sort(reverse=True)
+print(prix)                 # prix est maintenant trié
+```
+
+::: {.callout-warning title="`sort()` ne renvoie rien"}
+`prix = prix.sort()` détruit votre liste : `sort()` modifie la liste et renvoie `None`. Écrivez `prix.sort()` seul, ou `prix = sorted(prix)`.
+:::
+
+### Parcourir une liste
+
+```{python}
+villes = ["Bukavu", "Goma", "Uvira"]
+
+for ville in villes:
+    print(ville)
+
+for i, ville in enumerate(villes, start=1):
+    print(f"{i}. {ville}")
+```
+
+La première forme suffit la plupart du temps. `enumerate()` fournit en plus un numéro.
+
+### Construire une liste avec une boucle
+
+```{python}
+notes = [12, 7, 15, 9, 17]
+reussites = []
+for note in notes:
+    if note >= 10:
+        reussites.append(note)
+print(reussites)
+```
+
+On part d'une liste vide et on ajoute. Python permet d'abréger cela par une *compréhension de liste*, `[note for note in notes if note >= 10]`. Vous la rencontrerez dans d'autres livres ; la boucle complète reste parfaitement valable.
+
+### Deux noms pour la même liste
+
+```{python}
+a = [1, 2, 3]
+b = a            # b désigne LA MÊME liste
+b.append(4)
+print("a =", a)
+
+c = a.copy()     # c est une nouvelle liste
+c.append(5)
+print("a =", a, "| c =", c)
+```
+
+`b = a` ne copie pas la liste : cela colle une seconde étiquette sur le même objet. Pour obtenir une copie indépendante, utilisez `.copy()`.
+
+## Les tuples
+
+Un tuple ressemble à une liste, mais il est **non modifiable**. On l'écrit entre parenthèses.
+
+```{python}
+date_naissance = (14, 3, 2007)
+jour, mois, annee = date_naissance   # déballage
+print(f"Né(e) en {annee}")
+```
+
+```{python}
+#| error: true
+date_naissance[2] = 2008
+```
+
+::: {.distinguer}
+**À distinguer : liste et tuple**
+
+| Liste `[ ]` | Tuple `( )` |
+|:--|:--|
+| Modifiable | Non modifiable |
+| Collection qui évolue : panier, notes, file d'attente | Groupe fixe : date, coordonnées, couple (nom, prix) |
+| Éléments souvent de même nature | La position a un sens |
+:::
+
+Un tuple à un seul élément demande une virgule : `(5,)`. Sans elle, `(5)` est le nombre 5.
+
+## Les ensembles
+
+Un ensemble (*set*) est une collection **sans doublons** et **sans ordre**.
+
+```{python}
+presences = ["Amina", "Baraka", "Amina", "Neema", "Baraka"]
+uniques = set(presences)
+print("Étudiants différents :", len(uniques))
+print(sorted(uniques))
+```
+
+Il permet aussi les opérations mathématiques sur les ensembles :
+
+```{python}
+python = {"Amina", "Baraka", "Neema"}
+reseaux = {"Neema", "Bahati"}
+
+print("Dans les deux :", python & reseaux)
+print("Au total :", sorted(python | reseaux))
+print("Python seulement :", sorted(python - reseaux))
+```
+
+Un ensemble n'a pas d'indices : `python[0]` est une erreur. Un ensemble vide s'écrit `set()`, car `{}` crée un dictionnaire vide.
+
+## Les dictionnaires
+
+Dans une liste, on retrouve une valeur par sa position. Dans un **dictionnaire**, on la retrouve par une **clé**, comme on cherche un mot dans un dictionnaire pour lire sa définition.
+
+```{python}
+prix = {"riz": 3200, "haricots": 2800, "huile": 6500}
+
+print(prix["riz"])
+prix["sucre"] = 3000      # ajouter
+prix["riz"] = 3400        # modifier
+del prix["huile"]         # supprimer
+print(prix)
+```
+
+Les clés sont uniques. Affecter une valeur à une clé existante remplace l'ancienne valeur.
+
+```{python}
+#| error: true
+print(prix["savon"])
+```
+
+Pour éviter ce `KeyError`, testez la présence de la clé ou utilisez `.get()` avec une valeur de remplacement :
+
+```{python}
+if "savon" in prix:
+    print(prix["savon"])
+else:
+    print("Article inconnu")
+
+print(prix.get("savon", 0))
+```
+
+### Parcourir un dictionnaire
+
+```{python}
+for article, montant in prix.items():
+    print(f"{article:<10} {montant:>6} FC")
+```
+
+| Écriture | Donne |
+|:--|:--|
+| `for cle in d` | les clés |
+| `d.values()` | les valeurs |
+| `d.items()` | les couples (clé, valeur) |
+
+### Compter avec un dictionnaire
+
+```{python}
+votes = ["Amina", "Baraka", "Amina", "Neema", "Amina", "Baraka"]
+resultats = {}
+for nom in votes:
+    resultats[nom] = resultats.get(nom, 0) + 1
+print(resultats)
+```
+
+À chaque vote, on lit le nombre actuel (0 si le nom est nouveau), on ajoute 1 et on range le résultat. Retenez ce modèle : il sert très souvent.
+
+## Combiner les structures
+
+Une fiche d'étudiant est un dictionnaire ; une promotion est une liste de fiches.
+
+```{python}
+promotion = [
+    {"nom": "Amina", "notes": [14, 16, 12]},
+    {"nom": "Baraka", "notes": [9, 11, 10]},
+    {"nom": "Neema", "notes": [17, 15, 18]},
+]
+
+for etudiant in promotion:
+    notes = etudiant["notes"]
+    moyenne = sum(notes) / len(notes)
+    print(f"{etudiant['nom']:<8} {moyenne:.2f}")
+```
+
+**Explication ligne par ligne**
+
+- **Lignes 1 à 5.** Une liste de trois dictionnaires. Chaque dictionnaire a deux clés, et la valeur associée à `"notes"` est elle-même une liste.
+- **Ligne 7.** `etudiant` désigne tour à tour chacune des trois fiches.
+- **Ligne 8.** On extrait la liste de notes pour alléger la suite.
+- **Ligne 9.** Somme divisée par nombre d'éléments : le calcul s'adapte à toute longueur.
+- **Ligne 10.** À l'intérieur de la f-string délimitée par `"`, on écrit la clé avec des guillemets simples.
+
+## Quelle structure choisir ?
+
+| | Liste | Tuple | Ensemble | Dictionnaire |
+|:--|:--|:--|:--|:--|
+| Écriture | `[1, 2]` | `(1, 2)` | `{1, 2}` | `{"a": 1}` |
+| Ordonné | oui | oui | non | ordre d'insertion |
+| Modifiable | oui | non | oui | oui |
+| Doublons | oui | oui | non | clés uniques |
+| Accès | indice | indice | aucun | clé |
+| Exemple | notes d'un cours | date | matricules présents | prix par article |
+
+Posez-vous ces questions dans l'ordre : ai-je besoin de retrouver une valeur à partir d'un nom ? **Dictionnaire.** Les doublons doivent-ils disparaître ? **Ensemble.** Le groupe est-il fixe ? **Tuple.** Sinon : **liste.**
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Commencer à compter à 1.** Le premier élément est `liste[0]`.
+
+**Modifier une liste pendant qu'on la parcourt.** Supprimer des éléments dans un `for` en fait sauter certains. Construisez plutôt une nouvelle liste.
+
+**Oublier `.items()`.** `for cle, valeur in prix:` échoue ou donne des résultats étranges.
+
+**Calculer la moyenne d'une liste vide.** `sum([]) / len([])` divise par zéro. Testez d'abord la longueur.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Pluviométrie
+
+Voici des hauteurs de pluie fictives, en mm, pour une semaine : `[12, 0, 5, 20, 0, 0, 8]`. Affichez le total, le maximum et le nombre de jours sans pluie.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+pluie = [12, 0, 5, 20, 0, 0, 8]
+print("Total :", sum(pluie), "mm")
+print("Maximum :", max(pluie), "mm")
+print("Jours sans pluie :", pluie.count(0))
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Facture
+
+On dispose d'un dictionnaire de prix et d'un panier (article → quantité). Calculez le total, en signalant les articles inconnus.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Parcourez le panier, pas les prix. Pour chaque article, testez sa présence dans `prix`.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+prix = {"riz": 3200, "sucre": 3000, "savon": 800}
+panier = {"riz": 2, "savon": 5, "sel": 1}
+
+total = 0
+for article, quantite in panier.items():
+    if article in prix:
+        total += prix[article] * quantite
+    else:
+        print("Article inconnu :", article)
+print("Total :", total, "FC")
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Élèves absents
+
+`inscrits` et `presents` sont deux listes de noms. Affichez les absents dans l'ordre alphabétique.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+inscrits = ["Neema", "Amina", "Bahati", "Baraka"]
+presents = ["Baraka", "Neema"]
+absents = sorted(set(inscrits) - set(presents))
+print(absents)
+```
+La différence d'ensembles évite d'écrire une boucle.
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch06.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- Une liste est ordonnée et modifiable ; ses indices vont de 0 à `len(liste) - 1`.
+- `liste[a:b]` extrait les éléments d'indices `a` à `b - 1`.
+- Un tuple est une liste figée ; un ensemble élimine les doublons.
+- Un dictionnaire associe une valeur à une clé unique ; `.get()` évite les `KeyError`.
+- `b = a` ne copie pas une liste ; `a.copy()` le fait.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Avec `L = [4, 8, 15, 16]`, que vaut `L[1:3]` ?
+
+- [ ] `[4, 8, 15]`
+- [x] `[8, 15]`
+- [ ] `[8, 15, 16]`
+
+> Oui. Indices 1 et 2 ; l'indice 3 est exclu.
+:::
+
+::: {.quiz}
+**2.** Quelle structure convient pour retrouver le numéro de téléphone d'une personne à partir de son nom ?
+
+- [ ] Une liste
+- [ ] Un ensemble
+- [x] Un dictionnaire
+
+> Oui. Le nom est la clé, le numéro est la valeur.
+:::
+
+::: {.quiz}
+**3.** Que vaut `len({3, 5, 3, 7, 5})` ?
+
+- [x] 3
+- [ ] 5
+- [ ] Une erreur se produit.
+
+> Oui. Les doublons disparaissent : il reste 3, 5 et 7.
+:::
+
+::: {.quiz}
+**4.** Après `a = [1, 2]`, `b = a`, `b.append(3)`, que contient `a` ?
+
+- [ ] `[1, 2]`
+- [x] `[1, 2, 3]`
+- [ ] `[3]`
+
+> Oui. `a` et `b` désignent la même liste.
+:::
+
+::: {.quiz}
+**5.** Que contient `x` après `x = [3, 1, 2].sort()` ?
+
+- [ ] `[1, 2, 3]`
+- [ ] `[3, 1, 2]`
+- [x] `None`
+
+> Oui. `sort()` trie sur place et ne renvoie rien. Il fallait `sorted([3, 1, 2])`.
+:::
+
+## Pour aller plus loin
+
+- [Structures de données](https://docs.python.org/fr/3/tutorial/datastructures.html), tutoriel officiel en français.
+- [Notebook 5 : structures de données](../notebooks/index.qmd).

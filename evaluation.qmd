@@ -1,0 +1,51 @@
+---
+title: "Modalités d'évaluation"
+---
+
+::: {.callout-important title="Structure pédagogique proposée"}
+Cette page présente une **recommandation de l'enseignant**, qu'il peut modifier. Elle ne constitue pas un règlement officiel de l'Université Catholique de Bukavu. Seuls les textes de l'université font foi pour les conditions de réussite, les sessions et les délibérations.
+:::
+
+## Répartition proposée
+
+| Évaluation | Part | Ce qui est vérifié |
+|:--|:-:|:--|
+| [Quiz courts](evaluations/quiz.qmd) (4) | 10 % | Lire du code, distinguer les notions |
+| Exercices hebdomadaires | 10 % | Pratique régulière |
+| [Travaux pratiques notés](evaluations/travaux-pratiques.qmd) (4) | 20 % | Écrire un programme complet |
+| [Défis individuels](evaluations/defis.qmd) (2 au choix) | 10 % | Résoudre un problème nouveau |
+| [Projet final](cours/14-projet-final.qmd) | 20 % | Concevoir, réaliser, expliquer |
+| [Examen](evaluations/examen-blanc.qmd) | 30 % | Raisonner et programmer seul |
+| **Total** | **100 %** | |
+
+## Comprendre plutôt que mémoriser
+
+Les questions demandent de prévoir, d'expliquer, de corriger ou de construire. On ne demande pas de réciter une définition. À l'examen, une feuille A4 manuscrite de syntaxe est autorisée dans cette proposition.
+
+## Exercices hebdomadaires
+
+Chaque semaine, l'étudiant remet les exercices indiqués dans le [calendrier](schedule.qmd). La correction est rapide :
+
+| Note | Signification |
+|:-:|:--|
+| 2 | Tous les exercices ont été sérieusement tentés ; la plupart fonctionnent |
+| 1 | Travail incomplet ou peu testé |
+| 0 | Non remis, ou recopié sans pouvoir être expliqué |
+
+Un exercice faux mais accompagné d'une explication du blocage compte comme sérieusement tenté.
+
+## Grille des travaux pratiques
+
+| Critère | Points sur 20 |
+|:--|:-:|
+| Le programme donne les bons résultats | 8 |
+| Cas limites et saisies incorrectes | 4 |
+| Organisation et choix des structures | 4 |
+| Lisibilité : noms, commentaires, présentation | 2 |
+| Explication orale ou écrite d'une partie du code | 2 |
+
+## Intégrité et outils d'aide
+
+Discuter d'une idée avec un camarade est encouragé. Recopier un programme ne l'est pas. Une règle simple : **après une discussion, fermez tout et réécrivez votre solution seul**.
+
+Les assistants d'intelligence artificielle peuvent expliquer un message d'erreur ou une notion. Dans cette proposition, ils ne doivent pas écrire le code d'un travail noté. Toute aide importante est signalée en tête de fichier. L'enseignant peut demander d'expliquer ou de modifier n'importe quelle ligne remise.

@@ -1,0 +1,63 @@
+---
+title: "Glossaire"
+---
+
+Le mot anglais est donné quand vous risquez de le rencontrer dans la documentation. Le dernier numéro renvoie au chapitre où la notion est introduite.
+
+| Terme | Définition | Chapitre |
+|:--|:--|:-:|
+| **Affectation** | Donner une valeur à une variable, avec `=`. | [2](../cours/02-variables-types.qmd) |
+| **Algorithme** | Méthode précise et finie pour résoudre un problème, indépendante d'un langage. | [0](../cours/00-presentation.qmd) |
+| **Argument** | Valeur transmise à une fonction lors de l'appel. | [7](../cours/07-fonctions.qmd) |
+| **Bibliothèque** | Ensemble de modules prêts à l'emploi. | [7](../cours/07-fonctions.qmd) |
+| **Booléen (`bool`)** | Type qui n'a que deux valeurs : `True` et `False`. | [2](../cours/02-variables-types.qmd) |
+| **Boucle** | Structure qui répète des instructions : `for` ou `while`. | [5](../cours/05-boucles.qmd) |
+| **Cas limite** | Donnée située à la frontière de ce qui est permis : liste vide, zéro, seuil exact. | [12](../cours/12-complexite.qmd) |
+| **Chaîne de caractères (`str`)** | Texte, écrit entre guillemets. | [1](../cours/01-premiers-pas-python.qmd) |
+| **Clé** | Dans un dictionnaire, ce qui permet de retrouver une valeur. | [6](../cours/06-structures-donnees.qmd) |
+| **Commentaire** | Texte précédé de `#`, ignoré par Python. | [1](../cours/01-premiers-pas-python.qmd) |
+| **Complexité** | Manière dont le travail augmente avec la taille des données. | [12](../cours/12-complexite.qmd) |
+| **Concaténation** | Mise bout à bout de deux textes avec `+`. | [2](../cours/02-variables-types.qmd) |
+| **Condition** | Expression qui vaut vrai ou faux et guide une décision. | [4](../cours/04-conditions.qmd) |
+| **CSV** | Format de fichier texte représentant un tableau. | [9](../cours/09-fichiers.qmd) |
+| **Débogage** | Recherche et correction des erreurs (*debugging*). | [10](../cours/10-exceptions.qmd) |
+| **Dictionnaire (`dict`)** | Collection qui associe une valeur à chaque clé. | [6](../cours/06-structures-donnees.qmd) |
+| **Docstring** | Texte de documentation placé au début d'une fonction. | [7](../cours/07-fonctions.qmd) |
+| **Ensemble (`set`)** | Collection sans doublons et sans ordre. | [6](../cours/06-structures-donnees.qmd) |
+| **Exception** | Erreur qui survient pendant l'exécution et que l'on peut traiter. | [10](../cours/10-exceptions.qmd) |
+| **Fonction** | Bloc d'instructions nommé et réutilisable. | [7](../cours/07-fonctions.qmd) |
+| **f-string** | Texte précédé de `f` dans lequel `{...}` est remplacé par une valeur. | [3](../cours/03-entrees-sorties.qmd) |
+| **Indentation** | Décalage en début de ligne, qui délimite les blocs en Python. | [4](../cours/04-conditions.qmd) |
+| **Indice** | Position d'un élément ; le premier est 0. | [6](../cours/06-structures-donnees.qmd) |
+| **Instruction** | Ordre donné à l'ordinateur. | [0](../cours/00-presentation.qmd) |
+| **Interpréteur** | Logiciel qui lit et exécute un programme Python. | [0](../cours/00-presentation.qmd) |
+| **Itération** | Un tour de boucle. | [5](../cours/05-boucles.qmd) |
+| **Liste (`list`)** | Collection ordonnée et modifiable. | [6](../cours/06-structures-donnees.qmd) |
+| **Méthode** | Fonction attachée à une valeur, appelée avec un point : `texte.upper()`. | [8](../cours/08-chaines-caracteres.qmd) |
+| **Module** | Fichier Python dont on peut importer les fonctions. | [7](../cours/07-fonctions.qmd) |
+| **Notebook** | Document composé de cellules de texte et de code. | [1](../cours/01-premiers-pas-python.qmd) |
+| **Organigramme** | Dessin qui représente un algorithme. | [11](../cours/11-algorithmique.qmd) |
+| **Paramètre** | Nom, dans la définition d'une fonction, qui recevra un argument. | [7](../cours/07-fonctions.qmd) |
+| **Programme** | Suite d'instructions écrite dans un langage de programmation. | [0](../cours/00-presentation.qmd) |
+| **Pseudocode** | Description d'un algorithme en français structuré. | [11](../cours/11-algorithmique.qmd) |
+| **Script** | Fichier `.py` exécuté en entier. | [1](../cours/01-premiers-pas-python.qmd) |
+| **Syntaxe** | Règles d'écriture d'un langage. | [1](../cours/01-premiers-pas-python.qmd) |
+| **Traceback** | Message détaillé affiché lors d'une exception. | [10](../cours/10-exceptions.qmd) |
+| **Tranche (*slice*)** | Partie d'une liste ou d'un texte : `L[1:4]`. | [6](../cours/06-structures-donnees.qmd) |
+| **Tuple** | Collection ordonnée non modifiable. | [6](../cours/06-structures-donnees.qmd) |
+| **Type** | Nature d'une valeur : entier, texte, liste… | [2](../cours/02-variables-types.qmd) |
+| **Valeur** | Donnée manipulée par le programme. | [2](../cours/02-variables-types.qmd) |
+| **Variable** | Nom associé à une valeur en mémoire. | [2](../cours/02-variables-types.qmd) |
+| **Variable locale** | Variable créée dans une fonction, invisible à l'extérieur. | [7](../cours/07-fonctions.qmd) |
+
+## Sept distinctions à maîtriser
+
+| Ne pas confondre | L'essentiel | Où ? |
+|:--|:--|:-:|
+| Algorithme / programme | L'idée / sa traduction dans un langage | [0](../cours/00-presentation.qmd) |
+| Variable / valeur | Le nom / la donnée | [2](../cours/02-variables-types.qmd) |
+| Affectation `=` / comparaison `==` | Ranger / poser une question | [2](../cours/02-variables-types.qmd) |
+| `for` / `while` | Nombre de tours connu / condition | [5](../cours/05-boucles.qmd) |
+| Liste / tuple | Modifiable / figé | [6](../cours/06-structures-donnees.qmd) |
+| Paramètre / argument | Dans la définition / dans l'appel | [7](../cours/07-fonctions.qmd) |
+| `print()` / `return` | Montrer à l'utilisateur / rendre au programme | [7](../cours/07-fonctions.qmd) |

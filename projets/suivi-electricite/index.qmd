@@ -1,0 +1,82 @@
+---
+title: "Projet. Suivi de la consommation électrique"
+---
+
+**Niveau :** ★ (accessible)
+
+## Énoncé
+
+Un ménage relève son compteur à la fin de chaque mois. Écrivez un programme qui enregistre ces relevés, calcule la consommation et la facture de chaque mois, et signale les hausses inhabituelles. Le tarif est **fictif**.
+
+## Objectifs pédagogiques
+
+- Calculer des différences entre éléments voisins d'une liste.
+- Programmer un tarif par tranches.
+- Présenter un tableau aligné.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Ajouter un relevé (mois, index) | 8 |
+| 2 | Consommation de chaque mois | 8 |
+| 3 | Facture par tranches | 8 |
+| 4 | Tableau récapitulatif aligné | 6 |
+| 5 | Alerte si la consommation dépasse de 30 % celle du mois précédent | 6 |
+| 6 | Enregistrement et relecture d'un fichier CSV | 4 |
+
+### Règles à respecter
+
+- Tarif fictif : 2 000 FC de frais fixes, puis 100 FC par kWh jusqu'à 100 kWh inclus et 180 FC par kWh au-delà.
+- Un nouvel index ne peut pas être inférieur au précédent.
+- Le premier relevé sert de point de départ : il ne donne pas de consommation.
+
+## Concepts Python à mobiliser
+
+Listes de tuples, `for` avec indices, conditions, fonctions, f-strings, `csv` (chapitres 4 à 9).
+
+## Étapes de réalisation
+
+1. Écrire `facture(kwh)` et la tester aux frontières 100 et 101.
+2. Écrire `consommations(releves)`.
+3. Afficher le tableau.
+4. Ajouter la saisie et le contrôle de l'index.
+5. Ajouter l'alerte, puis le fichier.
+
+## Exemples d'entrée et de sortie
+
+Relevés : décembre 1200, janvier 1290, février 1410, mars 1500.
+
+```text
+Mois        kWh   Montant (FC)
+janvier      90          11000
+février     120          15600   hausse de 33 %
+mars         90          11000
+Total       300          37600
+```
+
+Vérification pour février : 1410 − 1290 = 120 kWh. Montant : 2 000 + 100 × 100 + 20 × 180 = 15 600 FC.
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Prévoir la consommation du mois suivant à partir de la moyenne.
+- Dessiner un graphique textuel.
+- Gérer plusieurs ménages et partager une facture commune.

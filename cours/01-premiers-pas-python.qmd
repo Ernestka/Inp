@@ -1,0 +1,319 @@
+---
+title: "Chapitre 1. Premiers pas avec Python"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- écrire et exécuter un premier programme ;
+- afficher du texte et des nombres avec `print()` ;
+- commenter votre code ;
+- lire un message d'erreur de syntaxe et corriger la ligne concernée ;
+- choisir entre un script et un notebook.
+
+**Prérequis :** avoir lu le [chapitre 0](00-presentation.qmd) et installé les outils ([guide d'installation](../installation.qmd)), ou disposer d'un accès à Google Colab.
+:::
+
+## Introduction
+
+Le premier programme que l'on écrit dans un nouveau langage affiche traditionnellement un simple message. Il ne sert à rien d'utile, sauf à une chose essentielle : vérifier que toute la chaîne fonctionne. Si le message apparaît, Python est bien installé, votre fichier est au bon endroit et vous savez l'exécuter.
+
+## Où écrire du Python ?
+
+### Le terminal interactif
+
+Ouvrez un terminal et tapez `python` (ou `python3` sous Linux et macOS). Le symbole `>>>` apparaît : Python attend une instruction et répond aussitôt.
+
+```text
+>>> 2 + 3
+5
+>>> 
+```
+
+C'est pratique pour essayer une idée, mais rien n'est enregistré. Tapez `exit()` pour quitter.
+
+### VS Code et les scripts
+
+Un **script** est un fichier texte dont le nom se termine par `.py`. Dans VS Code :
+
+1. créez un dossier `cours-python` et ouvrez-le avec *Fichier → Ouvrir le dossier* ;
+2. créez un fichier `bonjour.py` ;
+3. écrivez votre programme et enregistrez-le avec `Ctrl + S` ;
+4. cliquez sur le triangle ▷ en haut à droite pour l'exécuter.
+
+On peut aussi l'exécuter depuis le terminal, en se plaçant dans le bon dossier :
+
+```text
+python bonjour.py
+```
+
+### Jupyter Notebook et Google Colab
+
+Un **notebook** (fichier `.ipynb`) est composé de cellules. Certaines contiennent du texte, d'autres du code. On exécute une cellule avec `Maj + Entrée` et le résultat s'affiche juste en dessous. Google Colab offre la même chose dans un navigateur, sans installation.
+
+| | Script `.py` | Notebook `.ipynb` |
+|:--|:--|:--|
+| Exécution | Tout le fichier, de haut en bas | Cellule par cellule |
+| Point fort | Programmes complets, projets | Explorer, expliquer, prendre des notes |
+| Piège | Oublier d'enregistrer avant d'exécuter | Exécuter les cellules dans le désordre |
+
+## Le premier programme
+
+```{python}
+print("Bonjour, Bukavu !")
+```
+
+Une seule ligne, mais chaque élément compte :
+
+| Élément | Rôle |
+|:--|:--|
+| `print` | Nom d'une **fonction** : une commande déjà prête, ici « afficher » |
+| `( )` | Les parenthèses contiennent ce que l'on donne à la fonction |
+| `" "` | Les guillemets délimitent un texte |
+| `Bonjour, Bukavu !` | Le texte à afficher, reproduit tel quel |
+
+En programmation, un texte entre guillemets s'appelle une **chaîne de caractères**. Les guillemets simples `'...'` conviennent aussi, à condition d'utiliser les mêmes au début et à la fin.
+
+## La fonction `print()`
+
+Chaque appel à `print()` écrit une ligne. Les instructions s'exécutent de haut en bas.
+
+```{python}
+print("Université Catholique de Bukavu")
+print("Bac 0 Informatique")
+print("Cours : Python")
+```
+
+On peut afficher plusieurs éléments en les séparant par des virgules. Python ajoute une espace entre eux.
+
+```{python}
+print("Il y a", 45, "étudiants dans la salle")
+print("Frais de transport pour 5 jours :", 5 * 1000, "FC")
+```
+
+À la deuxième ligne, `5 * 1000` n'est pas entre guillemets : Python **calcule** le produit avant de l'afficher. Comparez :
+
+```{python}
+print("5 * 1000")
+print(5 * 1000)
+```
+
+La première ligne affiche un texte ; la seconde affiche le résultat d'un calcul.
+
+### Sauter une ligne
+
+`print()` sans rien affiche une ligne vide. À l'intérieur d'un texte, `\n` provoque un retour à la ligne.
+
+```{python}
+print("Lundi\nMardi")
+print()
+print("Mercredi")
+```
+
+### Afficher une apostrophe
+
+Le français utilise beaucoup d'apostrophes. Avec des guillemets doubles, elles ne posent aucun problème :
+
+```{python}
+print("L'étudiant de l'UCB")
+```
+
+## Les commentaires
+
+Tout ce qui suit le symbole `#` sur une ligne est ignoré par Python. C'est un **commentaire**, écrit pour les humains.
+
+```{python}
+# Calcul des frais de transport d'une semaine
+# Tarif d'exemple : 1000 FC par trajet
+print(2 * 5 * 1000)  # deux trajets par jour, cinq jours
+```
+
+Un bon commentaire explique **pourquoi** on fait quelque chose. Le commentaire `# affiche 10000` serait inutile : le code le dit déjà.
+
+## Les erreurs de syntaxe
+
+Une **erreur de syntaxe** (*SyntaxError*) signifie que Python ne parvient pas à lire votre programme, comme une phrase dont la ponctuation serait cassée. Il refuse alors d'exécuter le programme entier.
+
+```python
+print("Bonjour"
+```
+
+```{python}
+#| echo: false
+montrer_erreur('print("Bonjour"\n')
+```
+
+```python
+print("Bonjour)
+```
+
+```{python}
+#| echo: false
+montrer_erreur('print("Bonjour)\n')
+```
+
+Apprenez à lire ces messages en trois temps :
+
+1. **La dernière ligne** donne le type d'erreur et une explication. `'(' was never closed` signifie « la parenthèse n'a jamais été fermée ».
+2. **Le numéro de ligne** indique où regarder.
+3. **Le petit accent `^`** montre l'endroit où Python s'est perdu. L'erreur est là ou juste avant.
+
+| Message (anglais) | Traduction | Cause habituelle |
+|:--|:--|:--|
+| `'(' was never closed` | parenthèse jamais fermée | Il manque `)` |
+| `unterminated string literal` | texte non terminé | Il manque un guillemet |
+| `invalid syntax` | syntaxe incorrecte | Mot ou symbole mal placé |
+| `unexpected indent` | décalage inattendu | Espace en début de ligne |
+
+## Explication d'un programme complet
+
+```{python}
+# carte.py : affiche une carte d'étudiant
+print("------------------------------")
+print("  CARTE D'ÉTUDIANT")
+print("------------------------------")
+print("  Nom       : Amina Furaha")
+print("  Promotion : Bac 0 Informatique")
+print("  Âge       :", 2026 - 2008, "ans")
+print("------------------------------")
+```
+
+- **Ligne 1.** Un commentaire donne le nom du fichier et son but. Python l'ignore.
+- **Lignes 2 à 4.** Trois affichages forment l'en-tête. Les espaces à l'intérieur des guillemets sont conservées.
+- **Lignes 5 et 6.** Des textes fixes. Les deux-points sont alignés grâce aux espaces.
+- **Ligne 7.** Trois éléments séparés par des virgules : un texte, un calcul et un texte. Seul le calcul est évalué.
+- **Ligne 8.** La ligne de fermeture.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="Quatre pièges du débutant"}
+- **Écrire `Print` avec une majuscule.** Python distingue majuscules et minuscules : `Print` est inconnu et provoque un `NameError`.
+- **Oublier les guillemets.** Dans `print(Bonjour)`, Python cherche quelque chose qui s'appellerait `Bonjour` et ne le trouve pas.
+- **Copier des guillemets typographiques** (« », “ ”) depuis Word. Python n'accepte que `"` et `'`.
+- **Oublier d'enregistrer.** Le script exécuté est celui du disque, pas celui de l'écran.
+:::
+
+```{python}
+#| error: true
+print(Bonjour)
+```
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Se présenter
+
+Affichez votre nom sur une première ligne et votre ville sur une seconde.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+print("Je m'appelle Baraka")
+print("J'habite à Kadutu")
+```
+Les guillemets doubles permettent d'écrire les apostrophes.
+:::
+
+::: {.exercice}
+#### Exemple 2. Corriger un programme
+
+Ce programme contient trois erreurs. Trouvez-les avant d'ouvrir la solution.
+
+```python
+Print("Marché de Nyawera")
+print("Prix du sac :, 45000)
+print("Merci"
+```
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+1. `Print` doit s'écrire `print`.
+2. Le guillemet fermant manque après `Prix du sac :`.
+3. La parenthèse fermante manque à la dernière ligne.
+
+```{python}
+print("Marché de Nyawera")
+print("Prix du sac :", 45000)
+print("Merci")
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Calculer dans un affichage
+
+Un cahier coûte 1 500 FC et un stylo 500 FC. Affichez le prix total de 4 cahiers et 3 stylos, sans faire le calcul vous-même.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+print("Total :", 4 * 1500 + 3 * 500, "FC")
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch01.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `print(...)` affiche ce qu'on lui donne ; les virgules séparent les éléments.
+- Un texte se met entre guillemets ; sans guillemets, Python calcule ou cherche un nom.
+- `#` introduit un commentaire, ignoré par Python.
+- Une `SyntaxError` empêche tout le programme de démarrer : lisez la dernière ligne, puis le numéro de ligne.
+- Un script s'exécute en entier ; un notebook s'exécute cellule par cellule.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Qu'affiche `print("3 + 4")` ?
+
+- [ ] `7`
+- [x] `3 + 4`
+- [ ] une erreur
+
+> Oui. Entre guillemets, c'est un texte : Python ne calcule pas.
+:::
+
+::: {.quiz}
+**2.** Quel est l'effet de `# print("Bonjour")` ?
+
+- [ ] Il affiche `Bonjour`.
+- [ ] Il provoque une erreur.
+- [x] Il ne se passe rien.
+
+> Oui. Toute la ligne est un commentaire.
+:::
+
+::: {.quiz}
+**3.** Un script de dix lignes contient une erreur de syntaxe à la ligne 10. Que se passe-t-il ?
+
+- [ ] Les neuf premières lignes s'exécutent.
+- [x] Rien ne s'exécute.
+- [ ] Python ignore la ligne 10.
+
+> Oui. Python lit d'abord tout le fichier ; il refuse de commencer s'il ne peut pas le comprendre.
+:::
+
+::: {.quiz}
+**4.** Que signifie `NameError: name 'Print' is not defined` ?
+
+- [ ] Il manque une parenthèse.
+- [x] Python ne connaît aucun nom `Print`.
+- [ ] Le fichier n'est pas enregistré.
+
+> Oui. La bonne écriture est `print`, en minuscules.
+:::
+
+## Pour aller plus loin
+
+- [Notebook 1 : premiers pas](../notebooks/index.qmd), pour pratiquer cellule par cellule.
+- [Utilisation de l'interpréteur Python](https://docs.python.org/fr/3/tutorial/interpreter.html), tutoriel officiel en français.
+- [Python dans VS Code](https://code.visualstudio.com/docs/python/python-tutorial), guide officiel de l'éditeur, en anglais.

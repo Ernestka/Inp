@@ -1,0 +1,71 @@
+::: {.exercice}
+#### Exercice 4.1. Majeur ou mineur [★]{.niveau}
+
+Demandez un âge et affichez `majeur` à partir de 18 ans, `mineur` sinon.
+
+[Fichier : `ch04/ex04_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.2. Le plus cher [★]{.niveau}
+
+Demandez les prix de deux articles et affichez le plus élevé. Prévoyez le cas où ils sont égaux.
+
+[Fichier : `ch04/ex04_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.3. Note valide [★]{.niveau}
+
+Demandez une note et indiquez si elle est valide, c'est-à-dire comprise entre 0 et 20 inclus.
+
+[Fichier : `ch04/ex04_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.4. État de l'eau [★★]{.niveau}
+
+Demandez une température en °C et affichez l'état de l'eau, à pression normale : `glace` jusqu'à 0, `liquide` entre 0 et 100, `vapeur` à partir de 100.
+
+[Fichier : `ch04/ex04_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.5. Frais de bibliothèque [★★]{.niveau}
+
+Un livre rendu en retard coûte 500 FC par jour pendant les 7 premiers jours, puis 1 000 FC par jour supplémentaire. Demandez le nombre de jours de retard et affichez l'amende. Que se passe-t-il pour 0 jour ?
+
+[Fichier : `ch04/ex04_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.6. Année bissextile [★★]{.niveau}
+
+Une année est bissextile si elle est divisible par 4 mais pas par 100, ou si elle est divisible par 400. Demandez une année et répondez.
+
+[Fichier : `ch04/ex04_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.7. Retrait au guichet [★★]{.niveau}
+
+Le solde est de 80 000 FC. Demandez le montant du retrait. Refusez avec un message différent si le montant est négatif ou nul, s'il n'est pas un multiple de 500, ou s'il dépasse le solde. Sinon, affichez le nouveau solde.
+
+[Fichier : `ch04/ex04_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 4.8. Délibération [★★★]{.niveau}
+
+Un étudiant réussit s'il a au moins 10 de moyenne et aucune note en dessous de 7. S'il a au moins 10 de moyenne mais une note inférieure à 7, il est ajourné. Sinon, il échoue. Demandez trois notes et affichez la décision. (Règle inventée pour l'exercice.)
+
+[Fichier : `ch04/ex04_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 4. Pierre, feuille, ciseaux [★★★]{.niveau}
+
+Demandez le choix de deux joueurs et annoncez le gagnant, l'égalité ou un choix invalide. Cherchez la solution qui utilise le moins de conditions possible.
+
+[Fichier : `ch04/ex04_9.py`]{.niveau}
+:::

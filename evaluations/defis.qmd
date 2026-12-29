@@ -1,0 +1,45 @@
+---
+title: "Défis individuels"
+---
+
+Des problèmes nouveaux, à résoudre seul. Dans la proposition d'évaluation, chaque étudiant en remet **deux au choix**, accompagnés d'une courte explication de sa méthode : ce qu'il a essayé, ce qui n'a pas marché, comment il a vérifié. Cette explication compte pour la moitié des points.
+
+::: {.defi}
+### Défi A. Le distributeur de billets [★★]{.niveau}
+
+Écrivez `distribuer(montant, billets)`, où `billets` est une liste de valeurs en ordre décroissant, par exemple `[20000, 10000, 5000, 1000]`. La fonction renvoie un dictionnaire valeur → nombre de billets, en donnant toujours les plus gros billets possibles, ou `None` si le montant ne peut pas être distribué ainsi.
+
+`distribuer(36000, [20000, 10000, 5000, 1000])` donne `{20000: 1, 10000: 1, 5000: 1, 1000: 1}`.
+
+*Pour aller plus loin :* avec des billets de 4 et 3 seulement, quel montant montre que cette méthode ne trouve pas toujours une solution qui existe pourtant ?
+:::
+
+::: {.defi}
+### Défi B. Le jeu du pendu [★★]{.niveau}
+
+Le programme choisit un mot dans une liste. Le joueur propose des lettres. On affiche le mot avec des tirets pour les lettres manquantes, et la partie s'arrête après 7 erreurs. Une lettre déjà proposée ne compte pas comme une erreur. Séparez la fonction `masquer(mot, lettres)` du reste, et testez-la.
+:::
+
+::: {.defi}
+### Défi C. Nombres en chiffres romains [★★★]{.niveau}
+
+Écrivez `romain(n)` pour n entre 1 et 3999. Exemples : 4 → `IV`, 9 → `IX`, 2026 → `MMXXVI`. Cherchez une solution avec une liste de tuples `(valeur, symbole)` plutôt qu'une longue suite de `if`.
+:::
+
+::: {.defi}
+### Défi D. Le carré magique [★★★]{.niveau}
+
+Un carré magique est une liste de listes de nombres dans laquelle toutes les lignes, toutes les colonnes et les deux diagonales ont la même somme. Écrivez `est_magique(carre)`. Testez avec `[[2, 7, 6], [9, 5, 1], [4, 3, 8]]`, puis changez un seul nombre.
+:::
+
+::: {.defi}
+### Défi E. L'emploi du temps [★★★]{.niveau}
+
+Des cours sont donnés sous la forme `(intitulé, début, fin)`, avec des heures entières. Écrivez `conflits(cours)`, qui renvoie la liste des paires de cours qui se chevauchent. Un cours qui commence à l'heure où un autre se termine n'est pas en conflit. Quelle est la complexité de votre solution ?
+:::
+
+::: {.defi}
+### Défi F. Statistiques d'un texte [★★]{.niveau}
+
+À partir d'un fichier texte de votre choix, affichez le nombre de lignes, de mots et de phrases, les dix mots les plus fréquents et la longueur moyenne des mots. Ignorez la ponctuation et les majuscules. Vérifiez votre programme sur un petit texte compté à la main.
+:::

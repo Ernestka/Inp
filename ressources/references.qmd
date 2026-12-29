@@ -1,0 +1,46 @@
+---
+title: "Références et ressources"
+---
+
+## Par où commencer ?
+
+| Vous voulez… | Ressource conseillée | Langue | Niveau |
+|:--|:--|:-:|:--|
+| une explication officielle et sûre | [Tutoriel Python](https://docs.python.org/fr/3/tutorial/) | français | débutant à intermédiaire |
+| un autre cours complet, très progressif | [Python for Everybody](https://www.py4e.com/) | anglais | grand débutant |
+| un cours universitaire en français | [Cours de Python](https://python.sdv.u-pariscite.fr/) | français | débutant à intermédiaire |
+| voir les variables changer pas à pas | [Python Tutor](https://pythontutor.com/) | anglais | grand débutant |
+| connaître toutes les options d'une fonction | [Bibliothèque standard](https://docs.python.org/fr/3/library/) | français | à consulter au besoin |
+
+::: {.callout-tip title="Une seule ressource à la fois"}
+Collectionner les cours donne l'impression d'avancer. Terminez ce site avant d'en ouvrir un autre.
+:::
+
+## Documentation officielle
+
+- [Documentation de Python 3](https://docs.python.org/3/), en anglais, et sa [traduction française](https://docs.python.org/fr/3/). Le tutoriel est accessible dès le chapitre 2. La « Référence du langage » s'adresse à des lecteurs expérimentés.
+- [PEP 8](https://peps.python.org/pep-0008/), guide de style, en anglais. À lire après le chapitre 7.
+
+## Cours et livres
+
+- Severance, Charles R. *Python for Everybody: Exploring Data in Python 3*. Livre, vidéos et exercices gratuits sur [py4e.com](https://www.py4e.com/). Très bon second point de vue pour un débutant qui lit l'anglais.
+- Fuchs, Patrick et Poulain, Pierre. *Cours de Python : introduction à la programmation Python pour la biologie*, Université Paris Cité. En ligne sur [python.sdv.u-pariscite.fr](https://python.sdv.u-pariscite.fr/). Les premiers chapitres conviennent à tous ; les exemples viennent ensuite de la biologie.
+- Swinnen, Gérard. *Apprendre à programmer avec Python 3*, Eyrolles. Ouvrage en français pour débutants.
+
+## Outils
+
+| Outil | Site | Usage dans le cours |
+|:--|:--|:--|
+| Python | [python.org](https://www.python.org/) | Interpréteur |
+| Visual Studio Code | [code.visualstudio.com](https://code.visualstudio.com/) | Éditeur |
+| Jupyter | [jupyter.org](https://jupyter.org/) | Notebooks |
+| Google Colab | [colab.research.google.com](https://colab.research.google.com/) | Notebooks en ligne |
+| Quarto | [quarto.org](https://quarto.org/) | Fabrication de ce site (utile à l'enseignant) |
+
+## Sources d'inspiration
+
+L'organisation générale de ce site (parcours en parties, page d'installation, pédagogie par la pratique, projet final) s'inspire du cours en ligne [*Introduction to Machine Learning*](https://clairedavid.online/intro_to_ml/intro.html) de Claire David. Les textes, les exemples, les exercices et le code du présent cours sont originaux.
+
+## Citer ce cours
+
+Katembo Muhasa, Ernest. *Introduction à la programmation avec Python*. Notes de cours, Bac 0 Informatique, Université Catholique de Bukavu, 2026.

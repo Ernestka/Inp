@@ -1,0 +1,65 @@
+<script>
+(function () {
+  "use strict";
+  const CLE = "ucb-python-chapitres";
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
+  const ecrire = (l) => { try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) { /* stockage indisponible */ } };
+  const idChapitre = (href) => { const m = /\/cours\/(\d\d)-[^/]+\.html/.exec(href); return m ? m[1] : null; };
+
+  // Barre de lecture
+  const barre = document.createElement("div");
+  barre.id = "lecture"; barre.setAttribute("aria-hidden", "true");
+  document.body.appendChild(barre);
+  const maj = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    barre.style.width = (h > 0 ? Math.min(100, 100 * scrollY / h) : 0) + "%";
+  };
+  addEventListener("scroll", maj, { passive: true }); addEventListener("resize", maj); maj();
+
+  // Chapitres terminés
+  function marquer() {
+    const faits = lire();
+    document.querySelectorAll("#quarto-sidebar a.sidebar-link").forEach((a) => {
+      const id = idChapitre(a.href);
+      if (id) a.classList.toggle("termine", faits.includes(id));
+    });
+    const zone = document.getElementById("progression");
+    if (zone) {
+      const n = faits.length;
+      zone.innerHTML = "<p>" + (n ? n + " chapitre" + (n > 1 ? "s" : "") + " sur 15 terminé" + (n > 1 ? "s" : "")
+        : "Aucun chapitre terminé pour l'instant. Cochez la case en bas d'un chapitre pour suivre votre avancée.") +
+        "</p><div class='barre'><span style='width:" + (100 * n / 15) + "%'></span></div>";
+    }
+  }
+  const ici = idChapitre(location.pathname);
+  const main = document.querySelector("main");
+  if (ici && main) {
+    const lab = document.createElement("label");
+    lab.className = "fait-chapitre";
+    const c = document.createElement("input"); c.type = "checkbox"; c.checked = lire().includes(ici);
+    lab.append(c, "J'ai terminé ce chapitre");
+    c.addEventListener("change", () => {
+      const l = lire().filter((x) => x !== ici); if (c.checked) l.push(ici);
+      ecrire(l); marquer();
+    });
+    main.appendChild(lab);
+  }
+  marquer();
+
+  // Quiz : sans JavaScript, les réponses restent lisibles dans la page
+  document.querySelectorAll(".quiz").forEach((q, i) => {
+    const cases = [...q.querySelectorAll("input[type=checkbox]")];
+    const expl = q.querySelector("blockquote");
+    if (expl) { expl.hidden = true; expl.setAttribute("role", "status"); }
+    const bonnes = cases.map((x) => x.checked || x.hasAttribute("checked"));
+    cases.forEach((x, j) => {
+      x.type = "radio"; x.name = "quiz" + i; x.disabled = false; x.checked = false; x.removeAttribute("checked");
+      x.addEventListener("change", () => {
+        cases.forEach((y) => y.closest("li").classList.remove("juste", "faux"));
+        x.closest("li").classList.add(bonnes[j] ? "juste" : "faux");
+        if (expl) expl.hidden = !bonnes[j];
+      });
+    });
+  });
+})();
+</script>

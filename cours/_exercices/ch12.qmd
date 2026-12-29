@@ -1,0 +1,89 @@
+::: {.exercice}
+#### Exercice 12.1. Classer des fonctions [★]{.niveau}
+
+Donnez la complexité de chaque morceau de code, où `n = len(liste)` :
+
+```python
+# (a)
+print(liste[0] + liste[-1])
+# (b)
+for x in liste:
+    print(x)
+# (c)
+for x in liste:
+    for y in liste:
+        print(x * y)
+# (d)
+for i in range(100):
+    print(liste[0])
+```
+:::
+
+::: {.exercice}
+#### Exercice 12.2. Prévoir une durée [★]{.niveau}
+
+Un programme traite 5 000 dossiers en 3 secondes. Estimez sa durée pour 20 000 dossiers s'il est (a) en O(1), (b) en O(n), (c) en O(n²).
+:::
+
+::: {.exercice}
+#### Exercice 12.3. Jeu de tests [★★]{.niveau}
+
+Proposez au moins six tests pour `est_bissextile(annee)`, avec le résultat attendu et la raison de chaque choix.
+:::
+
+::: {.exercice}
+#### Exercice 12.4. Réparer grâce aux tests [★★]{.niveau}
+
+Cette fonction doit renvoyer la moyenne des notes valides (entre 0 et 20) et `None` s'il n'y en a aucune. Trouvez les cas qui échouent et corrigez-la.
+
+```python
+def moyenne_valide(notes):
+    total = 0
+    for n in notes:
+        if 0 < n < 20:
+            total += n
+    return total / len(notes)
+```
+
+[Fichier : `ch12/ex12_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 12.5. Compter les comparaisons [★★]{.niveau}
+
+Écrivez `recherche_comptee(liste, cible)`, qui renvoie un tuple `(indice ou -1, nombre de comparaisons)`. Testez le meilleur cas et le pire cas sur 1 000 éléments.
+
+[Fichier : `ch12/ex12_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 12.6. Somme sans boucle [★★]{.niveau}
+
+Écrivez `somme_formule(n)`, qui calcule 1 + 2 + … + n en O(1), et comparez avec la version à boucle.
+
+[Fichier : `ch12/ex12_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 12.7. Premier doublon [★★★]{.niveau}
+
+Écrivez `premier_doublon(liste)`, qui renvoie le premier élément déjà rencontré, ou `None`. Votre solution doit être en O(n).
+
+[Fichier : `ch12/ex12_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 12.8. Problème complet : la salle d'examen [★★★]{.niveau}
+
+Des étudiants arrivent et repartent. `mouvements` est une liste de `+1` (entrée) et `-1` (sortie). Appliquez les six étapes de la méthode, puis écrivez `affluence_maximale(mouvements)`, qui renvoie le plus grand nombre de personnes présentes en même temps. La salle est vide au départ.
+
+[Fichier : `ch12/ex12_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 12. Deux prix pour un budget [★★★]{.niveau}
+
+Écrivez `deux_articles(prix, budget)`, qui renvoie deux prix de la liste (à deux positions différentes) dont la somme vaut exactement `budget`, sous forme de tuple croissant, ou `None`. Écrivez d'abord une solution en O(n²), puis cherchez une solution en O(n).
+
+[Fichier : `ch12/ex12_9.py`]{.niveau}
+:::

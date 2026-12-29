@@ -1,0 +1,445 @@
+---
+title: "Chapitre 7. Fonctions"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- définir une fonction avec `def` et l'appeler ;
+- transmettre des données par des paramètres et récupérer un résultat avec `return` ;
+- distinguer variable locale et variable globale ;
+- donner une valeur par défaut à un paramètre ;
+- documenter une fonction avec une docstring ;
+- découper un programme en petites fonctions.
+
+**Prérequis :** conditions, boucles et listes (chapitres [4](04-conditions.qmd), [5](05-boucles.qmd) et [6](06-structures-donnees.qmd)).
+:::
+
+## Introduction : pourquoi des fonctions ?
+
+Une fonction est comme un artisan spécialisé. Vous apportez du tissu au tailleur (les données), il fait son travail et vous rend un pantalon (le résultat). Vous n'avez pas besoin de savoir comment il coud, et il peut servir cent clients avec la même méthode.
+
+Vous utilisez déjà des fonctions : `print()`, `len()`, `input()`, `round()`. Il est temps de fabriquer les vôtres. Trois raisons de le faire :
+
+1. **Ne pas se répéter.** Le calcul est écrit une seule fois.
+2. **Corriger à un seul endroit.** Une erreur réparée dans la fonction l'est partout.
+3. **Lire plus facilement.** `calculer_moyenne(notes)` se comprend sans lire le détail.
+
+## Définir et appeler une fonction
+
+```{python}
+def saluer():
+    print("Bonjour et bienvenue à l'UCB !")
+
+saluer()
+saluer()
+```
+
+- `def` annonce une **définition**.
+- `saluer` est le nom ; on suit les mêmes règles que pour les variables, en choisissant de préférence un verbe.
+- Les parenthèses sont obligatoires, même vides.
+- Le corps est indenté.
+
+Définir une fonction n'exécute rien : c'est comme écrire une recette. La cuisine commence avec l'**appel**, `saluer()`.
+
+## Paramètres et arguments
+
+```{python}
+def saluer(nom):
+    print(f"Bonjour {nom} !")
+
+saluer("Amina")
+saluer("Baraka")
+```
+
+::: {.distinguer}
+**À distinguer : paramètre et argument**
+
+Le **paramètre** est le nom écrit dans la définition : `nom` dans `def saluer(nom)`. C'est une case vide.
+
+L'**argument** est la valeur donnée lors de l'appel : `"Amina"` dans `saluer("Amina")`. C'est ce qu'on met dans la case.
+:::
+
+Avec plusieurs paramètres, les arguments sont associés **dans l'ordre**. On peut aussi les nommer, ce qui lève toute ambiguïté :
+
+```{python}
+def afficher_note(nom, note):
+    print(f"{nom} : {note}/20")
+
+afficher_note("Neema", 15)
+afficher_note(note=12, nom="Bahati")
+```
+
+## Renvoyer un résultat avec `return`
+
+```{python}
+def convertir_en_fc(montant_usd, taux):
+    return montant_usd * taux
+
+a_payer = convertir_en_fc(20, 2800)   # taux d'exemple
+print(a_payer)
+print(convertir_en_fc(5, 2800) + 1000)
+```
+
+`return` fait deux choses : il **renvoie** une valeur à l'endroit de l'appel et il **termine** la fonction. Les lignes suivantes ne sont pas exécutées.
+
+::: {.distinguer}
+**À distinguer : `print()` et `return`**
+
+`print()` montre une valeur à **l'utilisateur**, sur l'écran. Le programme ne peut plus rien en faire.
+
+`return` donne une valeur au **programme**, qui peut la ranger, la comparer ou l'utiliser dans un calcul.
+:::
+
+La différence se voit ici :
+
+```{python}
+def double_affiche(n):
+    print(2 * n)
+
+def double_renvoie(n):
+    return 2 * n
+
+x = double_affiche(5)
+y = double_renvoie(5)
+print("x =", x)
+print("y =", y)
+```
+
+`double_affiche` a bien affiché 10, mais elle ne renvoie rien : `x` contient `None`, la valeur qui signifie « aucune valeur ». En règle générale, faites **calculer** vos fonctions avec `return`, et gardez `print` pour la partie principale du programme.
+
+Une fonction peut comporter plusieurs `return`, un par cas :
+
+```{python}
+def mention(moyenne):
+    if moyenne >= 16:
+        return "Grande distinction"
+    if moyenne >= 14:
+        return "Distinction"
+    if moyenne >= 10:
+        return "Satisfaction"
+    return "Échec"
+
+print(mention(14.5))
+```
+
+Les `elif` sont inutiles : dès qu'un `return` est atteint, la fonction s'arrête.
+
+On peut enfin renvoyer plusieurs valeurs sous forme de tuple :
+
+```{python}
+def extremes(valeurs):
+    return min(valeurs), max(valeurs)
+
+plus_basse, plus_haute = extremes([12, 7, 16])
+print(plus_basse, plus_haute)
+```
+
+## Variables locales et globales
+
+Une variable créée dans une fonction est **locale** : elle naît à l'appel et disparaît à la fin.
+
+```{python}
+#| error: true
+def calculer_prix():
+    remise = 500
+    return 3000 - remise
+
+print(calculer_prix())
+print(remise)
+```
+
+C'est un avantage : deux fonctions peuvent utiliser le même nom sans se gêner. Une variable créée hors de toute fonction est **globale**. Une fonction peut la lire, mais une affectation crée une nouvelle variable locale :
+
+```{python}
+taux = 2800
+
+def changer_taux():
+    taux = 3000          # variable locale, différente de la globale
+    print("Dans la fonction :", taux)
+
+changer_taux()
+print("Hors de la fonction :", taux)
+```
+
+Le mot-clé `global` permettrait de modifier la variable extérieure, mais il rend les programmes difficiles à suivre. La bonne pratique : ce dont la fonction a besoin entre par les **paramètres**, ce qu'elle produit sort par **`return`**.
+
+## Arguments par défaut
+
+```{python}
+def frais_transport(jours, prix_trajet=1000, trajets_par_jour=2):
+    return jours * prix_trajet * trajets_par_jour
+
+print(frais_transport(5))
+print(frais_transport(5, 1500))
+print(frais_transport(5, trajets_par_jour=4))
+```
+
+Les paramètres ayant une valeur par défaut se placent **après** les autres. Évitez une liste comme valeur par défaut (`def f(x, liste=[])`) : la même liste serait réutilisée d'un appel à l'autre.
+
+## Fonctions qui appellent d'autres fonctions
+
+Une fonction peut en utiliser une autre. C'est ainsi que l'on construit de grands programmes à partir de petites briques.
+
+```{python}
+def moyenne(notes):
+    return sum(notes) / len(notes)
+
+def bilan(nom, notes):
+    m = moyenne(notes)
+    return f"{nom} : {m:.2f} ({mention(m)})"
+
+print(bilan("Neema", [15, 17, 14]))
+```
+
+On peut même **définir** une fonction à l'intérieur d'une autre. Elle n'est alors visible que dans celle-ci :
+
+```{python}
+def facture(prix, quantite):
+    def en_fc(montant):
+        return f"{montant:,} FC"
+    return "Total : " + en_fc(prix * quantite)
+
+print(facture(3200, 4))
+```
+
+Sachez reconnaître cette écriture. Au début, préférez des fonctions séparées, plus faciles à tester.
+
+## Documenter avec une docstring
+
+Une **docstring** est un texte placé juste sous `def`, entre triples guillemets. Elle dit ce que fait la fonction, ce qu'elle reçoit et ce qu'elle renvoie.
+
+```{python}
+def moyenne_ponderee(notes, coefficients):
+    """Calcule la moyenne pondérée d'un étudiant.
+
+    notes : liste de notes sur 20
+    coefficients : liste de même longueur que notes
+    Renvoie un nombre décimal.
+    """
+    total = 0
+    for note, coef in zip(notes, coefficients):
+        total += note * coef
+    return total / sum(coefficients)
+
+help(moyenne_ponderee)
+print(moyenne_ponderee([13, 10], [4, 2]))
+```
+
+**Explication ligne par ligne**
+
+- **Ligne 1.** Deux paramètres, tous deux des listes.
+- **Lignes 2 à 7.** La docstring. `help()` l'affiche, et VS Code la montre au survol.
+- **Ligne 8.** L'accumulateur, local à la fonction.
+- **Ligne 9.** `zip()` parcourt les deux listes en parallèle : (13, 4), puis (10, 2).
+- **Ligne 10.** On accumule 13 × 4 = 52, puis 10 × 2 = 20.
+- **Ligne 11.** 72 divisé par la somme des coefficients, 6.
+
+## Modularité : organiser un programme
+
+Un programme bien organisé sépare trois rôles : **lire**, **calculer**, **afficher**.
+
+```{python}
+#| include: false
+simuler("3", "12", "9", "15")
+```
+
+```{python}
+def lire_notes():
+    """Demande des notes et les renvoie dans une liste."""
+    n = int(input("Combien de notes ? "))
+    notes = []
+    for i in range(n):
+        notes.append(float(input(f"Note {i + 1} : ")))
+    return notes
+
+def moyenne(notes):
+    """Renvoie la moyenne d'une liste non vide."""
+    return sum(notes) / len(notes)
+
+def main():
+    notes = lire_notes()
+    print(f"Moyenne : {moyenne(notes):.2f}")
+
+main()
+```
+
+La fonction `main()` raconte le programme en deux lignes. Chaque fonction peut être testée séparément. Quand un programme grandit, on peut aussi placer des fonctions dans un autre fichier, par exemple `outils.py`, puis écrire `from outils import moyenne`. Un tel fichier s'appelle un **module**. Python en fournit beaucoup :
+
+```{python}
+import math
+print(math.sqrt(144))
+print(math.pi)
+```
+
+### Tester une fonction avec `assert`
+
+`assert condition` ne fait rien si la condition est vraie et arrête le programme si elle est fausse. C'est un moyen simple de vérifier son travail :
+
+```{python}
+assert moyenne([10, 14]) == 12
+assert moyenne([8]) == 8
+print("Tous les tests passent.")
+```
+
+Les fichiers d'exercices de ce chapitre contiennent de telles vérifications.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Oublier les parenthèses à l'appel.** `saluer` désigne la fonction, `saluer()` l'exécute.
+
+**Oublier `return`.** La fonction renvoie `None`, et le calcul suivant échoue avec un `TypeError`.
+
+**Placer `return` dans la boucle par erreur d'indentation.** La fonction s'arrête au premier tour.
+
+**Demander une donnée déjà reçue.** Une fonction qui a un paramètre `notes` ne doit pas refaire `input()`.
+
+**Donner trop ou trop peu d'arguments.** Python l'indique clairement, comme ci-dessous.
+:::
+
+```{python}
+#| error: true
+afficher_note("Neema")
+```
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Surface d'une parcelle
+
+Écrivez `surface(longueur, largeur)` qui renvoie la surface d'une parcelle rectangulaire.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def surface(longueur, largeur):
+    """Renvoie la surface d'un rectangle."""
+    return longueur * largeur
+
+print(surface(20, 15), "m²")
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Compter les réussites
+
+Écrivez `compter_reussites(notes, seuil=10)` qui renvoie le nombre de notes supérieures ou égales au seuil.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Reprenez le modèle du compteur (chapitre 5) et placez-le dans une fonction. Le `return` vient après la boucle.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def compter_reussites(notes, seuil=10):
+    """Compte les notes supérieures ou égales au seuil."""
+    compteur = 0
+    for note in notes:
+        if note >= seuil:
+            compteur += 1
+    return compteur
+
+print(compter_reussites([12, 8, 15, 10]))
+print(compter_reussites([12, 8, 15, 10], seuil=12))
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Trouver l'erreur
+
+Cette fonction devrait renvoyer la somme d'une liste. Elle renvoie seulement le premier élément. Pourquoi ?
+
+```python
+def somme(valeurs):
+    total = 0
+    for v in valeurs:
+        total += v
+        return total
+```
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+Le `return` est indenté dans la boucle : la fonction se termine dès le premier tour. Il faut l'aligner sur `for`.
+
+```{python}
+def somme(valeurs):
+    total = 0
+    for v in valeurs:
+        total += v
+    return total
+
+print(somme([5, 10, 15]))
+```
+:::
+
+## Exercices à résoudre
+
+À partir de ce chapitre, les fichiers d'exercices contiennent des tests `assert`. Quand « Bravo » s'affiche, votre fonction passe toutes les vérifications.
+
+{{< include _exercices/ch07.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `def nom(parametres):` définit une fonction ; `nom(arguments)` l'appelle.
+- `return` renvoie une valeur et termine la fonction ; sans `return`, elle renvoie `None`.
+- Les variables créées dans une fonction sont locales.
+- Les paramètres avec valeur par défaut viennent en dernier.
+- Une docstring explique le rôle de la fonction.
+- Une fonction devrait faire une seule chose et porter un nom qui la décrit.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Dans `def aire(cote):` puis `aire(5)`, que représente `5` ?
+
+- [ ] Un paramètre
+- [x] Un argument
+- [ ] Une variable globale
+
+> Oui. `cote` est le paramètre, `5` est l'argument.
+:::
+
+::: {.quiz}
+**2.** Que vaut `r` après `def f(x): print(x + 1)` et `r = f(3)` ?
+
+- [ ] `4`
+- [x] `None`
+- [ ] `3`
+
+> Oui. La fonction affiche 4 mais ne renvoie rien.
+:::
+
+::: {.quiz}
+**3.** Que se passe-t-il après l'exécution d'un `return` ?
+
+- [x] La fonction se termine.
+- [ ] La boucle recommence.
+- [ ] La valeur s'affiche à l'écran.
+
+> Oui. Les lignes suivantes de la fonction sont ignorées.
+:::
+
+::: {.quiz}
+**4.** Quelle définition est correcte ?
+
+- [ ] `def f(a=1, b):`
+- [x] `def f(a, b=1):`
+- [ ] `def f(a, b=1)`
+
+> Oui. Les valeurs par défaut viennent en dernier, et la ligne se termine par deux-points.
+:::
+
+## Pour aller plus loin
+
+- [Définir des fonctions](https://docs.python.org/fr/3/tutorial/controlflow.html#defining-functions), tutoriel officiel en français.
+- [Modules](https://docs.python.org/fr/3/tutorial/modules.html), pour répartir un programme en plusieurs fichiers.

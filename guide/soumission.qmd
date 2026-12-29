@@ -1,0 +1,47 @@
+---
+title: "Règles de soumission des travaux"
+---
+
+::: {.callout-note title="Recommandations de l'enseignant"}
+Ces règles sont une proposition d'organisation du cours. Le canal de remise (adresse électronique, plateforme ou clé USB) et les dates sont annoncés en classe.
+:::
+
+## Nommer ses fichiers
+
+```text
+NOM_Prenom_TP1.py
+NOM_Prenom_TP1.zip      (s'il y a plusieurs fichiers)
+```
+
+Pas d'espaces ni d'accents dans les noms de fichiers.
+
+## En-tête obligatoire
+
+```python
+"""
+Travail    : TP1 - Facture d'électricité
+Étudiant   : NOM Prénom
+Promotion  : Bac 0 Informatique
+Date       : 12/05/2026
+Aide reçue : discussion avec B. Mugisho sur la question 3
+"""
+```
+
+Si vous n'avez reçu aucune aide, écrivez « aucune ».
+
+## Avant de remettre
+
+- [ ] Le programme s'exécute du début à la fin sans erreur de syntaxe.
+- [ ] J'ai testé un cas ordinaire et au moins deux cas limites.
+- [ ] Les questions non résolues sont signalées par un commentaire qui décrit le blocage.
+- [ ] Les `print()` de débogage ont été retirés.
+- [ ] J'ai ouvert le fichier remis pour vérifier que c'est la bonne version.
+- [ ] J'ai gardé une copie.
+
+## Retards
+
+Prévenez l'enseignant **avant** l'échéance en cas de difficulté : maladie, coupure d'électricité prolongée, panne. Proposition : un travail remis dans les 48 heures est noté sur 80 % des points, sauf motif justifié.
+
+## Travail en groupe
+
+Pour le projet, le `README.txt` précise ce que chacun a réalisé. Tous les membres doivent pouvoir expliquer l'ensemble du code.

@@ -1,0 +1,82 @@
+::: {.exercice}
+#### Exercice 11.1. Minimum [★]{.niveau}
+
+Écrivez le pseudocode, puis la fonction `minimum(valeurs)` pour une liste non vide, sans utiliser `min()`.
+
+[Fichier : `ch11/ex11_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.2. Compter une valeur [★]{.niveau}
+
+Écrivez `occurrences(liste, cible)`, qui compte combien de fois `cible` apparaît, sans utiliser `count()`.
+
+[Fichier : `ch11/ex11_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.3. Tableau de suivi [★]{.niveau}
+
+Sans ordinateur, complétez un tableau de suivi et donnez l'affichage final. Vérifiez ensuite.
+
+```python
+n = 13
+resultat = ""
+while n > 0:
+    resultat = str(n % 2) + resultat
+    n = n // 2
+print(resultat)
+```
+
+Que calcule ce programme ?
+
+[Fichier : `ch11/ex11_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.4. Toutes les positions [★★]{.niveau}
+
+Écrivez `positions(liste, cible)`, qui renvoie la liste de tous les indices où se trouve `cible`.
+
+[Fichier : `ch11/ex11_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.5. Liste triée ? [★★]{.niveau}
+
+Écrivez `est_triee(liste)`, qui dit si une liste est en ordre croissant, sans la trier.
+
+[Fichier : `ch11/ex11_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.6. Le deuxième meilleur [★★]{.niveau}
+
+Écrivez `deuxieme(valeurs)`, qui renvoie la deuxième plus grande valeur **distincte**, ou `None` si elle n'existe pas. Ne triez pas la liste.
+
+[Fichier : `ch11/ex11_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.7. PGCD [★★]{.niveau}
+
+L'algorithme d'Euclide calcule le plus grand commun diviseur : tant que `b` n'est pas nul, remplacer `(a, b)` par `(b, a % b)`. Le résultat est `a`. Écrivez `pgcd(a, b)`.
+
+[Fichier : `ch11/ex11_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 11.8. Tri à bulles [★★★]{.niveau}
+
+Le tri à bulles compare chaque élément à son voisin de droite et les échange s'ils sont dans le mauvais ordre ; on recommence jusqu'à ce qu'aucun échange ne soit nécessaire. Écrivez `tri_bulles(liste)`, qui renvoie une nouvelle liste.
+
+[Fichier : `ch11/ex11_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 11. Fusionner deux listes triées [★★★]{.niveau}
+
+Deux bureaux ont chacun une liste de noms déjà triée. Écrivez `fusion(a, b)`, qui renvoie une seule liste triée en avançant dans les deux listes à la fois, sans utiliser `sorted()` ni `sort()`.
+
+[Fichier : `ch11/ex11_9.py`]{.niveau}
+:::

@@ -1,0 +1,93 @@
+---
+title: "Projet. Gestion d'un petit commerce"
+---
+
+**Niveau :** ★★★ (plus exigeant)
+
+## Énoncé
+
+Une boutique vend une vingtaine de produits. La propriétaire veut connaître son stock, enregistrer chaque vente, savoir quoi commander et calculer son bénéfice en fin de journée.
+
+## Objectifs pédagogiques
+
+- Garder des données cohérentes entre elles.
+- Calculer recette, coût et bénéfice.
+- Produire un rapport lisible.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Ajouter un produit ou réapprovisionner | 8 |
+| 2 | Enregistrer une vente et mettre le stock à jour | 10 |
+| 3 | Liste des produits à commander | 4 |
+| 4 | Recette et bénéfice de la journée | 8 |
+| 5 | Produit le plus vendu | 4 |
+| 6 | Enregistrer et recharger le stock | 6 |
+
+### Règles à respecter
+
+- Le stock ne devient jamais négatif.
+- Une vente refusée ne modifie ni le stock ni la recette.
+- Bénéfice = recette − coût d'achat des produits **vendus**, et non de tout le stock.
+
+## Concepts Python à mobiliser
+
+Dictionnaires imbriqués, listes, fonctions, exceptions, tri, CSV (chapitres 6 à 13).
+
+## Étapes de réalisation
+
+1. Représenter le stock et la liste des ventes.
+2. Écrire `vendre`, avec toutes ses vérifications, puis ses tests.
+3. Écrire `bilan(ventes)`.
+4. Écrire `a_commander` et `plus_vendu`.
+5. Ajouter les fichiers.
+6. Construire le menu.
+
+## Exemples d'entrée et de sortie
+
+Stock initial dans [`stock.csv`](stock.csv) :
+
+```text
+produit,prix_achat,prix_vente,quantite
+savon,600,800,40
+sucre,2500,3000,12
+bougie,350,500,6
+```
+
+Après la vente de 5 savons, 8 sucres et 2 bougies :
+
+```text
+=== Bilan de la journée ===
+Recette          29,000 FC
+Coût d'achat     23,700 FC
+Bénéfice          5,300 FC
+Le plus vendu : sucre (8)
+À commander   : sucre (4), bougie (4)
+```
+
+Vérification : 5 × 800 + 8 × 3000 + 2 × 500 = 29 000 FC et 5 × 600 + 8 × 2500 + 2 × 350 = 23 700 FC.
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Ventes à crédit et suivi des dettes.
+- Remise pour les achats en quantité.
+- Rapport hebdomadaire à partir des bilans de chaque jour.

@@ -1,0 +1,58 @@
+---
+pagetitle: "Introduction à la programmation avec Python | UCB"
+title-block-style: none
+toc: false
+page-navigation: false
+---
+
+::: {.accueil}
+
+[Université Catholique de Bukavu · Bac 0 Informatique]{.institution}
+
+# Introduction à la programmation avec Python {.unlisted .unnumbered}
+
+[Écrire ses premiers programmes, comprendre ses erreurs et résoudre des problèmes concrets : bulletins de notes, factures d'électricité, stock d'une boutique, relevés de pluie. Aucune expérience n'est nécessaire.]{.chapeau}
+
+::: {.actions}
+[Commencer le chapitre 0](cours/00-presentation.qmd){.btn-cours} [Installer Python](installation.qmd){.btn-cours .btn-second}
+:::
+
+:::
+
+```{python}
+notes = {"Amina": [14, 16, 12], "Baraka": [9, 11, 13]}
+
+for nom, valeurs in notes.items():
+    moyenne = sum(valeurs) / len(valeurs)
+    print(f"{nom} : {moyenne:.1f}/20")
+```
+
+Au chapitre 6, vous saurez écrire ce programme vous-même.
+
+## Votre progression
+
+::: {#progression}
+Cochez la case en bas de chaque chapitre pour suivre votre avancée.
+:::
+
+Votre avancée est gardée dans ce navigateur uniquement ; elle n'est envoyée à personne.
+
+## Le parcours
+
+| Partie | Chapitres | À la fin, vous saurez… |
+|:--|:--|:--|
+| **I. Découverte** | [0. Présentation](cours/00-presentation.qmd) · [1. Premiers pas](cours/01-premiers-pas-python.qmd) | écrire et exécuter un programme |
+| **II. Fondamentaux** | [2. Variables](cours/02-variables-types.qmd) · [3. Entrées et sorties](cours/03-entrees-sorties.qmd) · [4. Conditions](cours/04-conditions.qmd) · [5. Boucles](cours/05-boucles.qmd) · [6. Structures de données](cours/06-structures-donnees.qmd) | traiter des données et prendre des décisions |
+| **III. Structurer** | [7. Fonctions](cours/07-fonctions.qmd) · [8. Chaînes](cours/08-chaines-caracteres.qmd) · [9. Fichiers](cours/09-fichiers.qmd) · [10. Exceptions](cours/10-exceptions.qmd) | organiser un programme fiable |
+| **IV. Algorithmique** | [11. Algorithmique](cours/11-algorithmique.qmd) · [12. Complexité](cours/12-complexite.qmd) | concevoir et comparer des méthodes |
+| **V. Applications** | [13. Applications](cours/13-applications.qmd) · [14. Projet final](cours/14-projet-final.qmd) | réaliser un projet complet |
+
+## Comment travailler avec ce site
+
+Lisez un chapitre en tapant vous-même les exemples. Faites les exercices corrigés avant d'ouvrir leur solution, puis les exercices à résoudre, dont les [fichiers de départ](exercices/index.qmd) se téléchargent en une fois. Terminez par le petit questionnaire. Les [notebooks](notebooks/index.qmd) reprennent les notions essentielles et fonctionnent aussi dans Google Colab.
+
+Chaque page de cours peut être imprimée ou enregistrée en PDF depuis le navigateur, pour travailler sans connexion.
+
+::: {.callout-note title="Pour l'enseignant"}
+Le [calendrier](schedule.qmd), les [modalités d'évaluation](evaluation.qmd) et les barèmes sont des propositions pédagogiques modifiables. Ils ne remplacent pas les règlements officiels de l'université.
+:::

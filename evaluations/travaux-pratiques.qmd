@@ -1,0 +1,63 @@
+---
+title: "Travaux pratiques notés"
+---
+
+Quatre travaux individuels, chacun noté sur 20 selon la [grille des travaux pratiques](../evaluation.qmd#grille-des-travaux-pratiques). Respectez les [règles de soumission](../guide/soumission.qmd). Tous les tarifs et montants sont fictifs.
+
+## TP 1. La facture d'électricité (chapitres 1 à 5)
+
+Un immeuble compte plusieurs ménages. Pour chacun, le programme demande l'ancien et le nouvel index du compteur, puis affiche la facture.
+
+**Tarif :** 2 000 FC de frais fixes ; 100 FC par kWh jusqu'à 100 kWh ; 180 FC par kWh au-delà.
+
+1. Demander le nombre de ménages.
+2. Pour chaque ménage, lire les deux index. Redemander tant que le nouvel index est inférieur à l'ancien.
+3. Afficher la consommation et le montant.
+4. À la fin, afficher le total de l'immeuble et le numéro du ménage qui consomme le plus.
+
+**Exemple :** des index 500 et 650 donnent 150 kWh, soit 2 000 + 10 000 + 9 000 = 21 000 FC.
+
+**Contrainte :** pas de liste, seulement des accumulateurs. **À joindre :** trois tests calculés à la main.
+
+## TP 2. Les résultats d'une classe (chapitres 6 et 7)
+
+On donne un dictionnaire nom → liste de notes. Écrivez :
+
+1. `moyenne(notes)`, qui renvoie `None` pour une liste vide ;
+2. `meilleur(classe)`, qui renvoie la liste des noms ayant la meilleure moyenne (il peut y avoir des ex æquo) ;
+3. `en_difficulte(classe, seuil=10)`, qui renvoie la liste triée des noms dont la moyenne est inférieure au seuil ;
+4. `afficher_tableau(classe)`, qui affiche un tableau aligné.
+
+**Exemple :** `{"Amina": [14, 16], "Baraka": [8, 9], "Neema": [15, 15]}` donne `["Amina", "Neema"]` pour les meilleurs et `["Baraka"]` pour les étudiants en difficulté.
+
+**Contrainte :** seules les fonctions d'affichage utilisent `print()`. **À joindre :** au moins six `assert`. Que faire d'un étudiant sans note ? Expliquez votre choix.
+
+## TP 3. Le registre des ventes (chapitres 8 à 10)
+
+Une boutique enregistre ses ventes dans `ventes.csv`, avec les colonnes `date`, `produit`, `quantite` et `prix`. Certaines lignes sont mal saisies.
+
+1. `charger(nom_fichier)` renvoie la liste des ventes correctes et le nombre de lignes rejetées. Un fichier absent donne `([], 0)`.
+2. Normaliser les noms de produits : `" Riz"`, `"RIZ"` et `"riz"` désignent le même produit.
+3. `recette_par_produit(ventes)` renvoie un dictionnaire.
+4. `ajouter_vente(nom_fichier, ...)` ajoute une ligne, après avoir vérifié les données.
+5. Écrire un rapport dans `rapport.txt`, avec les produits classés par recette décroissante.
+
+**Fichier de test :**
+
+```text
+date,produit,quantite,prix
+2026-03-02,riz,3,3200
+2026-03-02, RIZ,1,3200
+2026-03-03,savon,deux,800
+2026-03-03,savon,5,800
+2026-03-04,sel,-1,500
+```
+
+**Résultat attendu :** 3 ventes correctes, 2 lignes rejetées, riz 12 800 FC, savon 4 000 FC.
+
+## TP 4. Rechercher et trier (chapitres 11 et 12)
+
+1. Écrivez en pseudocode, puis en Python, `trier_etudiants(liste)`, qui trie des tuples `(nom, moyenne)` par moyenne décroissante, sans `sort()` ni `sorted()`.
+2. Écrivez `rechercher(liste, nom)`, qui renvoie la moyenne de l'étudiant ou `None`.
+3. Modifiez la première fonction pour compter les comparaisons. Complétez un tableau pour 10, 100 et 500 étudiants dont les moyennes sont produites par `random`.
+4. En dix lignes environ : votre tableau est-il compatible avec O(n²) ? Quelle structure rendrait la recherche par nom plus rapide, et pourquoi ?

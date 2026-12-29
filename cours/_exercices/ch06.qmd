@@ -1,0 +1,81 @@
+::: {.exercice}
+#### Exercice 6.1. Première liste [★]{.niveau}
+
+Créez la liste `[14, 9, 17, 11, 6]`. Affichez sa longueur, son premier élément, son dernier élément et les trois éléments du milieu.
+
+[Fichier : `ch06/ex06_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.2. Liste de courses [★]{.niveau}
+
+Partez d'une liste vide. Ajoutez `riz`, `sel` et `huile`, remplacez `sel` par `sucre`, supprimez `riz`, puis affichez la liste triée.
+
+[Fichier : `ch06/ex06_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.3. Au-dessus de la moyenne [★★]{.niveau}
+
+Avec `notes = [12, 7, 15, 9, 17, 12]`, affichez la moyenne, puis la liste des notes strictement supérieures à cette moyenne.
+
+[Fichier : `ch06/ex06_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.4. Répertoire téléphonique [★★]{.niveau}
+
+Créez un dictionnaire de trois contacts (numéros inventés, en texte). Demandez un nom et affichez le numéro, ou `Contact inconnu`.
+
+[Fichier : `ch06/ex06_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.5. Présences uniques [★★]{.niveau}
+
+La liste `scans = ["E01", "E03", "E01", "E02", "E03"]` contient les matricules scannés à l'entrée. Affichez le nombre d'étudiants différents et leurs matricules triés.
+
+[Fichier : `ch06/ex06_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.6. Température la plus basse [★★]{.niveau}
+
+Une liste de tuples contient des relevés fictifs : `[("lun", 19), ("mar", 17), ("mer", 21)]`. Affichez le jour le plus frais, sans utiliser `min()`.
+
+[Fichier : `ch06/ex06_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.7. Répartition des mentions [★★★]{.niveau}
+
+À partir de `notes = [12, 8, 15, 17, 10, 6, 14, 11]`, construisez un dictionnaire qui compte les mentions : `Échec` (< 10), `Satisfaction` (de 10 à 14 exclu), `Distinction` (14 et plus).
+
+[Fichier : `ch06/ex06_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 6.8. Inventaire à deux dépôts [★★★]{.niveau}
+
+Deux dépôts ont chacun un dictionnaire produit → quantité : `{"riz": 10, "sucre": 4}` et `{"sucre": 6, "sel": 8}`. Construisez le dictionnaire du stock total, sans modifier les deux premiers.
+
+[Fichier : `ch06/ex06_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 6. Le meilleur étudiant par cours [★★★]{.niveau}
+
+On dispose de :
+
+```python
+resultats = {
+    "Amina": {"algo": 14, "python": 16},
+    "Baraka": {"algo": 17, "python": 11},
+    "Neema": {"algo": 15, "python": 18},
+}
+```
+
+Affichez, pour chaque cours, le nom et la note du meilleur étudiant. Votre programme doit continuer à fonctionner si l'on ajoute un cours ou un étudiant.
+
+[Fichier : `ch06/ex06_9.py`]{.niveau}
+:::

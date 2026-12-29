@@ -1,0 +1,249 @@
+---
+title: "Chapitre 0. Présentation du cours"
+---
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- expliquer ce qu'est un programme et à quoi sert un langage de programmation ;
+- distinguer un algorithme d'un programme ;
+- situer Python parmi les langages et citer ses principaux usages ;
+- organiser votre travail pour progresser régulièrement.
+
+**Prérequis :** aucun. Il suffit de savoir utiliser un clavier et enregistrer un fichier.
+:::
+
+## Pourquoi apprendre la programmation ?
+
+Imaginez l'appariteur d'une faculté qui doit calculer la moyenne de 300 étudiants dans 10 cours. À la main, avec une calculatrice, cela représente 3 000 notes à taper, plusieurs jours de travail et presque sûrement des erreurs. Un programme d'une vingtaine de lignes fait ce calcul en moins d'une seconde, et il le refera sans fatigue l'année suivante.
+
+Programmer, c'est expliquer à une machine comment accomplir une tâche. Pour un informaticien, c'est aussi une façon de penser : découper un gros problème en petites étapes, vérifier chacune d'elles, puis assembler le tout. Cette méthode vous servira dans tous vos autres cours, même ceux qui n'utilisent pas Python.
+
+## Qu'est-ce qu'un programme informatique ?
+
+Un **programme** est une suite d'instructions écrites dans un langage que l'ordinateur peut exécuter. L'ordinateur les suit dans l'ordre, exactement comme elles sont écrites. Il ne devine rien et ne corrige rien : si une instruction est fausse, le résultat sera faux.
+
+Prenons la préparation du thé.
+
+1. Verser de l'eau dans la casserole.
+2. Chauffer l'eau jusqu'à ébullition.
+3. Ajouter les feuilles de thé.
+4. Attendre cinq minutes.
+5. Filtrer et servir.
+
+Un ami comprendra cette recette même si vous oubliez une étape. Un ordinateur, lui, demanderait : quelle quantité d'eau ? Quelle casserole ? Que faire si l'eau ne bout pas ? Apprendre à programmer, c'est apprendre à être **précis**.
+
+La plupart des programmes suivent le même schéma :
+
+```{mermaid}
+%%| echo: false
+%%| fig-cap: "Le schéma général d'un programme."
+flowchart LR
+  A["Entrées<br/>notes de l'étudiant"] --> B["Traitement<br/>calcul de la moyenne"] --> C["Sorties<br/>moyenne et mention"]
+```
+
+::: {.distinguer}
+**À distinguer : algorithme et programme**
+
+Un **algorithme** est une méthode, décrite étape par étape, pour résoudre un problème. Il peut être écrit en français sur une feuille et ne dépend d'aucun ordinateur.
+
+Un **programme** est la traduction de cet algorithme dans un langage de programmation. Le même algorithme peut donner un programme en Python, un autre en C et un troisième en Java.
+:::
+
+## Qu'est-ce qu'un langage de programmation ?
+
+Le processeur d'un ordinateur ne comprend que des nombres, appelés *langage machine*. Écrire directement ces nombres serait long et pénible. Un **langage de programmation** est un intermédiaire : il est assez lisible pour un humain et assez précis pour être traduit en langage machine.
+
+Comme une langue humaine, il possède :
+
+- un **vocabulaire** : quelques mots réservés comme `if`, `for` ou `while` ;
+- une **syntaxe** : les règles qui disent comment assembler ces mots ;
+- une **sémantique** : le sens de ce qui est écrit.
+
+La phrase « La table mange le lundi » respecte la grammaire du français, mais n'a pas de sens. De même, un programme peut avoir une syntaxe correcte et donner un résultat absurde. Vous rencontrerez les deux sortes d'erreurs.
+
+## Qu'est-ce que Python ?
+
+Python est un langage créé par le Néerlandais Guido van Rossum, dont la première version publique date de 1991. Son nom vient de la troupe d'humoristes britanniques *Monty Python*, et non du serpent. Il est gratuit et son code source est ouvert.
+
+Nous l'avons choisi pour ce cours parce que sa syntaxe est courte et proche de l'écriture naturelle. Voici un programme complet :
+
+```{python}
+notes = [12, 15, 9, 14]
+moyenne = sum(notes) / len(notes)
+print("La moyenne est", moyenne)
+```
+
+Vous n'avez pas besoin de comprendre chaque détail aujourd'hui. Remarquez seulement que l'on peut presque lire ce programme à voix haute : *notes* contient quatre nombres, *moyenne* est leur somme divisée par leur nombre, puis on affiche le résultat.
+
+Python est un langage **interprété** : un logiciel, l'interpréteur Python, lit votre programme et l'exécute immédiatement. Vous pouvez donc écrire trois lignes, les tester, corriger, puis continuer.
+
+### Domaines d'application
+
+| Domaine | Exemple d'utilisation |
+|:--|:--|
+| Gestion | Bulletins de notes, stock d'une boutique, factures |
+| Analyse de données | Relevés de pluie, résultats d'une enquête de santé |
+| Intelligence artificielle | Reconnaissance d'images, traduction automatique |
+| Développement web | Partie serveur d'un site ou d'une application |
+| Automatisation | Renommer 500 fichiers, envoyer un rapport chaque semaine |
+| Recherche scientifique | Simulation, calcul numérique, bio-informatique |
+
+## L'environnement de travail
+
+Trois outils reviendront pendant tout le cours :
+
+| Outil | Rôle | Quand l'utiliser |
+|:--|:--|:--|
+| **Python** | L'interpréteur qui exécute vos programmes | Toujours |
+| **VS Code** | L'éditeur dans lequel vous écrivez des fichiers `.py` | Exercices et projets |
+| **Jupyter Notebook** | Un document qui mélange texte, code et résultats | Séances guidées |
+
+Si votre ordinateur est ancien, ou si vous n'en avez pas, **Google Colab** permet d'écrire du Python dans un navigateur. Il demande une connexion internet et un compte Google. La page [Installation des outils](../installation.qmd) décrit chaque étape.
+
+## Comment apprendre efficacement ?
+
+On n'apprend pas à nager en lisant un livre sur la natation. De la même façon, lire un programme et le comprendre ne suffit pas : il faut en écrire soi-même.
+
+1. **Tapez les exemples.** Ne faites pas de copier-coller. En tapant, vous remarquerez les deux-points, les guillemets et l'indentation.
+2. **Prédisez avant d'exécuter.** Dites à voix haute ce que le programme va afficher, puis vérifiez. Un écart entre votre prédiction et le résultat vous apprend quelque chose.
+3. **Modifiez.** Changez une valeur, supprimez une ligne, provoquez une erreur exprès.
+4. **Travaillez souvent.** Trente minutes par jour valent mieux que quatre heures le dimanche.
+5. **Cherchez avant de regarder la solution.** Donnez-vous au moins vingt minutes par exercice.
+
+La page [Apprendre à programmer](../guide/conseils.qmd) développe ces conseils.
+
+## Erreurs fréquentes au début
+
+::: {.callout-warning title="Idées fausses à abandonner"}
+- **« Il faut être fort en mathématiques. »** Pour ce cours, les quatre opérations et les pourcentages suffisent. La rigueur compte davantage.
+- **« Un message d'erreur veut dire que je suis mauvais. »** Les programmeurs expérimentés en voient tous les jours. Le message est une aide : il indique souvent la ligne à corriger.
+- **« Je dois tout mémoriser. »** On retient ce que l'on utilise. Le reste se retrouve dans la documentation.
+- **« Une solution trouvée sur internet ou donnée par une IA suffit. »** Si vous ne pouvez pas l'expliquer ligne par ligne, vous n'avez pas encore appris.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Donner des instructions précises
+
+Écrivez les étapes qui permettent de trouver la plus grande de trois notes écrites sur trois cartes posées face cachée, en ne retournant qu'une carte à la fois.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+1. Retourner la première carte et retenir sa note : c'est la plus grande note connue.
+2. Retourner la deuxième carte. Si sa note dépasse la note retenue, retenir cette nouvelle note.
+3. Faire de même avec la troisième carte.
+4. Annoncer la note retenue.
+
+Remarquez que la même méthode fonctionne avec 300 cartes : on répète l'étape 2. C'est déjà un vrai algorithme, que nous programmerons au [chapitre 11](11-algorithmique.qmd).
+:::
+
+::: {.exercice}
+#### Exemple 2. Entrées, traitement, sorties
+
+Un taximan veut connaître son bénéfice de la journée. Quelles sont les entrées, le traitement et la sortie ?
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+- **Entrées :** la recette de la journée, le montant dépensé en carburant, les autres dépenses.
+- **Traitement :** recette − carburant − autres dépenses.
+- **Sortie :** le bénéfice, qui peut être négatif si les dépenses dépassent la recette.
+:::
+
+## Exercices à résoudre
+
+Ces exercices se font sur papier. Les réponses n'ont pas une forme unique : comparez les vôtres avec celles d'un camarade.
+
+::: {.exercice}
+#### Exercice 0.1. Le trajet [★]{.niveau}
+Décrivez, étape par étape, votre trajet de la maison à l'université. Donnez ensuite votre texte à quelqu'un qui ne connaît pas le chemin : quelles questions pose-t-il ?
+:::
+
+::: {.exercice}
+#### Exercice 0.2. Entrées et sorties [★]{.niveau}
+Pour chacun des problèmes suivants, indiquez les entrées, le traitement et les sorties : (a) convertir des dollars en francs congolais ; (b) calculer la facture d'électricité d'un ménage ; (c) décider si un étudiant réussit un cours.
+:::
+
+::: {.exercice}
+#### Exercice 0.3. Algorithme ou programme ? [★]{.niveau}
+Classez : une recette de *sombe* ; un fichier `moyenne.py` ; la méthode de la division apprise à l'école primaire ; une application de messagerie ; les étapes pour changer une roue.
+:::
+
+::: {.exercice}
+#### Exercice 0.4. L'instruction ambiguë [★]{.niveau}
+« Ajoutez un peu de sel et laissez cuire suffisamment. » Réécrivez cette instruction pour qu'une machine puisse la suivre.
+:::
+
+::: {.exercice}
+#### Exercice 0.5. Trouver l'erreur [★★]{.niveau}
+Voici un algorithme pour calculer la moyenne de trois notes : « 1. Additionner les deux premières notes. 2. Diviser par 3. 3. Ajouter la troisième note. » Testez-le avec 12, 12 et 12. Quel résultat obtenez-vous ? Corrigez-le.
+:::
+
+::: {.exercice}
+#### Exercice 0.6. La file d'attente [★★]{.niveau}
+Décrivez un algorithme pour ranger dix étudiants du plus petit au plus grand, en ne comparant que deux étudiants à la fois.
+:::
+
+::: {.exercice}
+#### Exercice 0.7. Rendre la monnaie [★★]{.niveau}
+Un vendeur doit rendre 3 700 FC avec des billets de 1 000, 500, 200 et 100 FC, en utilisant le moins de billets possible. Décrivez sa méthode, puis vérifiez-la avec 2 900 FC.
+:::
+
+::: {.exercice}
+#### Exercice 0.8. Un problème de votre entourage [★★★]{.niveau}
+Trouvez dans votre famille, votre quartier ou votre église une tâche répétitive qu'un programme pourrait faire. Décrivez ses entrées, son traitement et ses sorties. Gardez cette feuille : elle peut devenir votre projet final.
+:::
+
+::: {.defi}
+### Défi. Deviner un nombre
+
+Un ami pense à un nombre entre 1 et 100. À chaque proposition, il répond « plus grand », « plus petit » ou « gagné ». Trouvez une stratégie qui garantit de gagner en sept essais au maximum et expliquez pourquoi elle fonctionne.
+:::
+
+## Résumé
+
+::: {.resume}
+- Un programme est une suite d'instructions exécutées dans l'ordre par l'ordinateur.
+- Un algorithme est une méthode ; un programme en est la traduction dans un langage.
+- La plupart des programmes reçoivent des entrées, les traitent et produisent des sorties.
+- Python est gratuit, interprété et lisible ; il sert aussi bien à la gestion qu'à la recherche.
+- On apprend à programmer en écrivant des programmes, un peu chaque jour.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Une recette de cuisine bien détaillée ressemble surtout à…
+
+- [ ] un langage de programmation
+- [x] un algorithme
+- [ ] un interpréteur
+
+> Oui. C'est une méthode décrite étape par étape, indépendante de tout ordinateur.
+:::
+
+::: {.quiz}
+**2.** Que fait l'ordinateur si une instruction est correcte mais ne correspond pas à ce que vous vouliez ?
+
+- [ ] Il corrige l'instruction.
+- [ ] Il demande une confirmation.
+- [x] Il l'exécute telle qu'elle est écrite.
+
+> Oui. C'est ce qu'on appelle une erreur de logique : aucun message ne s'affiche, mais le résultat est faux.
+:::
+
+::: {.quiz}
+**3.** Que signifie « Python est un langage interprété » ?
+
+- [x] Un logiciel lit et exécute le programme directement.
+- [ ] Il faut le traduire en français avant de l'utiliser.
+- [ ] Il ne fonctionne que sur internet.
+
+> Oui. L'interpréteur Python se charge de l'exécution.
+:::
+
+## Pour aller plus loin
+
+- [Présentation de Python](https://docs.python.org/fr/3/tutorial/appetite.html), premier chapitre du tutoriel officiel, en français.
+- [Python for Everybody](https://www.py4e.com/), cours gratuit en anglais pour débutants.

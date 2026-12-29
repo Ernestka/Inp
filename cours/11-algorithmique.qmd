@@ -1,0 +1,421 @@
+---
+title: "Chapitre 11. Introduction à l'algorithmique"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- décrire un algorithme en pseudocode et par un organigramme ;
+- identifier les entrées, le traitement et les sorties d'un problème ;
+- traduire un algorithme en Python ;
+- programmer la recherche du maximum, la recherche linéaire et le tri par sélection ;
+- vérifier un algorithme à la main avec un tableau de suivi.
+
+**Prérequis :** boucles, listes et fonctions (chapitres [5](05-boucles.qmd) à [7](07-fonctions.qmd)).
+:::
+
+## Introduction : réfléchir avant de coder
+
+Un maçon ne pose pas la première brique sans plan. Devant un exercice difficile, beaucoup d'étudiants ouvrent pourtant VS Code et tapent au hasard. L'algorithmique est l'art de faire le plan : trouver la méthode **avant** de penser à la syntaxe.
+
+## Qu'est-ce qu'un algorithme ?
+
+Un algorithme est une suite **finie** d'instructions **précises** qui, à partir de données, produit le résultat attendu. Trois exigences :
+
+- **Précision** : chaque étape ne peut être comprise que d'une seule façon.
+- **Terminaison** : il s'arrête après un nombre fini d'étapes.
+- **Correction** : il donne le bon résultat pour **toutes** les données autorisées, pas seulement pour l'exemple testé.
+
+::: {.distinguer}
+**À distinguer : algorithme et programme (rappel)**
+
+L'algorithme est l'idée, indépendante de tout langage. Le programme est cette idée écrite en Python. On peut avoir un bon algorithme et un programme faux, à cause d'une faute de frappe. L'inverse existe aussi : un programme sans aucune erreur Python, mais dont la méthode est mauvaise.
+:::
+
+## Entrées, traitement, sorties
+
+Avant tout, répondez à trois questions :
+
+1. **Entrées :** de quelles données ai-je besoin ? De quel type ?
+2. **Sorties :** que dois-je produire exactement ?
+3. **Traitement :** comment passer des unes aux autres ?
+
+*Exemple : un minibus a transporté des passagers toute la journée. Quelle est la recette, une fois le carburant payé ?*
+
+| | |
+|:--|:--|
+| Entrées | nombre de passagers (entier), prix du trajet (FC), carburant (FC) |
+| Traitement | recette = passagers × prix ; bénéfice = recette − carburant |
+| Sortie | bénéfice (FC), éventuellement négatif |
+
+## Décomposer un problème
+
+Un grand problème devient abordable quand on le coupe en morceaux. *Produire le bulletin d'un étudiant* se décompose ainsi :
+
+```{mermaid}
+%%| echo: false
+flowchart TD
+  A["Produire un bulletin"] --> B["Lire les notes"]
+  A --> C["Calculer la moyenne"]
+  A --> D["Déterminer la mention"]
+  A --> E["Afficher le bulletin"]
+  B --> F["Vérifier que chaque note<br/>est entre 0 et 20"]
+```
+
+Chaque case deviendra souvent une fonction. Si une case vous paraît encore difficile, découpez-la à son tour.
+
+## Le pseudocode
+
+Le **pseudocode** décrit un algorithme en français structuré, sans se soucier de la syntaxe d'un langage. Voici les conventions de ce cours :
+
+| Pseudocode | Python |
+|:--|:--|
+| `LIRE x` | `x = input()` (avec conversion) |
+| `AFFICHER x` | `print(x)` |
+| `x ← 5` | `x = 5` |
+| `SI … ALORS … SINON … FIN SI` | `if … else` |
+| `POUR i DE 1 À n FAIRE … FIN POUR` | `for i in range(1, n + 1)` |
+| `TANT QUE … FAIRE … FIN TANT QUE` | `while …` |
+
+La flèche `←` représente l'affectation : elle évite la confusion entre le `=` de Python et l'égalité mathématique.
+
+```text
+ALGORITHME Résultat
+  LIRE note
+  SI note >= 10 ALORS
+    AFFICHER "Réussite"
+  SINON
+    AFFICHER "Échec"
+  FIN SI
+FIN
+```
+
+## Les organigrammes
+
+Un organigramme représente l'algorithme par un dessin.
+
+| Forme | Signification |
+|:--|:--|
+| Ovale | début ou fin |
+| Parallélogramme | entrée ou sortie |
+| Rectangle | traitement, calcul |
+| Losange | décision, avec deux sorties : oui et non |
+
+Une boucle apparaît comme une flèche qui **remonte**.
+
+```{mermaid}
+%%| echo: false
+%%| fig-cap: "Somme des entiers de 1 à n."
+flowchart TD
+  A(["Début"]) --> B[/"LIRE n"/]
+  B --> C["somme ← 0<br/>i ← 1"]
+  C --> D{"i <= n ?"}
+  D -- oui --> E["somme ← somme + i<br/>i ← i + 1"]
+  E --> D
+  D -- non --> F[/"AFFICHER somme"/]
+  F --> G(["Fin"])
+```
+
+Les organigrammes conviennent aux petits algorithmes. Au-delà d'une dizaine de cases, le pseudocode est plus pratique.
+
+## Du pseudocode à Python
+
+La traduction se fait ligne par ligne :
+
+::: {.columns}
+::: {.column width="48%"}
+```text
+LIRE n
+somme ← 0
+i ← 1
+TANT QUE i <= n FAIRE
+  somme ← somme + i
+  i ← i + 1
+FIN TANT QUE
+AFFICHER somme
+```
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+```python
+n = int(input("n : "))
+somme = 0
+i = 1
+while i <= n:
+    somme = somme + i
+    i = i + 1
+
+print(somme)
+```
+:::
+:::
+
+### Vérifier à la main : le tableau de suivi
+
+On joue le rôle de l'ordinateur en notant la valeur des variables à chaque tour. Pour `n = 4` :
+
+| Tour | `i` au test | `i <= 4` ? | `somme` après | `i` après |
+|--:|--:|:--|--:|--:|
+| départ | | | 0 | 1 |
+| 1 | 1 | vrai | 1 | 2 |
+| 2 | 2 | vrai | 3 | 3 |
+| 3 | 3 | vrai | 6 | 4 |
+| 4 | 4 | vrai | 10 | 5 |
+| 5 | 5 | faux | 10 | 5 |
+
+Le résultat, 10, correspond bien à 1 + 2 + 3 + 4. Cette technique est votre meilleure arme à l'examen, où vous n'avez pas toujours d'ordinateur.
+
+## Algorithmes classiques
+
+### Somme et moyenne
+
+```{python}
+def somme(valeurs):
+    total = 0
+    for v in valeurs:
+        total += v
+    return total
+
+def moyenne(valeurs):
+    return somme(valeurs) / len(valeurs)
+
+print(somme([12, 15, 9]), moyenne([12, 15, 9]))
+```
+
+Python possède déjà `sum()`. On réécrit ces fonctions ici pour comprendre leur fonctionnement.
+
+### Recherche du maximum
+
+C'est la méthode des cartes retournées du [chapitre 0](00-presentation.qmd) : on retient la plus grande valeur vue jusqu'ici.
+
+```text
+maximum ← premier élément
+POUR chaque élément v FAIRE
+  SI v > maximum ALORS
+    maximum ← v
+  FIN SI
+FIN POUR
+```
+
+```{python}
+def maximum(valeurs):
+    """Renvoie la plus grande valeur d'une liste non vide."""
+    plus_grand = valeurs[0]
+    for v in valeurs:
+        if v > plus_grand:
+            plus_grand = v
+    return plus_grand
+
+print(maximum([12, 7, 18, 15]))
+print(maximum([-5, -2, -9]))
+```
+
+Pourquoi partir de `valeurs[0]` et non de 0 ? Avec `plus_grand = 0`, le second appel donnerait 0, une valeur qui n'est même pas dans la liste. Pour le minimum, on remplace `>` par `<`.
+
+### Recherche linéaire
+
+Un étudiant figure-t-il sur la liste ? On regarde chaque nom, l'un après l'autre, et on s'arrête dès qu'on l'a trouvé.
+
+```{python}
+def rechercher(liste, cible):
+    """Renvoie l'indice de cible, ou -1 si elle est absente."""
+    for i in range(len(liste)):
+        if liste[i] == cible:
+            return i
+    return -1
+
+noms = ["Neema", "Amina", "Bahati"]
+print(rechercher(noms, "Amina"))
+print(rechercher(noms, "Furaha"))
+```
+
+Attention à la place de `return -1` : **après** la boucle. On ne peut conclure à l'absence qu'après avoir tout examiné.
+
+### Tri par sélection
+
+Pour ranger un jeu de cartes, on peut chercher la plus petite et la poser en première position, puis chercher la plus petite parmi celles qui restent, et ainsi de suite.
+
+État de la liste `[29, 10, 14, 5]` après chaque étape (la partie triée est en gras) :
+
+| Étape | Plus petit du reste | Liste |
+|--:|--:|:--|
+| départ | | 29, 10, 14, 5 |
+| 1 | 5 | **5**, 10, 14, 29 |
+| 2 | 10 | **5, 10**, 14, 29 |
+| 3 | 14 | **5, 10, 14**, 29 |
+
+```{python}
+def tri_selection(valeurs):
+    """Renvoie une nouvelle liste triée par ordre croissant."""
+    liste = valeurs.copy()
+    n = len(liste)
+    for i in range(n - 1):
+        indice_min = i
+        for j in range(i + 1, n):
+            if liste[j] < liste[indice_min]:
+                indice_min = j
+        liste[i], liste[indice_min] = liste[indice_min], liste[i]
+    return liste
+
+print(tri_selection([29, 10, 14, 5]))
+```
+
+**Explication ligne par ligne**
+
+- **Ligne 3.** On travaille sur une copie pour ne pas modifier la liste d'origine.
+- **Ligne 5.** `i` est la position à remplir. Quand il ne reste qu'un élément, il est forcément à sa place : d'où `n - 1`.
+- **Ligne 6.** On suppose que le plus petit est à la position `i`.
+- **Lignes 7 à 9.** On examine le reste et on retient l'**indice** du plus petit.
+- **Ligne 10.** On échange les deux éléments.
+
+En pratique, on utilise `sorted()`, bien plus rapide. Écrire un tri soi-même sert à apprendre à raisonner sur des boucles imbriquées. Le *tri à bulles*, une autre méthode simple, est proposé en exercice.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Coder avant de comprendre.** Résolvez d'abord un petit exemple à la main, en observant ce que vous faites.
+
+**Placer `return -1` dans un `else` à l'intérieur de la boucle.** La recherche s'arrête alors au premier élément différent.
+
+**Initialiser le maximum à 0.** Faux pour des nombres négatifs.
+
+**Ne tester qu'un seul cas.** Essayez aussi une liste d'un élément, une liste déjà triée et une liste avec des doublons.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Du français au pseudocode
+
+Écrivez en pseudocode l'algorithme qui compte les étudiants dont la note est inférieure à 10.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```text
+compteur ← 0
+POUR chaque note FAIRE
+  SI note < 10 ALORS
+    compteur ← compteur + 1
+  FIN SI
+FIN POUR
+AFFICHER compteur
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Tableau de suivi
+
+Sans ordinateur, donnez la valeur de `a` à la fin :
+
+```python
+a = 20
+b = 1
+while a > 10:
+    a = a - b
+    b = b + 2
+```
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+| Tour | `a` au test | `a` après | `b` après |
+|--:|--:|--:|--:|
+| 1 | 20 | 19 | 3 |
+| 2 | 19 | 16 | 5 |
+| 3 | 16 | 11 | 7 |
+| 4 | 11 | 4 | 9 |
+
+Au test suivant, 4 > 10 est faux. `a` vaut **4**.
+:::
+
+::: {.exercice}
+#### Exemple 3. Le jour le plus pluvieux
+
+`pluie` contient les hauteurs d'eau de chaque jour. Trouvez le **numéro du jour** (à partir de 1) le plus pluvieux.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+C'est l'algorithme du maximum, mais on retient l'indice plutôt que la valeur.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def jour_plus_pluvieux(pluie):
+    meilleur = 0
+    for i in range(1, len(pluie)):
+        if pluie[i] > pluie[meilleur]:
+            meilleur = i
+    return meilleur + 1
+
+print(jour_plus_pluvieux([4, 12, 0, 30, 7]))
+```
+:::
+
+## Exercices à résoudre
+
+Pour chacun, écrivez d'abord l'algorithme en pseudocode sur papier.
+
+{{< include _exercices/ch11.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- Un algorithme est précis, fini et correct pour toutes les données autorisées.
+- On identifie d'abord les entrées et les sorties, puis on décompose le traitement.
+- Pseudocode et organigrammes décrivent la méthode sans dépendre d'un langage.
+- Un tableau de suivi permet de vérifier un algorithme sans ordinateur.
+- Maximum, recherche linéaire et tri par sélection sont des modèles à connaître.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Dans un organigramme, que représente un losange ?
+
+- [ ] Un calcul
+- [x] Une décision
+- [ ] Une entrée
+
+> Oui. Il possède deux sorties : oui et non.
+:::
+
+::: {.quiz}
+**2.** Pourquoi initialiser le maximum avec le premier élément ?
+
+- [x] Pour que l'algorithme soit juste même avec des nombres négatifs
+- [ ] Pour aller plus vite
+- [ ] Parce que Python l'exige
+
+> Oui. Partir de 0 donnerait une valeur absente de la liste.
+:::
+
+::: {.quiz}
+**3.** Une recherche linéaire ne trouve pas la valeur dans une liste de 50 éléments. Combien d'éléments a-t-elle examinés ?
+
+- [ ] 25
+- [x] 50
+- [ ] 1
+
+> Oui. Il faut tout parcourir pour conclure à l'absence.
+:::
+
+::: {.quiz}
+**4.** Quel est l'état de `[4, 3, 1, 2]` après la première étape du tri par sélection ?
+
+- [x] `[1, 3, 4, 2]`
+- [ ] `[1, 4, 3, 2]`
+- [ ] `[3, 4, 1, 2]`
+
+> Oui. Le plus petit, 1, est **échangé** avec le premier élément, 4.
+:::
+
+## Pour aller plus loin
+
+- [Python Tutor](https://pythontutor.com/) pour visualiser les boucles imbriquées du tri.
+- [Guide des tris](https://docs.python.org/fr/3/howto/sorting.html), documentation officielle, pour utiliser `sorted()` avec des données plus complexes.

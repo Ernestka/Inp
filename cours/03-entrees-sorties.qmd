@@ -1,0 +1,337 @@
+---
+title: "Chapitre 3. Entrées et sorties"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- demander une information à l'utilisateur avec `input()` ;
+- convertir la réponse dans le type voulu ;
+- composer des messages avec les f-strings ;
+- présenter des montants et des tableaux de façon lisible.
+
+**Prérequis :** variables, types et conversions ([chapitre 2](02-variables-types.qmd)).
+:::
+
+## Introduction : dialoguer avec l'utilisateur
+
+Jusqu'ici, les données étaient écrites dans le programme. Pour calculer la moyenne d'un autre étudiant, il fallait modifier le code. Un vrai programme **demande** ses données : le même code sert alors à tout le monde, y compris à des personnes qui ne savent pas programmer.
+
+```{mermaid}
+%%| echo: false
+flowchart LR
+  A["input()<br/>lire au clavier"] --> B["int() ou float()<br/>convertir"] --> C["calculs"] --> D["print()<br/>afficher"]
+```
+
+## Lire une donnée avec `input()`
+
+```{python}
+#| include: false
+simuler("Furaha")
+```
+
+```{python}
+prenom = input("Quel est votre prénom ? ")
+print("Bienvenue,", prenom)
+```
+
+Dans la sortie ci-dessus, `Furaha` a été tapé par l'utilisateur. Voici ce qui se passe :
+
+1. `input()` affiche le message donné entre parenthèses ;
+2. le programme **s'arrête et attend** ;
+3. l'utilisateur tape sa réponse et appuie sur `Entrée` ;
+4. la réponse est rangée dans `prenom` et le programme continue.
+
+Notez l'espace avant le guillemet fermant : `"prénom ? "`. Sans elle, la réponse serait collée à la question.
+
+## `input()` renvoie toujours du texte
+
+C'est la source d'erreur numéro un du chapitre.
+
+```{python}
+#| include: false
+simuler("19")
+```
+
+```{python}
+#| error: true
+age = input("Votre âge : ")
+print(type(age))
+print(age + 1)
+```
+
+Même si l'on tape `19`, `age` contient la chaîne `"19"`. Il faut la **convertir** :
+
+```{python}
+#| include: false
+simuler("19")
+```
+
+```{python}
+age = int(input("Votre âge : "))
+print("L'an prochain, vous aurez", age + 1, "ans")
+```
+
+L'expression `int(input(...))` se lit de l'intérieur vers l'extérieur : `input` obtient un texte, puis `int` le transforme en entier.
+
+| Donnée attendue | Écriture |
+|:--|:--|
+| Un nom, une ville | `input("...")` |
+| Un nombre entier (âge, quantité) | `int(input("..."))` |
+| Un nombre décimal (note, taux) | `float(input("..."))` |
+
+Un numéro de téléphone ou de matricule est composé de chiffres, mais on ne fait pas de calcul avec : gardez-le en texte. Sinon `0991234567` perdrait son zéro initial.
+
+## Composer un message avec les f-strings
+
+Afficher plusieurs éléments avec des virgules devient vite illisible. Une **f-string** est un texte précédé de la lettre `f`, dans lequel les expressions entre accolades `{ }` sont remplacées par leur valeur.
+
+```{python}
+nom = "Baraka"
+note = 14
+print(f"{nom} a obtenu {note}/20.")
+print(f"Il lui manque {20 - note} points pour le maximum.")
+```
+
+On peut placer n'importe quelle expression entre les accolades : une variable, un calcul, un appel de fonction. Oublier le `f` est une erreur silencieuse :
+
+```{python}
+print("{nom} a obtenu {note}/20.")
+```
+
+### Mettre en forme les nombres
+
+Après l'expression, deux-points introduisent un **format**.
+
+| Format | Effet | Exemple | Résultat |
+|:--|:--|:--|:--|
+| `:.2f` | deux chiffres après le point | `f"{13.7568:.2f}"` | `13.76` |
+| `:,` | séparateur de milliers | `f"{1250000:,}"` | `1,250,000` |
+| `:.1%` | pourcentage | `f"{0.875:.1%}"` | `87.5%` |
+| `:>10` | aligné à droite sur 10 cases | `f"{42:>10}"` | 8 espaces puis `42` |
+| `:<10` | aligné à gauche sur 10 cases | `f"{'riz':<10}"` | `riz` puis 7 espaces |
+
+```{python}
+frais = 1250000
+print(f"Frais : {frais:,} FC")
+print(f"Frais : {frais:,} FC".replace(",", " "))
+```
+
+La seconde ligne remplace la virgule anglaise par une espace, comme en français. Nous étudierons `replace` au [chapitre 8](08-chaines-caracteres.qmd).
+
+### Aligner un tableau
+
+```{python}
+print(f"{'Article':<12}{'Qté':>5}{'Prix':>10}")
+print("-" * 27)
+print(f"{'Riz (kg)':<12}{5:>5}{3200:>10}")
+print(f"{'Haricots':<12}{2:>5}{2800:>10}")
+print(f"{'Huile (L)':<12}{1:>5}{6500:>10}")
+```
+
+`"-" * 27` répète le tiret 27 fois. Dans les f-strings, on utilise ici des guillemets simples à l'intérieur, car les doubles délimitent le texte.
+
+## Les options de `print()`
+
+`print()` place une espace entre les éléments (`sep`) et un retour à la ligne à la fin (`end`). On peut changer les deux :
+
+```{python}
+print("12", "05", "2026", sep="/")
+print("Chargement", end="... ")
+print("terminé")
+```
+
+## Explication ligne par ligne : le convertisseur de devises
+
+Le taux utilisé ici est un exemple ; le taux réel change chaque jour.
+
+```{python}
+#| include: false
+simuler("35", "2800")
+```
+
+```{python}
+# Convertir des dollars en francs congolais
+montant_usd = float(input("Montant en dollars : "))
+taux = float(input("Taux du jour (FC pour 1 USD) : "))
+
+montant_fc = montant_usd * taux
+
+print("-" * 30)
+print(f"{montant_usd:.2f} USD = {montant_fc:,.0f} FC")
+```
+
+- **Ligne 2.** On lit un montant. `float` accepte aussi bien `35` que `35.50`.
+- **Ligne 3.** Le taux est demandé au lieu d'être écrit dans le code, car il varie.
+- **Ligne 5.** Un seul calcul, dans une variable au nom explicite.
+- **Ligne 7.** Une ligne de séparation.
+- **Ligne 8.** `:.2f` montre les centimes ; `:,.0f` combine le séparateur de milliers et l'absence de décimales.
+
+## Présenter clairement ses résultats
+
+Un bon affichage répond à la question de l'utilisateur sans l'obliger à deviner.
+
+| À éviter | Préférable |
+|:--|:--|
+| `print(13.333333333)` | `Moyenne : 13.33/20` |
+| `input()` | `input("Nombre de kilos : ")` |
+| `98000` | `Total à payer : 98,000 FC` |
+
+Indiquez toujours l'**unité** attendue dans la question et dans la réponse.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Oublier la conversion.** Avec `a = input()` et `b = input()`, l'expression `a + b` donne `"35"` pour 3 et 5, et non 8.
+
+**Taper une virgule décimale.** L'utilisateur qui entre `12,5` provoque un `ValueError`, car Python attend `12.5`. Précisez-le dans la question. Nous apprendrons à traiter cette erreur au [chapitre 10](10-exceptions.qmd).
+
+**Mal placer les parenthèses.** `int(input("Âge : ")` n'en ferme qu'une sur deux. Comptez les ouvrantes et les fermantes.
+
+**Convertir un décimal avec `int`.** `int("12.5")` échoue. Utilisez `float`.
+:::
+
+```{python}
+#| include: false
+simuler("3", "5")
+```
+
+```{python}
+a = input("Premier nombre : ")
+b = input("Second nombre : ")
+print("Sans conversion :", a + b)
+print("Avec conversion :", int(a) + int(b))
+```
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Fiche d'inscription
+
+Demandez le nom et la promotion d'un étudiant, puis affichez une phrase de confirmation.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("Espérance", "Bac 0 Informatique")
+```
+```{python}
+nom = input("Nom : ")
+promotion = input("Promotion : ")
+print(f"{nom} est inscrit(e) en {promotion}.")
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Moyenne de deux notes
+
+Demandez deux notes, qui peuvent être décimales, et affichez leur moyenne avec un chiffre après le point.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Il faut deux conversions avec `float` et des parenthèses dans le calcul.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("12.5", "15")
+```
+```{python}
+note1 = float(input("Première note : "))
+note2 = float(input("Deuxième note : "))
+moyenne = (note1 + note2) / 2
+print(f"Moyenne : {moyenne:.1f}/20")
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Budget de transport
+
+Demandez le prix d'un trajet en FC et le nombre de jours de cours par semaine. Affichez le coût par semaine et par mois (4 semaines), sachant qu'il y a deux trajets par jour.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("1000", "5")
+```
+```{python}
+prix_trajet = int(input("Prix d'un trajet (FC) : "))
+jours = int(input("Jours de cours par semaine : "))
+
+cout_semaine = 2 * prix_trajet * jours
+cout_mois = 4 * cout_semaine
+
+print(f"Par semaine : {cout_semaine:>8,} FC")
+print(f"Par mois    : {cout_mois:>8,} FC")
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch03.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `input("message")` affiche un message, attend une réponse et la renvoie **sous forme de texte**.
+- Convertissez aussitôt avec `int()` ou `float()` si vous devez calculer.
+- Une f-string `f"...{expression}..."` insère des valeurs dans un texte.
+- `:.2f` fixe les décimales, `:,` sépare les milliers, `:>10` et `:<10` alignent.
+- Toute question et tout résultat précisent leur unité.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** L'utilisateur tape `7`. Quel est le type de `x` après `x = input()` ?
+
+- [ ] `int`
+- [x] `str`
+- [ ] Cela dépend de ce qui est tapé.
+
+> Oui. `input()` renvoie toujours une chaîne de caractères.
+:::
+
+::: {.quiz}
+**2.** Qu'affiche `print(f"{2 + 3}")` ?
+
+- [x] `5`
+- [ ] `2 + 3`
+- [ ] `{2 + 3}`
+
+> Oui. L'expression entre accolades est calculée.
+:::
+
+::: {.quiz}
+**3.** Que donne `f"{4.678:.1f}"` ?
+
+- [ ] `4.6`
+- [x] `4.7`
+- [ ] `4.68`
+
+> Oui. Un seul chiffre après le point, avec arrondi.
+:::
+
+::: {.quiz}
+**4.** Comment lire correctement une note qui peut être décimale ?
+
+- [ ] `int(input("Note : "))`
+- [ ] `input(float("Note : "))`
+- [x] `float(input("Note : "))`
+
+> Oui. `input` est exécuté en premier, puis `float` convertit la réponse.
+:::
+
+## Pour aller plus loin
+
+- [Les entrées/sorties](https://docs.python.org/fr/3/tutorial/inputoutput.html), tutoriel officiel en français.
+- [Mini-langage de mise en forme](https://docs.python.org/fr/3/library/string.html#format-specification-mini-language), la liste complète des formats. À consulter au besoin, pas à apprendre.

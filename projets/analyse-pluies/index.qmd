@@ -1,0 +1,92 @@
+---
+title: "Projet. Analyse de la pluviométrie"
+---
+
+**Niveau :** ★★ (intermédiaire)
+
+## Énoncé
+
+Une station scolaire relève chaque jour la hauteur de pluie. Certains relevés manquent, d'autres sont mal saisis. Écrivez un programme qui lit le fichier, écarte les lignes incorrectes, calcule des statistiques et dessine un graphique textuel. Les données fournies sont **fictives**.
+
+## Objectifs pédagogiques
+
+- Nettoyer des données avant de les analyser.
+- Calculer moyenne, médiane et maximum.
+- Regrouper des valeurs par mois avec un dictionnaire.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Lecture du CSV et rejet des lignes incorrectes | 10 |
+| 2 | Total par mois | 8 |
+| 3 | Moyenne, médiane et maximum | 8 |
+| 4 | Plus longue période sans pluie | 8 |
+| 5 | Graphique textuel par mois | 6 |
+
+### Règles à respecter
+
+- Une hauteur négative ou non numérique est rejetée et comptée.
+- Un relevé rejeté est ignoré dans tous les calculs.
+- Le programme indique toujours combien de lignes ont été rejetées.
+
+## Concepts Python à mobiliser
+
+Fichiers CSV, exceptions, dictionnaires, chaînes, algorithmes sur les listes (chapitres 6 à 12).
+
+## Étapes de réalisation
+
+1. Observer `pluies.csv` dans un éditeur et repérer les anomalies.
+2. Écrire `charger`, qui renvoie les relevés valides et le nombre de lignes rejetées.
+3. Écrire `total_par_mois`.
+4. Écrire `mediane` et la tester avec un nombre pair, puis impair, de valeurs.
+5. Écrire `plus_longue_secheresse`.
+6. Dessiner le graphique.
+
+## Exemples d'entrée et de sortie
+
+Le fichier [`pluies.csv`](pluies.csv) contient deux colonnes, `date` et `mm`. Extrait :
+
+```text
+date,mm
+2026-01-01,12.0
+2026-01-02,0
+2026-01-03,panne
+2026-01-04,-3
+```
+
+```text
+Relevés valides : 12   Lignes rejetées : 3
+Total : 97.5 mm   Moyenne : 8.1 mm   Médiane : 5.0 mm
+Jour le plus pluvieux : 2026-02-03 (30.0 mm)
+Plus longue période sans pluie : 3 relevés consécutifs
+
+2026-01  ████ 42.5
+2026-02  █████ 55.0
+```
+
+Dans le graphique, un bloc représente 10 mm entiers.
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Comparer deux stations.
+- Classer les jours en « sec », « pluie faible » et « forte pluie ».
+- Tracer la courbe avec la bibliothèque `matplotlib`.

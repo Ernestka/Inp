@@ -1,0 +1,194 @@
+---
+title: "Chapitre 14. Projet final"
+---
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- choisir un projet réaliste et en délimiter le contenu ;
+- avancer par versions successives ;
+- documenter et présenter votre travail ;
+- évaluer votre propre programme à l'aide d'une grille.
+
+**Prérequis :** [chapitre 13](13-applications.qmd). Le projet peut être commencé dès le chapitre 10.
+:::
+
+## Introduction : votre premier vrai programme
+
+Dans un exercice, l'énoncé décide presque tout à votre place. Dans un projet, vous faites des choix : quelles données, quelles fonctions, dans quel ordre. Vous allez rencontrer des blocages. C'est normal, et c'est là que l'on apprend le plus.
+
+Les modalités décrites ici (durée, taille des groupes, barème) sont des **propositions de l'enseignant**, à confirmer au début du cours.
+
+## Choisir un sujet
+
+Six sujets détaillés sont proposés. Chacun contient un énoncé, les objectifs, les fonctionnalités attendues, les étapes, des exemples d'entrée et de sortie, une grille d'évaluation et des extensions.
+
+| Sujet | Idée | Difficulté |
+|:--|:--|:-:|
+| [Calculatrice scientifique](../projets/calculatrice/index.qmd) | Opérations, historique, gestion des erreurs | ★ |
+| [Suivi de la consommation électrique](../projets/suivi-electricite/index.qmd) | Relevés mensuels et facture par tranches | ★ |
+| [Gestion des notes](../projets/gestion-notes/index.qmd) | Moyennes, mentions, classement, fichier CSV | ★★ |
+| [Analyse de la pluviométrie](../projets/analyse-pluies/index.qmd) | Statistiques et graphique textuel | ★★ |
+| [Gestion d'une bibliothèque](../projets/gestion-bibliotheque/index.qmd) | Livres, prêts, retours, recherche | ★★★ |
+| [Gestion d'un petit commerce](../projets/gestion-commerce/index.qmd) | Stock, ventes, bénéfice, alertes | ★★★ |
+
+Vous pouvez aussi proposer votre propre sujet, par exemple celui de l'exercice 0.8. Rédigez alors une page qui précise le besoin, les données, au moins cinq fonctionnalités et un exemple d'utilisation, puis faites-la valider.
+
+::: {.callout-tip title="Bien choisir"}
+Prenez un sujet que vous pouvez terminer. Un programme simple, juste et bien expliqué vaut mieux qu'une application ambitieuse qui ne démarre pas.
+:::
+
+## Avancer par versions
+
+```{mermaid}
+%%| echo: false
+flowchart LR
+  A["Version 0<br/>données et 2 fonctions testées"] --> B["Version 1<br/>menu minimal"] --> C["Version 2<br/>saisies sûres"] --> D["Version 3<br/>fichiers"] --> E["Version finale<br/>nettoyage, extensions"]
+```
+
+Gardez une copie de chaque version qui fonctionne : `projet_v1.py`, `projet_v2.py`. Si une modification casse tout, vous pourrez revenir en arrière.
+
+### Calendrier proposé
+
+| Semaine | Travail | À remettre |
+|:-:|:--|:--|
+| 1 | Choix du sujet, entrées et sorties, liste des fonctions | Une page de conception |
+| 2 | Fonctions de calcul avec tests `assert` | Version 0 |
+| 3 | Menu, saisies sûres, fichiers | Version 2 |
+| 4 | Corrections, documentation, préparation de la présentation | Version finale |
+
+## Exemple de page de conception
+
+*Sujet : carnet de dettes d'une boutique.*
+
+- **Besoin.** La vendeuse note les dettes des clients sur un cahier et s'y perd.
+- **Données.** Un dictionnaire : nom du client → montant dû en FC.
+- **Fonctions.** `ajouter_dette(dettes, nom, montant)`, `payer(dettes, nom, montant)`, `total(dettes)`, `charger(fichier)`, `enregistrer(dettes, fichier)`, `menu()`.
+- **Règles.** Un montant est strictement positif. On ne peut pas payer plus que sa dette. Un client dont la dette atteint 0 disparaît de la liste.
+- **Exemple.** Amina doit 5 000 FC, paie 2 000 FC : il reste 3 000 FC.
+
+Les **règles** se transforment directement en tests :
+
+```{python}
+def payer(dettes, nom, montant):
+    """Enregistre un paiement ; supprime le client dont la dette est nulle."""
+    if nom not in dettes:
+        raise ValueError("Client inconnu.")
+    if montant <= 0 or montant > dettes[nom]:
+        raise ValueError("Montant incorrect.")
+    dettes[nom] -= montant
+    if dettes[nom] == 0:
+        del dettes[nom]
+
+dettes = {"Amina": 5000}
+payer(dettes, "Amina", 2000)
+assert dettes == {"Amina": 3000}
+payer(dettes, "Amina", 3000)
+assert dettes == {}
+print("Les règles sont respectées.")
+```
+
+**Explication.** Les lignes 3 à 6 refusent les cas interdits avant toute modification. La ligne 7 met la dette à jour, et les lignes 8 et 9 appliquent la troisième règle. Les tests reprennent l'exemple de la page de conception.
+
+## Ce qui est attendu
+
+1. Le programme, dans un ou plusieurs fichiers `.py`, avec des docstrings.
+2. Un fichier `README.txt` : but, mode d'emploi, limites connues, auteurs.
+3. Des tests `assert` pour au moins trois fonctions.
+4. Une présentation de 10 minutes : démonstration, explication d'une fonction choisie par l'enseignant, difficulté rencontrée.
+
+::: {.callout-important title="Expliquer son code"}
+Vous devez pouvoir expliquer chaque ligne de votre programme. Si vous avez utilisé une aide (camarade, site web, outil d'intelligence artificielle), indiquez-le dans le `README.txt`.
+:::
+
+## Grille d'évaluation générale
+
+Total sur 100 points. Chaque sujet précise les 40 points de fonctionnalités.
+
+| Critère | Points | Très bien | À améliorer |
+|:--|:-:|:--|:--|
+| Fonctionnalités | 40 | Toutes présentes et justes | Plusieurs manquent ou échouent |
+| Organisation du code | 20 | Fonctions courtes, calcul séparé de l'affichage | Un seul bloc de code |
+| Robustesse | 10 | Une mauvaise saisie n'arrête pas le programme | Plante facilement |
+| Lisibilité et documentation | 10 | Noms clairs, docstrings, README | Noms obscurs, aucun commentaire |
+| Tests | 5 | Cas ordinaires et limites | Aucun test |
+| Présentation et explication | 15 | Explique et modifie son code avec aisance | Ne peut pas expliquer |
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="Ce qui fait échouer un projet"}
+- Commencer la semaine de la remise.
+- Écrire 200 lignes avant la première exécution.
+- Ajouter des extensions alors que les fonctions de base ne marchent pas.
+- Dans un groupe, laisser une seule personne programmer.
+- Ne pas faire de copie de sauvegarde. Une clé USB perdue ne doit pas signifier un projet perdu.
+:::
+
+## Exercices de préparation
+
+::: {.exercice}
+#### Exercice 14.1. Reformuler [★]{.niveau}
+Expliquez le sujet choisi en trois phrases à une personne qui ne programme pas. Notez ses questions.
+:::
+
+::: {.exercice}
+#### Exercice 14.2. Données [★]{.niveau}
+Écrivez à la main, en Python, un exemple complet de la structure de données principale avec trois éléments.
+:::
+
+::: {.exercice}
+#### Exercice 14.3. Liste des fonctions [★★]{.niveau}
+Pour chaque fonctionnalité, donnez le nom de la fonction, ses paramètres et ce qu'elle renvoie. N'écrivez pas encore le corps.
+:::
+
+::: {.exercice}
+#### Exercice 14.4. Tests d'abord [★★]{.niveau}
+Écrivez cinq `assert` pour votre fonction la plus importante, avant de la programmer. Au moins deux doivent porter sur des cas limites.
+:::
+
+::: {.exercice}
+#### Exercice 14.5. Maquette du menu [★]{.niveau}
+Dessinez sur papier ce que l'utilisateur verra à l'écran, du lancement à la fermeture.
+:::
+
+::: {.exercice}
+#### Exercice 14.6. Scénario de catastrophe [★★]{.niveau}
+Listez cinq façons dont un utilisateur maladroit pourrait faire échouer votre programme et la réaction prévue pour chacune.
+:::
+
+::: {.exercice}
+#### Exercice 14.7. Relecture croisée [★★]{.niveau}
+Échangez une fonction avec un autre groupe. Chacun décrit ce que fait la fonction de l'autre sans explication orale. Ce qui n'est pas compris doit être renommé ou commenté.
+:::
+
+::: {.exercice}
+#### Exercice 14.8. Autoévaluation [★★★]{.niveau}
+Appliquez la grille d'évaluation à votre version 2. Justifiez chaque note et choisissez les deux améliorations les plus rentables avant la remise.
+:::
+
+## Résumé
+
+::: {.resume}
+- Un projet commence par une page de conception, pas par du code.
+- On avance par versions qui fonctionnent.
+- Les règles du sujet deviennent des tests.
+- La capacité à expliquer son code fait partie de l'évaluation.
+:::
+
+## Autoévaluation
+
+Avant de remettre votre travail, vérifiez :
+
+- [ ] Le programme démarre depuis un dossier vide, sans fichier de données.
+- [ ] Une lettre tapée à la place d'un nombre ne l'arrête pas.
+- [ ] Les données sont retrouvées après fermeture et relance.
+- [ ] Chaque fonction a une docstring.
+- [ ] Les tests passent.
+- [ ] Le `README.txt` indique comment lancer le programme.
+- [ ] Je peux expliquer chaque fonction sans la relire.
+
+## Pour aller plus loin
+
+- [Bonnes pratiques](../ressources/bonnes-pratiques.qmd) pour relire votre code.
+- [Règles de soumission](../guide/soumission.qmd) des travaux.
+- Après ce cours : la programmation orientée objet, les bases de données, le développement web ou l'analyse de données avec `pandas`.

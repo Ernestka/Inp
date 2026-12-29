@@ -1,0 +1,82 @@
+---
+title: "Examen blanc"
+---
+
+::: {.callout-note title="Modèle d'examen"}
+**Durée proposée : 3 heures. Total : 60 points.** Sur papier, sans ordinateur ni téléphone. Une feuille A4 manuscrite de syntaxe est autorisée dans cette proposition. Une petite faute de syntaxe est peu pénalisée ; le raisonnement compte. Ce modèle n'est pas un sujet officiel.
+:::
+
+## Partie A. Lire et prévoir (15 points)
+
+**Question 1** (3 points). Qu'affiche ce programme ?
+
+```python
+x = 17
+y = x // 5
+x = x % 5
+print(x, y, x > y, x + y == 5)
+```
+
+**Question 2** (4 points). Établissez le tableau de suivi de `n` et `c`, puis donnez l'affichage.
+
+```python
+n = 40
+c = 0
+while n > 5:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = n - 3
+    c += 1
+print(n, c)
+```
+
+**Question 3** (4 points). Qu'affiche ce programme ? Expliquez la dernière ligne affichée.
+
+```python
+def modifier(liste, n):
+    liste.append(n)
+    n = n + 1
+    return n
+
+a = [1, 2]
+b = 5
+print(modifier(a, b))
+print(a)
+print(b)
+```
+
+**Question 4** (4 points). Pour chaque ligne, donnez le résultat ou le nom de l'exception : (a) `"Goma"[4]` ; (b) `int("8") + 2` ; (c) `len({1, 2, 2, 3})` ; (d) `{"a": 1}["A"]`.
+
+## Partie B. Expliquer et corriger (15 points)
+
+**Question 5** (4 points). Expliquez, avec un court exemple pour chacune, la différence entre : (a) paramètre et argument ; (b) `print()` et `return`.
+
+**Question 6** (6 points). Cette fonction devrait renvoyer la moyenne des notes supérieures ou égales à 10, ou `None` s'il n'y en a pas. Elle contient **quatre** erreurs. Indiquez-les et réécrivez la fonction.
+
+```python
+def moyenne_reussites(notes)
+    total = 0
+    nombre = 0
+    for note in notes:
+        if note > 10:
+            total = note
+            nombre += 1
+    return total / nombre
+```
+
+**Question 7** (5 points). Proposez cinq tests pour la fonction corrigée, avec le résultat attendu. Au moins deux sont des cas limites. Justifiez ces deux-là.
+
+## Partie C. Programmer (20 points)
+
+**Question 8** (6 points). Un taxi-moto facture 1 000 FC pour les deux premiers kilomètres (forfait), puis 300 FC par kilomètre supplémentaire. Après 20 heures, le total est majoré de 50 %. Écrivez `prix_course(km, heure)`, où `km` et `heure` sont des entiers et `heure` est comprise entre 0 et 23. On considère la majoration à partir de 20 heures incluses. Une distance négative ou nulle provoque une `ValueError`. Calculez à la main `prix_course(5, 21)`.
+
+**Question 9** (6 points). `emprunts` est une liste de tuples `(etudiant, livre)`. Écrivez `compter_emprunts(emprunts)`, qui renvoie un dictionnaire étudiant → nombre d'emprunts, puis `plus_actif(emprunts)`, qui renvoie le nom de l'étudiant qui a emprunté le plus de livres. On suppose qu'il n'y a pas d'égalité ; une liste vide donne `None`.
+
+**Question 10** (8 points). Le fichier `presences.txt` contient une ligne par étudiant : le nom, un point-virgule, puis le nombre de présences sur 15 séances, par exemple `Amina;13`. Certaines lignes sont incorrectes. Écrivez un programme qui lit le fichier, ignore les lignes incorrectes et écrit dans `alerte.txt` les noms des étudiants présents à moins de 75 % des séances. Prévoyez l'absence du fichier.
+
+## Partie D. Concevoir (10 points)
+
+**Question 11** (6 points). On cherche, dans une liste de prix, **l'écart** entre l'article le plus cher et le moins cher. (a) Donnez les entrées et la sortie. (b) Écrivez l'algorithme en pseudocode, avec un seul parcours de la liste et sans fonction toute faite. (c) Quelle est sa complexité ? Justifiez.
+
+**Question 12** (4 points). Pour savoir si deux étudiants d'une promotion ont le même numéro de téléphone, Baraka compare chaque numéro à tous les autres. Neema place chaque numéro dans un ensemble après avoir vérifié qu'il n'y est pas déjà. Comparez les deux méthodes pour 50 étudiants, puis pour 50 000.

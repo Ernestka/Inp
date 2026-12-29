@@ -1,0 +1,71 @@
+::: {.exercice}
+#### Exercice 8.1. Nom propre [★]{.niveau}
+
+Écrivez `nettoyer_nom(texte)`, qui enlève les espaces aux extrémités et met une majuscule à chaque mot.
+
+[Fichier : `ch08/ex08_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.2. Oui ou non [★]{.niveau}
+
+Écrivez `est_oui(reponse)`, qui renvoie `True` pour `oui`, `o`, `OUI`, ` Oui `, etc.
+
+[Fichier : `ch08/ex08_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.3. Masquer un numéro [★]{.niveau}
+
+Écrivez `masquer(numero)`, qui remplace tous les caractères par `*`, sauf les trois derniers. `masquer("0991234567")` donne `"*******567"`.
+
+[Fichier : `ch08/ex08_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.4. Extension d'un fichier [★★]{.niveau}
+
+Écrivez `extension(nom)`, qui renvoie l'extension en minuscules, sans le point, ou une chaîne vide s'il n'y en a pas.
+
+[Fichier : `ch08/ex08_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.5. Mot le plus long [★★]{.niveau}
+
+Écrivez `mot_le_plus_long(phrase)`. En cas d'égalité, renvoyez le premier. Une phrase vide donne `""`.
+
+[Fichier : `ch08/ex08_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.6. Palindrome [★★]{.niveau}
+
+Un palindrome se lit dans les deux sens, comme « kayak ». Écrivez `est_palindrome(texte)`, en ignorant les espaces et les majuscules.
+
+[Fichier : `ch08/ex08_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.7. Générer des matricules [★★]{.niveau}
+
+Écrivez `matricule(nom, numero, annee)`, qui renvoie les trois premières lettres du nom en majuscules, l'année sur deux chiffres et le numéro sur quatre chiffres : `matricule("Furaha", 27, 2026)` donne `"FUR-26-0027"`.
+
+[Fichier : `ch08/ex08_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 8.8. Mot de passe robuste [★★★]{.niveau}
+
+Écrivez `problemes(mot_de_passe)`, qui renvoie la liste des défauts parmi `"trop court"` (moins de 8 caractères), `"sans chiffre"`, `"sans majuscule"`. Une liste vide signifie que tout va bien.
+
+[Fichier : `ch08/ex08_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 8. Le code de César [★★★]{.niveau}
+
+Pour coder un message, on décale chaque lettre de `cle` positions dans l'alphabet ; après `z`, on revient à `a`. Écrivez `cesar(texte, cle)` pour des lettres minuscules sans accent ; les autres caractères restent inchangés. Comment décoder un message avec la même fonction ?
+
+[Fichier : `ch08/ex08_9.py`]{.niveau}
+:::

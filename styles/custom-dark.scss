@@ -1,0 +1,39 @@
+/*-- scss:defaults --*/
+$body-bg: #101828;
+$body-color: #d9e0ec;
+$primary: #8fb4ea;
+$link-color: #9cc0f2;
+$border-color: #2c3a54;
+$navbar-bg: #0b1220;
+$navbar-fg: #e8edf6;
+$navbar-hl: #f3b34c;
+$sidebar-bg: #0d1524;
+$sidebar-fg: #b9c4d8;
+$sidebar-hl: #ffffff;
+$footer-bg: #0b1220;
+$footer-fg: #a5b2c9;
+$code-block-bg: #18233a;
+$code-color: #f3bd72;
+$mermaid-bg-color: #18233a;
+$mermaid-edge-color: #a5b2c9;
+$mermaid-node-fg-color: #8fb4ea;
+$mermaid-fg-color: #e8edf6;
+$mermaid-label-bg-color: #101828;
+$mermaid-label-fg-color: #e8edf6;
+
+/*-- scss:rules --*/
+:root {
+  --c-page: #101828;
+  --c-titre: #e8edf6;
+  --c-accent: #f3b34c;
+  --c-fond2: #18233a;
+  --c-bord: #2c3a54;
+  --c-doux: #a5b2c9;
+  --c-ok: #7fd0a3;
+  --c-non: #f19a9a;
+  --c-exo: #1d2536;
+}
+.btn-cours { background: #f3b34c; color: #14284b !important; border-color: #f3b34c; }
+.btn-cours:hover { background: #ffc566; }
+.btn-second { background: transparent; color: #e8edf6 !important; border-color: #a5b2c9; }
+.btn-second:hover { background: #18233a; }

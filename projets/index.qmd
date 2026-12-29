@@ -1,0 +1,22 @@
+---
+title: "Sujets de projet"
+---
+
+Six projets pour débutants, à réaliser seul ou à deux. Chaque page contient l'énoncé, les fonctionnalités notées, les étapes, des exemples d'entrée et de sortie, une grille d'évaluation et des extensions.
+
+| Projet | Ce que vous pratiquerez | Niveau |
+|:--|:--|:-:|
+| [Calculatrice scientifique](calculatrice/index.qmd) | Analyse d'une saisie, exceptions, historique | ★ |
+| [Suivi de la consommation électrique](suivi-electricite/index.qmd) | Tarif par tranches, tableaux | ★ |
+| [Gestion des notes](gestion-notes/index.qmd) | Dictionnaires, classement, CSV | ★★ |
+| [Analyse de la pluviométrie](analyse-pluies/index.qmd) | Nettoyage de données, statistiques | ★★ |
+| [Gestion d'une bibliothèque](gestion-bibliotheque/index.qmd) | Règles de gestion, recherche | ★★★ |
+| [Gestion d'un petit commerce](gestion-commerce/index.qmd) | Stock, ventes, bénéfice | ★★★ |
+
+[Télécharger tous les fichiers de départ (.zip)](../assets/telechargements/projets-python.zip)
+
+Avant de commencer, lisez le [chapitre 14](../cours/14-projet-final.qmd) : il explique comment concevoir le projet, avancer par versions et le présenter.
+
+::: {.callout-note title="Solutions"}
+Aucune solution n'est publiée ici. Les corrigés de référence sont réservés à l'enseignant.
+:::

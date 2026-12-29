@@ -1,0 +1,71 @@
+::: {.exercice}
+#### Exercice 13.1. Calculatrice : pourcentage [★]{.niveau}
+
+Écrivez `pourcentage(partie, total)`, qui renvoie le pourcentage arrondi à une décimale et lève `ValueError` si le total est nul.
+
+[Fichier : `ch13/ex13_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.2. Notes : taux de réussite [★]{.niveau}
+
+`classe` est un dictionnaire nom → liste de notes. Écrivez `taux_reussite(classe)`, qui renvoie la proportion (entre 0 et 1) d'étudiants ayant au moins 10 de moyenne. Une classe vide donne 0.
+
+[Fichier : `ch13/ex13_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.3. Bibliothèque : recherche par titre [★★]{.niveau}
+
+Écrivez `rechercher(livres, mot)`, qui renvoie la liste des titres contenant le mot, sans tenir compte des majuscules.
+
+[Fichier : `ch13/ex13_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.4. Bibliothèque : prêts en cours [★★]{.niveau}
+
+Écrivez `prets_par_personne(livres)`, qui renvoie un dictionnaire emprunteur → liste des codes. Les livres disponibles ont `None` comme emprunteur et ne figurent pas dans le résultat.
+
+[Fichier : `ch13/ex13_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.5. Données : écart à la moyenne [★★]{.niveau}
+
+Écrivez `mois_au_dessus(donnees)`, qui reçoit un dictionnaire mois → hauteur de pluie et renvoie la liste des mois strictement au-dessus de la moyenne.
+
+[Fichier : `ch13/ex13_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.6. Commerce : valeur du stock [★★]{.niveau}
+
+Écrivez `valeur_stock(stock)`, où chaque produit est un dictionnaire avec les clés `prix` et `quantite`.
+
+[Fichier : `ch13/ex13_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.7. Devises : tableau de change [★★]{.niveau}
+
+Écrivez `tableau(montants, taux)`, qui renvoie une liste de textes de la forme `"10 USD = 28000 FC"`.
+
+[Fichier : `ch13/ex13_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 13.8. Commerce : meilleure vente [★★★]{.niveau}
+
+`ventes` est une liste de tuples `(produit, quantite)`. Écrivez `plus_vendu(ventes)`, qui renvoie le produit dont la quantité totale est la plus grande, ou `None` si la liste est vide. En cas d'égalité, renvoyez le premier dans l'ordre alphabétique.
+
+[Fichier : `ch13/ex13_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 13. Gérer un carnet de dettes [★★★]{.niveau}
+
+Réalisez l'application décrite dans la page de conception du chapitre 14. Commencez par `ajouter_dette`, `payer` et `total`, dont les tests sont fournis. Ajoutez ensuite l'enregistrement dans un fichier et un menu.
+
+[Fichier : `ch13/ex13_9.py`]{.niveau}
+:::

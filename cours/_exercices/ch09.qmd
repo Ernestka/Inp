@@ -1,0 +1,71 @@
+::: {.exercice}
+#### Exercice 9.1. Écrire une liste [★]{.niveau}
+
+Écrivez `ecrire_lignes(nom_fichier, lignes)`, qui écrit chaque texte de la liste sur sa propre ligne.
+
+[Fichier : `ch09/ex09_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.2. Compter les lignes [★]{.niveau}
+
+Écrivez `compter_lignes(nom_fichier)`, qui renvoie le nombre de lignes **non vides**.
+
+[Fichier : `ch09/ex09_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.3. Total des ventes [★]{.niveau}
+
+Un fichier contient un montant entier par ligne. Écrivez `total_ventes(nom_fichier)`.
+
+[Fichier : `ch09/ex09_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.4. Ajouter au journal [★★]{.niveau}
+
+Écrivez `noter(nom_fichier, message)`, qui ajoute un message à la fin du fichier sans effacer les précédents.
+
+[Fichier : `ch09/ex09_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.5. Lire sans planter [★★]{.niveau}
+
+Écrivez `lire(nom_fichier)`, qui renvoie le contenu du fichier, ou `None` s'il n'existe pas.
+
+[Fichier : `ch09/ex09_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.6. Moyennes depuis un CSV [★★]{.niveau}
+
+Le fichier a les colonnes `nom`, `note1` et `note2`. Écrivez `moyennes(nom_fichier)`, qui renvoie un dictionnaire nom → moyenne.
+
+[Fichier : `ch09/ex09_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.7. Rechercher dans un fichier [★★]{.niveau}
+
+Écrivez `chercher(nom_fichier, mot)`, qui renvoie la liste des numéros de lignes (à partir de 1) contenant le mot, sans tenir compte des majuscules.
+
+[Fichier : `ch09/ex09_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 9.8. Stock dans un CSV [★★★]{.niveau}
+
+Écrivez `enregistrer_stock(nom_fichier, stock)` et `charger_stock(nom_fichier)`. Le stock est un dictionnaire produit → quantité. Recharger un stock enregistré doit redonner exactement le même dictionnaire ; un fichier absent donne un dictionnaire vide.
+
+[Fichier : `ch09/ex09_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 9. Nettoyer un relevé [★★★]{.niveau}
+
+Un fichier de relevés contient une valeur par ligne, avec des lignes vides, du texte, des virgules décimales et des valeurs négatives. Écrivez `nettoyer(source, destination)` : elle écrit dans `destination` les valeurs correctes (une par ligne, avec un point décimal) et renvoie un tuple `(nombre de valeurs gardées, nombre de lignes rejetées)`. Les lignes vides ne sont comptées ni dans l'un ni dans l'autre.
+
+[Fichier : `ch09/ex09_9.py`]{.niveau}
+:::

@@ -1,0 +1,50 @@
+---
+title: "Plan détaillé du cours"
+---
+
+## Fiche du cours
+
+| | |
+|:--|:--|
+| **Intitulé** | Introduction à la programmation avec Python |
+| **Public** | Bac 0 Informatique, Université Catholique de Bukavu |
+| **Enseignant** | Ernest Katembo Muhasa |
+| **Prérequis** | Utiliser un clavier, créer un dossier, enregistrer un fichier |
+| **Langage** | Python 3 |
+| **Volume proposé** | 15 semaines : environ 2 h de cours, 2 h de travaux pratiques et 3 h de travail personnel par semaine |
+
+::: {.callout-note title="Proposition"}
+Le volume horaire et le nombre de crédits officiels sont fixés par la faculté. Les valeurs ci-dessus sont une recommandation de l'enseignant.
+:::
+
+## Contenu
+
+| Chapitre | Notions principales |
+|:--|:--|
+| [0. Présentation](cours/00-presentation.qmd) | Programme, algorithme, langage, méthode de travail |
+| [1. Premiers pas](cours/01-premiers-pas-python.qmd) | Script et notebook, `print()`, commentaires, erreurs de syntaxe |
+| [2. Variables et types](cours/02-variables-types.qmd) | Affectation, `int`, `float`, `str`, `bool`, opérateurs, priorités |
+| [3. Entrées et sorties](cours/03-entrees-sorties.qmd) | `input()`, conversions, f-strings, présentation des résultats |
+| [4. Conditions](cours/04-conditions.qmd) | `if`, `elif`, `else`, conditions combinées, valeurs limites |
+| [5. Boucles](cours/05-boucles.qmd) | `for`, `range()`, `while`, `break`, `continue`, accumulateurs |
+| [6. Structures de données](cours/06-structures-donnees.qmd) | Listes, tuples, ensembles, dictionnaires |
+| [7. Fonctions](cours/07-fonctions.qmd) | `def`, paramètres, `return`, portée, docstrings, modularité |
+| [8. Chaînes](cours/08-chaines-caracteres.qmd) | Indexation, méthodes, nettoyage et analyse de texte |
+| [9. Fichiers](cours/09-fichiers.qmd) | `open()`, `with`, texte, CSV |
+| [10. Exceptions](cours/10-exceptions.qmd) | `try`, `except`, `raise`, débogage |
+| [11. Algorithmique](cours/11-algorithmique.qmd) | Pseudocode, organigrammes, maximum, recherche, tri |
+| [12. Complexité](cours/12-complexite.qmd) | Méthode de résolution, tests, O(1), O(n), O(n²) |
+| [13. Applications](cours/13-applications.qmd) | Six applications construites pas à pas |
+| [14. Projet final](cours/14-projet-final.qmd) | Conception, réalisation, présentation |
+
+## Dépendances entre chapitres
+
+```{mermaid}
+%%| echo: false
+flowchart LR
+  A["0 et 1"] --> B["2"] --> C["3"] --> D["4"] --> E["5"] --> F["6"] --> G["7"]
+  G --> H["8"] --> I["9"] --> J["10"] --> M["13"]
+  G --> K["11"] --> L["12"] --> M --> N["14"]
+```
+
+Les chapitres 8 à 10 et les chapitres 11 et 12 peuvent être échangés si l'enseignant souhaite introduire l'algorithmique plus tôt.

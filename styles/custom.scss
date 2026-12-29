@@ -1,0 +1,119 @@
+/*-- scss:defaults --*/
+$marine: #14284b !default;
+$or: #b8680a !default;
+$body-bg: #ffffff !default;
+$body-color: #1f2a3a !default;
+$primary: #14284b !default;
+$link-color: #1d4f91 !default;
+$border-color: #d9dee7 !default;
+$navbar-bg: #14284b !default;
+$navbar-fg: #ffffff !default;
+$navbar-hl: #f3b34c !default;
+$sidebar-bg: #f6f7fa !default;
+$sidebar-fg: #33415a !default;
+$sidebar-hl: #14284b !default;
+$footer-bg: #f6f7fa !default;
+$footer-fg: #4b5870 !default;
+$code-block-bg: #f6f7fa !default;
+$code-color: #8a3b00 !default;
+$font-family-sans-serif: "Source Sans 3", system-ui, "Segoe UI", sans-serif !default;
+$font-family-monospace: "JetBrains Mono", Consolas, Menlo, monospace !default;
+$headings-font-family: "Source Serif 4", Georgia, serif !default;
+$headings-font-weight: 600 !default;
+$font-size-root: 17px !default;
+$line-height-base: 1.65 !default;
+$toc-font-size: 0.85rem !default;
+$mermaid-bg-color: #ffffff !default;
+$mermaid-edge-color: #4b5870 !default;
+$mermaid-node-fg-color: #14284b !default;
+$mermaid-fg-color: #1f2a3a !default;
+$mermaid-label-bg-color: #ffffff !default;
+$mermaid-label-fg-color: #14284b !default;
+
+/*-- scss:rules --*/
+:root {
+  --c-page: #{$body-bg};
+  --c-titre: #{$marine};
+  --c-accent: #{$or};
+  --c-fond2: #f6f7fa;
+  --c-bord: #{$border-color};
+  --c-doux: #4b5870;
+  --c-ok: #1e6b43;
+  --c-non: #a32a2a;
+  --c-exo: #fdf6ea;
+}
+h1, h2, h3, h4 { color: var(--c-titre); text-wrap: balance; }
+/* Pas de ligatures : un débutant doit voir exactement les caractères à taper (>=, !=, ->) */
+code, pre, kbd, samp, .sourceCode { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+:not(pre) > code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+main h2 { margin-top: 2.6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--c-bord); }
+main h3 { margin-top: 1.9rem; }
+main p, main li { max-width: 46rem; }
+.navbar-title { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; }
+.sidebar-title { display: none; }
+.sidebar nav[role=doc-toc] ul > li > a.active { color: var(--c-accent); border-left-color: var(--c-accent); }
+div.sidebar-item-container .active { font-weight: 650; }
+.sidebar-item-section > .sidebar-item-container .menu-text { font-weight: 650; }
+
+/* Tableaux : défilement interne sur mobile */
+main table { font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) { main table { display: block; overflow-x: auto; } }
+
+/* Sorties de programme : distinctes du code */
+.cell-output pre, pre.sortie, div.sortie pre {
+  background: transparent; border: 1px solid var(--c-bord); border-radius: 4px;
+  padding: .7rem .9rem; color: inherit; font-size: .84em; overflow-x: auto;
+}
+.cell-output::before, div.sortie::before {
+  content: "Sortie"; display: block; font-size: .74rem; color: var(--c-doux); margin: .1rem 0 .2rem;
+}
+.cell-output-error pre { border-color: var(--c-non); }
+.cell-output-error::before { content: "Erreur affichée par Python"; color: var(--c-non); }
+
+/* Blocs pédagogiques */
+.objectifs, .exercice, .defi, .distinguer, .resume {
+  border: 1px solid var(--c-bord); border-radius: 6px; padding: 1rem 1.2rem .4rem; margin: 1.4rem 0;
+}
+.objectifs, .resume { background: var(--c-fond2); }
+.distinguer { border-color: var(--c-titre); }
+.exercice { background: var(--c-exo); }
+.defi { border: 2px solid var(--c-accent); }
+.distinguer > p:first-child, .objectifs > p:first-child { font-weight: 650; color: var(--c-titre); }
+main .exercice h3, main .exercice h4, main .defi h3 { margin-top: 0; font-size: 1.08rem; }
+.niveau { color: var(--c-accent); font-family: "Source Sans 3", sans-serif; font-size: .88rem; font-weight: 600; margin-left: .35rem; white-space: nowrap; }
+
+/* Quiz */
+.quiz { padding: 1rem 0 .3rem; }
+.quiz + .quiz { border-top: 1px solid var(--c-bord); }
+.quiz li.juste label::after { content: "✓ Bonne réponse"; font-size: .85em; }
+.quiz li.faux label::after { content: "✗ Essayez encore"; font-size: .85em; }
+.quiz ul { list-style: none; padding-left: 0; }
+.quiz li label { display: flex; gap: .6rem; padding: .3rem .5rem; border-radius: 4px; cursor: pointer; align-items: baseline; }
+.quiz li label:hover { background: var(--c-fond2); }
+.quiz li.juste label { color: var(--c-ok); font-weight: 650; }
+.quiz li.faux label { color: var(--c-non); }
+.quiz blockquote { font-size: .95em; color: inherit; border-left: 0; padding: .2rem .5rem; margin: 0 0 .6rem; }
+
+/* Progression */
+#lecture { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #f3b34c; z-index: 2000; }
+.fait-chapitre { margin: 2.5rem 0 1rem; display: flex; gap: .6rem; align-items: center; font-weight: 600; }
+.fait-chapitre input { width: 1.15rem; height: 1.15rem; accent-color: var(--c-accent); }
+.sidebar-item a.termine .menu-text::after { content: " ✓"; color: var(--c-ok); font-weight: 700; }
+.barre { height: 8px; background: var(--c-bord); border-radius: 4px; overflow: hidden; max-width: 30rem; margin-bottom: 1rem; }
+.barre > span { display: block; height: 100%; background: var(--c-accent); }
+
+/* Accueil */
+.accueil h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; max-width: 18ch; margin: .5rem 0 1rem; }
+.accueil .institution { color: var(--c-doux); margin-bottom: 0; }
+.accueil .chapeau { font-size: 1.2rem; max-width: 40rem; }
+.actions { margin: 1.5rem 0 2rem; }
+.actions p { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn-cours { background: #14284b; color: #fff !important; padding: .6rem 1.1rem; border-radius: 5px; text-decoration: none; font-weight: 600; border: 1px solid #14284b; }
+.btn-cours:hover { background: #1d3a6b; }
+.btn-second { background: transparent; color: var(--c-titre) !important; border-color: var(--c-titre); }
+.btn-second:hover { background: var(--c-fond2); }
+.colab img { height: 22px; vertical-align: middle; }
+:focus-visible { outline: 3px solid #f3b34c; outline-offset: 2px; }
+@media print { #quarto-sidebar, #quarto-header, .nav-footer, .fait-chapitre, #lecture { display: none !important; } }
+/* Étiquettes des flèches dans les schémas */
+main svg .edgeLabel, main svg .edgeLabel p, main svg .edgeLabel span, main svg .labelBkg { background-color: var(--c-page) !important; color: var(--c-titre) !important; }

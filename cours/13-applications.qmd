@@ -1,0 +1,415 @@
+---
+title: "Chapitre 13. Applications pratiques avec Python"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+dossier_temporaire()
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- partir d'un besoin réel et concevoir un petit programme ;
+- choisir les structures de données d'une application ;
+- séparer les calculs de l'interaction avec l'utilisateur ;
+- construire un menu ;
+- analyser une petite série de données.
+
+**Prérequis :** l'ensemble des chapitres [2](02-variables-types.qmd) à [12](12-complexite.qmd).
+:::
+
+## Introduction : assembler les briques
+
+Vous connaissez maintenant les briques : variables, conditions, boucles, structures de données, fonctions, fichiers, exceptions. Ce chapitre montre comment les assembler. Chacune des six applications suit la même démarche : **besoin**, **données**, **fonctions**, **programme**. Les versions présentées sont volontairement courtes ; les exercices vous demandent de les prolonger.
+
+## Un modèle commun
+
+```{mermaid}
+%%| echo: false
+flowchart TD
+  M["Menu<br/>(afficher, lire le choix)"] --> F1["Fonctions de calcul<br/>(paramètres et return)"]
+  M --> F2["Fonctions de lecture sûre<br/>(try / except)"]
+  M --> F3["Fonctions de fichier<br/>(charger, enregistrer)"]
+```
+
+Les fonctions de calcul ne contiennent **ni `input()` ni `print()`**. On peut ainsi les tester avec `assert` et les réutiliser dans une autre application.
+
+Une boîte à outils nous servira partout :
+
+```{python}
+def lire_nombre(message, minimum=None):
+    """Demande un nombre jusqu'à obtenir une valeur acceptable."""
+    while True:
+        try:
+            # accepte 12,5 comme 12.5
+            valeur = float(input(message).replace(",", "."))
+        except ValueError:
+            print("Entrez un nombre.")
+            continue
+        if minimum is not None and valeur < minimum:
+            print(f"La valeur doit être au moins {minimum}.")
+            continue
+        return valeur
+```
+
+## Application 1. Une calculatrice scientifique simple
+
+**Besoin.** Effectuer les quatre opérations, une puissance et une racine carrée, sans s'arrêter en cas de division par zéro.
+
+**Données.** Deux nombres et un symbole d'opération.
+
+```{python}
+import math
+
+def calculer(a, operation, b):
+    """Applique une opération à deux nombres."""
+    if operation == "+":
+        return a + b
+    if operation == "-":
+        return a - b
+    if operation == "*":
+        return a * b
+    if operation == "/":
+        if b == 0:
+            raise ValueError("Division par zéro impossible.")
+        return a / b
+    if operation == "**":
+        return a ** b
+    raise ValueError(f"Opération inconnue : {operation}")
+
+def racine(x):
+    if x < 0:
+        raise ValueError("Pas de racine carrée réelle pour un nombre négatif.")
+    return math.sqrt(x)
+
+for a, op, b in [(7, "+", 5), (9, "/", 2), (2, "**", 10), (4, "/", 0)]:
+    try:
+        print(f"{a} {op} {b} = {calculer(a, op, b)}")
+    except ValueError as erreur:
+        print(f"{a} {op} {b} : {erreur}")
+```
+
+**À remarquer.** La fonction lève une exception ; la boucle principale décide de l'afficher. Un autre programme pourrait choisir de redemander les nombres.
+
+## Application 2. La gestion des notes
+
+**Besoin.** Enregistrer les notes d'une classe, calculer les moyennes et établir un classement.
+
+**Données.** Un dictionnaire dont les clés sont les noms et les valeurs des listes de notes.
+
+```{python}
+def ajouter_note(classe, nom, note):
+    """Ajoute une note ; crée l'étudiant s'il n'existe pas."""
+    if not 0 <= note <= 20:
+        raise ValueError("Une note est comprise entre 0 et 20.")
+    if nom not in classe:
+        classe[nom] = []
+    classe[nom].append(note)
+
+def moyenne(notes):
+    return sum(notes) / len(notes)
+
+def classement(classe):
+    """Renvoie une liste de tuples (moyenne, nom), de la meilleure à la plus faible."""
+    resultats = []
+    for nom, notes in classe.items():
+        resultats.append((moyenne(notes), nom))
+    return sorted(resultats, reverse=True)
+
+classe = {}
+for nom, note in [("Amina", 14), ("Baraka", 9), ("Amina", 16), ("Neema", 17), ("Baraka", 12)]:
+    ajouter_note(classe, nom, note)
+
+for rang, (m, nom) in enumerate(classement(classe), start=1):
+    print(f"{rang}. {nom:<8} {m:>5.2f}")
+```
+
+**À remarquer.** Python compare les tuples par leur premier élément, puis par le second en cas d'égalité. En plaçant la moyenne en premier, on obtient directement le bon classement.
+
+## Application 3. Une petite bibliothèque
+
+**Besoin.** Suivre les livres d'une bibliothèque de quartier : ajouter, chercher, prêter, rendre.
+
+**Données.** Une liste de dictionnaires. La clé `emprunteur` contient `None` quand le livre est disponible.
+
+```{python}
+livres = [
+    {"code": "L1", "titre": "Algèbre pour débutants", "emprunteur": None},
+    {"code": "L2", "titre": "Initiation à Python", "emprunteur": None},
+    {"code": "L3", "titre": "Réseaux informatiques", "emprunteur": "Bahati"},
+]
+
+def trouver(livres, code):
+    """Renvoie le livre correspondant au code, ou None."""
+    for livre in livres:
+        if livre["code"] == code:
+            return livre
+    return None
+
+def preter(livres, code, personne):
+    livre = trouver(livres, code)
+    if livre is None:
+        return "Livre inconnu."
+    if livre["emprunteur"] is not None:
+        return f"Déjà prêté à {livre['emprunteur']}."
+    livre["emprunteur"] = personne
+    return f"« {livre['titre']} » prêté à {personne}."
+
+print(preter(livres, "L2", "Neema"))
+print(preter(livres, "L3", "Neema"))
+print(preter(livres, "L9", "Neema"))
+```
+
+**À remarquer.** `trouver` est une recherche linéaire. Elle renvoie le dictionnaire lui-même, et non une copie : le modifier modifie donc la bibliothèque. On compare avec `None` à l'aide de `is`.
+
+## Application 4. Une analyse élémentaire de données
+
+**Besoin.** Résumer un relevé de pluie. Les données ci-dessous sont **fictives**.
+
+```{python}
+pluie = {"Jan": 140, "Fév": 150, "Mar": 170, "Avr": 160, "Mai": 90, "Juin": 25}
+
+def resume(donnees):
+    """Renvoie les principales statistiques d'un dictionnaire de valeurs."""
+    valeurs = sorted(donnees.values())
+    n = len(valeurs)
+    if n % 2 == 1:
+        mediane = valeurs[n // 2]
+    else:
+        mediane = (valeurs[n // 2 - 1] + valeurs[n // 2]) / 2
+    return {
+        "total": sum(valeurs),
+        "moyenne": sum(valeurs) / n,
+        "médiane": mediane,
+        "minimum": valeurs[0],
+        "maximum": valeurs[-1],
+    }
+
+for nom, valeur in resume(pluie).items():
+    print(f"{nom:<10}{valeur:>8.1f} mm")
+```
+
+Un graphique en barres peut se dessiner avec du texte :
+
+```{python}
+for mois, hauteur in pluie.items():
+    print(f"{mois:<5}{'█' * (hauteur // 10)} {hauteur}")
+```
+
+**À remarquer.** La **médiane** est la valeur du milieu une fois les données triées. Quand le nombre de valeurs est pair, on prend la moyenne des deux valeurs centrales. Elle est moins sensible que la moyenne aux valeurs extrêmes.
+
+## Application 5. La gestion d'un petit commerce
+
+**Besoin.** Une boutique veut suivre son stock et ses ventes.
+
+**Données.** Un dictionnaire de produits ; chaque produit est lui-même un dictionnaire.
+
+```{python}
+stock = {
+    "savon": {"prix": 800, "quantite": 40},
+    "sucre": {"prix": 3000, "quantite": 12},
+    "bougie": {"prix": 500, "quantite": 3},
+}
+
+def vendre(stock, produit, quantite):
+    """Enregistre une vente et renvoie son montant."""
+    if produit not in stock:
+        raise ValueError("Produit inconnu.")
+    if quantite <= 0:
+        raise ValueError("La quantité doit être positive.")
+    if quantite > stock[produit]["quantite"]:
+        raise ValueError("Stock insuffisant.")
+    stock[produit]["quantite"] -= quantite
+    return stock[produit]["prix"] * quantite
+
+def a_commander(stock, seuil=5):
+    """Renvoie les produits dont le stock est au plus égal au seuil."""
+    liste = []
+    for nom, infos in stock.items():
+        if infos["quantite"] <= seuil:
+            liste.append(nom)
+    return liste
+
+recette = vendre(stock, "savon", 5) + vendre(stock, "sucre", 8)
+print(f"Recette : {recette:,} FC")
+print("À commander :", a_commander(stock))
+```
+
+**À remarquer.** On vérifie **tout** avant de modifier le stock. Si la vérification venait après, une erreur laisserait des données incohérentes.
+
+## Application 6. Le convertisseur de devises
+
+**Besoin.** Convertir entre plusieurs monnaies. Les taux sont des **exemples** : ils doivent être mis à jour avant tout usage réel.
+
+**Idée.** Avec 4 monnaies, il faudrait 12 taux pour tous les couples. On passe plutôt par une monnaie de référence, ici le dollar : 4 valeurs suffisent.
+
+```{python}
+# Combien d'unités de chaque monnaie pour 1 USD (valeurs d'exemple)
+TAUX = {"USD": 1, "CDF": 2800, "RWF": 1400, "EUR": 0.9}
+
+def convertir(montant, depart, arrivee, taux=TAUX):
+    if depart not in taux or arrivee not in taux:
+        raise ValueError("Monnaie inconnue.")
+    en_dollars = montant / taux[depart]
+    return en_dollars * taux[arrivee]
+
+print(f"50 USD    = {convertir(50, 'USD', 'CDF'):,.0f} CDF")
+print(f"28000 CDF = {convertir(28000, 'CDF', 'RWF'):,.0f} RWF")
+```
+
+## Construire un menu
+
+Un menu relie l'utilisateur aux fonctions. Voici celui du commerce, **expliqué ligne par ligne**.
+
+```{python}
+#| include: false
+simuler("1", "2", "savon", "dix", "10", "5", "0")
+```
+
+```{python}
+def menu():
+    recette = 0
+    while True:
+        print("\n1. Voir le stock   2. Vendre   0. Quitter")
+        choix = input("Votre choix : ").strip()
+        if choix == "1":
+            for nom, infos in stock.items():
+                print(f"{nom:<8}{infos['quantite']:>4}")
+        elif choix == "2":
+            produit = input("Produit : ").strip().lower()
+            quantite = int(lire_nombre("Quantité : ", minimum=1))
+            try:
+                recette += vendre(stock, produit, quantite)
+                print("Vente enregistrée.")
+            except ValueError as erreur:
+                print("Refusé :", erreur)
+        elif choix == "0":
+            print(f"Recette de la session : {recette} FC")
+            return
+        else:
+            print("Choix inconnu.")
+
+menu()
+```
+
+- **Ligne 3.** La boucle garde le programme ouvert jusqu'au choix 0.
+- **Ligne 5.** Le choix reste du texte : inutile de le convertir, et une lettre tapée par erreur ne provoque pas d'exception.
+- **Lignes 6 à 8.** Affichage du stock.
+- **Lignes 10 et 11.** Le nom est nettoyé, la quantité lue avec notre fonction sûre. L'utilisateur a tapé « dix », et le programme a redemandé.
+- **Lignes 12 à 16.** Toutes les règles de vente sont dans `vendre`. Le menu affiche seulement le succès ou le refus.
+- **Lignes 17 à 19.** `return` quitte la fonction, donc la boucle.
+- **Lignes 20 et 21.** Le cas « 5 » de l'exemple.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Tout écrire dans une seule boucle de 150 lignes.** Commencez par les fonctions, testez-les, et écrivez le menu en dernier.
+
+**Mélanger calcul et affichage.** Une fonction `moyenne()` qui affiche au lieu de renvoyer ne sert pas au classement.
+
+**Perdre les données à la fermeture.** Pensez à `charger()` au début et à `enregistrer()` après chaque modification ([chapitre 9](09-fichiers.qmd)).
+
+**Vouloir toutes les fonctions d'un coup.** Une petite version qui marche vaut mieux qu'une grande version inachevée.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Rendre un livre
+
+Écrivez `rendre(livres, code)`, qui rend le livre disponible et renvoie un message.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def rendre(livres, code):
+    livre = trouver(livres, code)
+    if livre is None:
+        return "Livre inconnu."
+    if livre["emprunteur"] is None:
+        return "Ce livre n'était pas prêté."
+    livre["emprunteur"] = None
+    return f"« {livre['titre']} » est de nouveau disponible."
+
+print(rendre(livres, "L3"))
+print(rendre(livres, "L3"))
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Enregistrer les notes
+
+Écrivez `enregistrer(classe, nom_fichier)`, qui crée un CSV contenant une ligne `nom,note` par note.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+import csv
+
+def enregistrer(classe, nom_fichier):
+    with open(nom_fichier, "w", encoding="utf-8", newline="") as f:
+        ecrivain = csv.writer(f)
+        ecrivain.writerow(["nom", "note"])
+        for nom, notes in classe.items():
+            for note in notes:
+                ecrivain.writerow([nom, note])
+
+enregistrer(classe, "classe.csv")
+print(open("classe.csv", encoding="utf-8").read())
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch13.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- On conçoit une application en partant du besoin, puis des données, puis des fonctions.
+- Les fonctions de calcul reçoivent des paramètres et renvoient un résultat, sans `input` ni `print`.
+- On valide avant de modifier.
+- Le menu s'écrit en dernier et délègue le travail aux fonctions.
+- On construit par petites versions qui fonctionnent.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Pourquoi éviter `print()` dans une fonction de calcul ?
+
+- [ ] Parce que `print()` est lent
+- [x] Pour pouvoir tester la fonction et réutiliser son résultat
+- [ ] Parce que Python l'interdit
+
+> Oui. Un résultat renvoyé peut être comparé, trié ou enregistré.
+:::
+
+::: {.quiz}
+**2.** Par quoi commencer le développement d'une application ?
+
+- [ ] Le menu
+- [ ] L'affichage en couleur
+- [x] Les données et les fonctions de calcul
+
+> Oui. Le menu ne fait que les appeler.
+:::
+
+::: {.quiz}
+**3.** Quelle est la médiane de `[4, 10, 6]` ?
+
+- [ ] 10
+- [x] 6
+- [ ] 6.67
+
+> Oui. Une fois triée, la liste est 4, 6, 10 : la valeur du milieu est 6.
+:::
+
+## Pour aller plus loin
+
+- [Sujets de projet](../projets/index.qmd), pour développer une de ces applications.
+- [Module `statistics`](https://docs.python.org/fr/3/library/statistics.html), qui fournit moyenne et médiane.
+- [Module `json`](https://docs.python.org/fr/3/library/json.html), pour enregistrer facilement des dictionnaires imbriqués.

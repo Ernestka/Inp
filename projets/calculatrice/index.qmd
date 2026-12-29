@@ -1,0 +1,94 @@
+---
+title: "Projet. Calculatrice scientifique"
+---
+
+**Niveau :** ★ (accessible)
+
+## Énoncé
+
+Une calculatrice de poche s'abîme et se perd. Écrivez une calculatrice en mode texte qui reste ouverte jusqu'à ce que l'utilisateur la quitte, qui refuse poliment les calculs impossibles et qui garde la liste des calculs effectués.
+
+## Objectifs pédagogiques
+
+- Organiser un programme en fonctions.
+- Traiter les exceptions `ValueError` et `ZeroDivisionError`.
+- Utiliser une liste comme historique.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Les quatre opérations et la puissance | 10 |
+| 2 | Racine carrée et pourcentage | 6 |
+| 3 | Saisie sous la forme `12 * 4` | 8 |
+| 4 | Historique des calculs | 8 |
+| 5 | Menu et sortie propre | 4 |
+| 6 | Réutilisation du dernier résultat avec le mot `rep` | 4 |
+
+### Règles à respecter
+
+- Une opération impossible n'arrête jamais le programme.
+- Un calcul refusé n'entre pas dans l'historique.
+- `rep` désigne le dernier résultat correct.
+
+## Concepts Python à mobiliser
+
+Fonctions, `split()`, conditions, `while`, listes, `try` / `except`, module `math` (chapitres 4 à 10).
+
+## Étapes de réalisation
+
+1. Écrire `calculer(a, operation, b)` et la tester.
+2. Écrire `analyser(texte)`, qui transforme `"12 * 4"` en `(12.0, "*", 4.0)`.
+3. Écrire la boucle principale : lire, analyser, calculer, afficher.
+4. Ajouter l'historique.
+5. Traiter toutes les erreurs, puis ajouter `rep`.
+
+## Exemples d'entrée et de sortie
+
+```text
+Calcul (ou 'histo', 'fin') : 12 * 4
+= 48.0
+Calcul (ou 'histo', 'fin') : rep / 5
+= 9.6
+Calcul (ou 'histo', 'fin') : 7 / 0
+Erreur : division par zéro impossible.
+Calcul (ou 'histo', 'fin') : racine 81
+= 9.0
+Calcul (ou 'histo', 'fin') : histo
+1. 12 * 4 = 48.0
+2. rep / 5 = 9.6
+3. racine 81 = 9.0
+Calcul (ou 'histo', 'fin') : fin
+Au revoir.
+```
+
+| Entrée | Réaction attendue |
+|:--|:--|
+| `12 +` | message : calcul incomplet |
+| `douze * 4` | message : nombre incorrect |
+| `racine -4` | message : pas de racine réelle |
+| `20 % 150` | 30.0, c'est-à-dire 20 % de 150 |
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Fonctions `sin`, `cos` et `log`.
+- Enregistrement de l'historique dans un fichier.
+- Résolution d'une équation du second degré.

@@ -1,0 +1,369 @@
+---
+title: "Chapitre 5. Structures répétitives"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- répéter des instructions avec `for` et `while` ;
+- produire des suites de nombres avec `range()` ;
+- utiliser un compteur et un accumulateur ;
+- interrompre une boucle avec `break` ou passer un tour avec `continue` ;
+- reconnaître et éviter une boucle infinie.
+
+**Prérequis :** conditions et indentation ([chapitre 4](04-conditions.qmd)).
+:::
+
+## Introduction : ne pas se répéter
+
+Pour afficher un message de bienvenue à trois étudiants, trois `print()` suffisent. Pour les 300 étudiants d'une promotion, il en faudrait 300. Et si le message change, il faudrait 300 corrections. Une **boucle** écrit l'instruction une fois et la répète autant qu'il le faut.
+
+## La boucle `for`
+
+```{python}
+for i in range(5):
+    print("Tour numéro", i)
+```
+
+- `for i in range(5):` signifie « pour chaque valeur `i` produite par `range(5)` ».
+- Le bloc indenté est le **corps** de la boucle. Il est exécuté une fois par valeur.
+- `i` est la **variable de boucle** : elle change à chaque tour.
+
+Notez que la numérotation commence à **0** : cinq tours donnent 0, 1, 2, 3 et 4.
+
+### La fonction `range()`
+
+| Écriture | Valeurs produites | Lecture |
+|:--|:--|:--|
+| `range(5)` | 0, 1, 2, 3, 4 | de 0 à 5 **exclu** |
+| `range(2, 6)` | 2, 3, 4, 5 | de 2 à 6 exclu |
+| `range(0, 20, 5)` | 0, 5, 10, 15 | de 5 en 5 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 | à rebours |
+
+La borne de fin n'est jamais atteinte. Pour aller de 1 à `n`, écrivez `range(1, n + 1)`.
+
+```{python}
+for i in range(1, 6):
+    print(f"7 x {i} = {7 * i}")
+```
+
+Une boucle `for` peut aussi parcourir les lettres d'un texte :
+
+```{python}
+for lettre in "UCB":
+    print(lettre)
+```
+
+## Compter et accumuler
+
+Deux techniques reviennent dans presque tous les programmes.
+
+**L'accumulateur** additionne des valeurs au fil des tours. On le crée **avant** la boucle, avec la valeur 0.
+
+```{python}
+total = 0
+for i in range(1, 6):
+    total = total + i
+    print(f"tour {i} : total = {total}")
+print("Somme de 1 à 5 :", total)
+```
+
+**Le compteur** compte les tours qui vérifient une condition.
+
+```{python}
+compteur = 0
+for n in range(1, 21):
+    if n % 3 == 0:
+        compteur = compteur + 1
+print("Multiples de 3 entre 1 et 20 :", compteur)
+```
+
+Si l'on plaçait `total = 0` à l'intérieur de la boucle, le total serait remis à zéro à chaque tour.
+
+## La boucle `while`
+
+`while` répète un bloc **tant qu'**une condition est vraie. On l'utilise quand on ne connaît pas à l'avance le nombre de tours.
+
+Combien de semaines faut-il pour réunir 100 000 FC en épargnant 15 000 FC par semaine ?
+
+```{python}
+epargne = 0
+semaines = 0
+while epargne < 100000:
+    epargne = epargne + 15000
+    semaines = semaines + 1
+print(f"{semaines} semaines, épargne : {epargne} FC")
+```
+
+```{mermaid}
+%%| echo: false
+%%| fig-cap: "Fonctionnement d'une boucle while."
+flowchart TD
+  A["Initialiser"] --> B{"Condition vraie ?"}
+  B -- oui --> C["Corps de la boucle"]
+  C --> B
+  B -- non --> D["Suite du programme"]
+```
+
+Trois éléments sont indispensables :
+
+1. **initialiser** la variable testée, avant la boucle ;
+2. **tester** une condition ;
+3. **modifier** la variable dans le corps, pour que la condition finisse par devenir fausse.
+
+::: {.distinguer}
+**À distinguer : `for` et `while`**
+
+| `for` | `while` |
+|:--|:--|
+| Le nombre de tours est connu, ou l'on parcourt une collection | Le nombre de tours dépend d'une condition |
+| « Pour chacun des 30 étudiants… » | « Tant que le mot de passe est faux… » |
+| La variable de boucle avance toute seule | Vous devez faire évoluer la condition vous-même |
+
+Si les deux conviennent, préférez `for` : le risque de boucle infinie est plus faible.
+:::
+
+### Valider une saisie
+
+Voici l'usage le plus courant de `while` : redemander tant que la réponse est incorrecte.
+
+```{python}
+#| include: false
+simuler("25", "-3", "14")
+```
+
+```{python}
+note = float(input("Note sur 20 : "))
+while note < 0 or note > 20:
+    print("La note doit être comprise entre 0 et 20.")
+    note = float(input("Note sur 20 : "))
+print("Note enregistrée :", note)
+```
+
+## Éviter les boucles infinies
+
+Si la condition ne devient jamais fausse, le programme ne s'arrête pas.
+
+```python
+# À NE PAS EXÉCUTER : epargne ne change jamais
+epargne = 0
+while epargne < 100000:
+    print("J'épargne...")
+```
+
+Pour arrêter un programme bloqué, appuyez sur `Ctrl + C` dans le terminal, ou sur le bouton ■ dans un notebook. Avant d'exécuter un `while`, posez-vous la question : **quelle ligne du corps rapproche la condition de `False` ?**
+
+## `break` et `continue`
+
+`break` quitte immédiatement la boucle. `continue` abandonne le tour en cours et passe au suivant.
+
+```{python}
+#| include: false
+simuler("12000", "-500", "8000", "0")
+```
+
+```{python}
+# Ventes de la journée ; 0 pour terminer
+total = 0
+while True:
+    vente = int(input("Montant de la vente (0 = fin) : "))
+    if vente == 0:
+        break
+    if vente < 0:
+        print("Montant ignoré.")
+        continue
+    total += vente
+print(f"Recette : {total} FC")
+```
+
+`while True` est une boucle volontairement infinie, dont la seule sortie est le `break`. N'utilisez `break` et `continue` que s'ils simplifient la lecture.
+
+## Boucles imbriquées
+
+Une boucle peut en contenir une autre. À chaque tour de la boucle extérieure, la boucle intérieure s'exécute **entièrement**.
+
+```{python}
+for ligne in range(1, 4):
+    for colonne in range(1, 6):
+        print(f"{ligne * colonne:>4}", end="")
+    print()
+```
+
+La boucle extérieure fait 3 tours et la boucle intérieure 5 : le `print` intérieur est donc exécuté 3 × 5 = 15 fois. Le `print()` vide, aligné sur le second `for`, termine chaque ligne du tableau.
+
+## Explication ligne par ligne : la moyenne d'une classe
+
+```{python}
+#| include: false
+simuler("3", "12", "8", "16")
+```
+
+```{python}
+effectif = int(input("Nombre d'étudiants : "))
+
+somme = 0
+reussites = 0
+for i in range(1, effectif + 1):
+    note = float(input(f"Note de l'étudiant {i} : "))
+    somme += note
+    if note >= 10:
+        reussites += 1
+
+if effectif > 0:
+    print(f"Moyenne de la classe : {somme / effectif:.2f}/20")
+    print(f"Réussites : {reussites} sur {effectif}")
+else:
+    print("Aucun étudiant.")
+```
+
+- **Ligne 1.** Le nombre d'étudiants fixe le nombre de tours : `for` convient.
+- **Lignes 3 et 4.** Un accumulateur et un compteur, créés avant la boucle.
+- **Ligne 5.** `range(1, effectif + 1)` numérote les étudiants à partir de 1.
+- **Ligne 6.** Une f-string rend la question précise à chaque tour.
+- **Lignes 7 à 9.** On accumule la note, puis on compte les réussites.
+- **Lignes 11 à 15.** Après la boucle (lignes non indentées), on affiche le bilan. Le test évite une division par zéro si l'effectif est nul.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**L'erreur d'un tour.** `range(1, 10)` s'arrête à 9. Vérifiez toujours la première et la dernière valeur.
+
+**L'accumulateur créé dans la boucle.** Il est remis à zéro à chaque tour et ne contient à la fin que la dernière valeur.
+
+**Le bilan affiché dans la boucle.** Un `print` indenté par erreur s'affiche à chaque tour.
+
+**La variable du `while` jamais modifiée.** Le programme tourne sans fin.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Somme des nombres pairs
+
+Calculez la somme des nombres pairs de 2 à 100.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+somme = 0
+for n in range(2, 101, 2):
+    somme += n
+print(somme)
+```
+Le pas de 2 évite un test avec `%`.
+:::
+
+::: {.exercice}
+#### Exemple 2. Croissance d'une population
+
+Une localité fictive compte 10 000 habitants et sa population augmente de 3 % par an. Après combien d'années dépasse-t-elle 15 000 habitants ?
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+On ignore le nombre d'années : c'est un `while`. Augmenter de 3 % revient à multiplier par 1,03.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+population = 10000
+annees = 0
+while population <= 15000:
+    population = population * 1.03
+    annees += 1
+print(f"{annees} ans, population : {population:.0f}")
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Trois essais pour un code
+
+L'utilisateur a trois essais pour entrer le code `2468`. Affichez « Accès accordé » ou « Compte bloqué ».
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("1111", "2468")
+```
+```{python}
+trouve = False
+for essai in range(1, 4):
+    code = input(f"Code (essai {essai}/3) : ")
+    if code == "2468":
+        trouve = True
+        break
+
+if trouve:
+    print("Accès accordé")
+else:
+    print("Compte bloqué")
+```
+La variable booléenne `trouve`, appelée *drapeau*, retient ce qui s'est passé dans la boucle.
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch05.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `for` parcourt une suite de valeurs ; `while` répète tant qu'une condition est vraie.
+- `range(debut, fin, pas)` exclut toujours `fin`.
+- Un accumulateur ou un compteur se crée avant la boucle, se modifie dedans et s'utilise après.
+- `break` quitte la boucle ; `continue` passe au tour suivant.
+- Dans des boucles imbriquées, les nombres de tours se multiplient.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Combien de tours fait `for i in range(3, 8):` ?
+
+- [x] 5
+- [ ] 6
+- [ ] 8
+
+> Oui. Les valeurs sont 3, 4, 5, 6 et 7.
+:::
+
+::: {.quiz}
+**2.** Quelle boucle choisir pour redemander un mot de passe jusqu'à ce qu'il soit correct ?
+
+- [ ] `for`
+- [x] `while`
+- [ ] Aucune des deux
+
+> Oui. Le nombre d'essais est inconnu.
+:::
+
+::: {.quiz}
+**3.** Que fait `continue` ?
+
+- [ ] Il termine la boucle.
+- [x] Il passe directement au tour suivant.
+- [ ] Il recommence la boucle depuis le début.
+
+> Oui. Le reste du corps est ignoré pour ce tour seulement.
+:::
+
+::: {.quiz}
+**4.** Une boucle de 4 tours contient une boucle de 3 tours. Combien de fois le bloc intérieur est-il exécuté ?
+
+- [ ] 7
+- [x] 12
+- [ ] 4
+
+> Oui. 4 × 3 = 12.
+:::
+
+## Pour aller plus loin
+
+- [L'instruction `for` et la fonction `range()`](https://docs.python.org/fr/3/tutorial/controlflow.html#for-statements), tutoriel officiel en français.
+- [Notebook 4 : les boucles](../notebooks/index.qmd).

@@ -1,0 +1,88 @@
+---
+title: "Bonnes pratiques"
+---
+
+Un programme est lu bien plus souvent qu'il n'est écrit. Ces habitudes suivent l'esprit de la [PEP 8](https://peps.python.org/pep-0008/), le guide de style officiel de Python.
+
+## Nommer
+
+| À éviter | Préférable | Pourquoi |
+|:--|:--|:--|
+| `x`, `a2` | `prix_total` | Le nom dit ce que contient la variable |
+| `PrixTotal` | `prix_total` | Minuscules et `_` pour les variables et fonctions |
+| `taux = 2800` en milieu de code | `TAUX = 2800` en haut | Majuscules pour une constante |
+| `def notes():` | `def calculer_moyenne():` | Un verbe pour une fonction |
+| `list = [1, 2]` | `valeurs = [1, 2]` | Ne pas masquer un nom de Python |
+
+## Présenter
+
+- Quatre espaces par niveau d'indentation.
+- Des espaces autour de `=`, `+`, `==`, et après les virgules.
+- Des lignes de moins de 80 à 100 caractères.
+- Une ligne vide pour séparer les étapes, deux entre les fonctions.
+
+```python
+# Difficile à lire
+def m(l):
+    s=0
+    for i in l:s+=i
+    return s/len(l)
+
+
+# Clair
+def moyenne(notes):
+    """Renvoie la moyenne d'une liste non vide."""
+    total = 0
+    for note in notes:
+        total += note
+    return total / len(notes)
+```
+
+## Commenter
+
+Expliquez le **pourquoi**, pas le quoi.
+
+```python
+compteur = compteur + 1      # ajoute 1 au compteur  -> inutile
+essais_restants = 3          # la banque bloque la carte après 3 essais  -> utile
+```
+
+## Organiser un fichier
+
+```python
+"""Description du programme en une ligne."""
+
+import csv                     # 1. les importations
+
+SEUIL = 10                     # 2. les constantes
+
+
+def lire_donnees(nom):         # 3. les fonctions
+    """..."""
+
+
+def main():                    # 4. le programme principal
+    """..."""
+
+
+if __name__ == "__main__":     # 5. le lancement
+    main()
+```
+
+La dernière condition est vraie quand on exécute le fichier, et fausse quand un autre programme l'importe. On peut ainsi réutiliser ses fonctions sans lancer le programme entier.
+
+## Travailler proprement
+
+- **Exécuter souvent** : toutes les cinq à dix lignes.
+- **Une fonction, une tâche.** Si sa description contient « et », il faut peut-être la couper en deux.
+- **Ne pas se répéter.** Trois lignes copiées deux fois méritent une fonction.
+- **Valider les données** à l'entrée.
+- **Sauvegarder** des versions qui fonctionnent, sur un second support.
+
+## Liste de relecture
+
+- [ ] Un camarade comprend-il les noms ?
+- [ ] Chaque fonction a-t-elle une docstring ?
+- [ ] La liste vide, le zéro et la valeur négative sont-ils prévus ?
+- [ ] Reste-t-il du code en commentaire à supprimer ?
+- [ ] Les résultats portent-ils une unité ?

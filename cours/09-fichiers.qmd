@@ -1,0 +1,365 @@
+---
+title: "Chapitre 9. Fichiers et gestion des données"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+dossier_temporaire()
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- expliquer pourquoi un programme a besoin de fichiers ;
+- lire et écrire un fichier texte avec `open()` et `with` ;
+- lire et écrire un fichier CSV ;
+- réagir à un fichier absent ou à une ligne incorrecte.
+
+**Prérequis :** listes, dictionnaires, fonctions et `split()` (chapitres [6](06-structures-donnees.qmd), [7](07-fonctions.qmd) et [8](08-chaines-caracteres.qmd)).
+:::
+
+## Introduction : garder les données
+
+Les variables vivent dans la mémoire vive. Quand le programme s'arrête, ou quand le courant est coupé, elles disparaissent. Un programme de gestion de notes qui oublierait tout à chaque fermeture serait inutile. Pour conserver des données, on les écrit dans un **fichier**.
+
+## Qu'est-ce qu'un fichier ?
+
+Un fichier est un ensemble de données enregistré sur un disque sous un nom. Dans ce cours, nous utilisons des **fichiers texte**, que l'on peut ouvrir dans VS Code : `.txt`, `.csv`, `.py`.
+
+Pour le retrouver, Python a besoin de son **chemin**. `"notes.txt"` désigne un fichier situé dans le dossier de travail ; `"donnees/notes.txt"` le cherche dans un sous-dossier `donnees`.
+
+::: {.callout-tip title="Quel est le dossier de travail ?"}
+Dans VS Code, c'est en général le dossier ouvert avec *Fichier → Ouvrir le dossier*, et pas toujours celui du script. En cas de doute, exécutez `import os` puis `print(os.getcwd())`.
+:::
+
+## Écrire dans un fichier
+
+```{python}
+with open("courses.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("riz\n")
+    fichier.write("haricots\n")
+    fichier.write("huile\n")
+```
+
+- `open()` ouvre le fichier. Le deuxième argument est le **mode** : `"w"` (*write*) pour écrire.
+- `encoding="utf-8"` garantit que les accents seront correctement enregistrés. Indiquez-le toujours.
+- `as fichier` donne un nom à l'objet obtenu.
+- `write()` écrit une chaîne. Contrairement à `print()`, elle n'ajoute **pas** de retour à la ligne : il faut écrire `\n`.
+- `with` **ferme** automatiquement le fichier à la fin du bloc, même si une erreur se produit. Sans fermeture, des données pourraient être perdues.
+
+| Mode | Signification | Si le fichier existe | S'il n'existe pas |
+|:-:|:--|:--|:--|
+| `"r"` | lire (mode par défaut) | il est lu | erreur |
+| `"w"` | écrire | son contenu est **effacé** | il est créé |
+| `"a"` | ajouter à la fin | on écrit à la suite | il est créé |
+
+```{python}
+with open("courses.txt", "a", encoding="utf-8") as fichier:
+    fichier.write("sucre\n")
+```
+
+## Lire un fichier
+
+La façon la plus courante consiste à parcourir les lignes :
+
+```{python}
+with open("courses.txt", encoding="utf-8") as fichier:
+    for ligne in fichier:
+        print("-", ligne.strip())
+```
+
+Chaque `ligne` se termine par `\n`. `strip()` l'enlève ; sans lui, une ligne vide apparaîtrait entre deux articles.
+
+Pour un petit fichier, on peut aussi tout lire d'un coup :
+
+```{python}
+with open("courses.txt", encoding="utf-8") as fichier:
+    contenu = fichier.read()
+print(len(contenu), "caractères")
+print(contenu.splitlines())
+```
+
+### Écrire des nombres
+
+`write()` n'accepte que du texte. Une f-string règle la question :
+
+```{python}
+ventes = [12000, 8500, 15000]
+with open("ventes.txt", "w", encoding="utf-8") as fichier:
+    for montant in ventes:
+        fichier.write(f"{montant}\n")
+
+total = 0
+with open("ventes.txt", encoding="utf-8") as fichier:
+    for ligne in fichier:
+        total += int(ligne)
+print("Total :", total, "FC")
+```
+
+`int("12000\n")` fonctionne, car `int` ignore les espaces et retours à la ligne aux extrémités.
+
+## Les fichiers CSV
+
+CSV signifie *Comma-Separated Values* (« valeurs séparées par des virgules »). C'est un tableau enregistré comme du texte : une ligne par enregistrement, un séparateur entre les colonnes. Excel et LibreOffice savent l'ouvrir et l'enregistrer.
+
+```text
+nom,algorithmique,python
+Amina,14,16
+Baraka,9,11
+Neema,17,15
+```
+
+On pourrait découper chaque ligne avec `split(",")`, mais cela échoue si une valeur contient elle-même une virgule. Le module `csv`, fourni avec Python, gère ces cas.
+
+### Écrire un CSV
+
+```{python}
+import csv
+
+lignes = [
+    ["nom", "algorithmique", "python"],
+    ["Amina", 14, 16],
+    ["Baraka", 9, 11],
+    ["Neema", 17, 15],
+]
+
+with open("notes.csv", "w", encoding="utf-8", newline="") as fichier:
+    ecrivain = csv.writer(fichier)
+    ecrivain.writerows(lignes)
+```
+
+L'option `newline=""` évite des lignes vides supplémentaires sous Windows.
+
+### Lire un CSV
+
+`csv.DictReader` utilise la première ligne comme noms de colonnes et fournit un dictionnaire par ligne.
+
+```{python}
+with open("notes.csv", encoding="utf-8", newline="") as fichier:
+    for ligne in csv.DictReader(fichier):
+        moyenne = (float(ligne["algorithmique"]) + float(ligne["python"])) / 2
+        print(f"{ligne['nom']:<8}{moyenne:>6.2f}")
+```
+
+Tout ce qui vient d'un fichier est du **texte**, y compris les notes : la conversion `float()` est indispensable.
+
+::: {.callout-note title="Point-virgule et Excel"}
+Un Excel configuré en français enregistre souvent les CSV avec des points-virgules. Précisez alors le séparateur : `csv.DictReader(fichier, delimiter=";")`.
+:::
+
+## Gérer les erreurs de lecture et d'écriture
+
+Que se passe-t-il si le fichier n'existe pas ?
+
+```{python}
+#| error: true
+open("inconnu.txt")
+```
+
+Le programme s'arrête. On peut prévoir ce cas avec `try` et `except`, que le [chapitre 10](10-exceptions.qmd) étudiera en détail :
+
+```{python}
+try:
+    with open("inconnu.txt", encoding="utf-8") as fichier:
+        print(fichier.read())
+except FileNotFoundError:
+    print("Fichier introuvable. Vérifiez son nom et son dossier.")
+```
+
+Lisez-le ainsi : « **essaie** ce bloc ; si le fichier est introuvable, fais plutôt ceci ».
+
+| Erreur | Cause probable |
+|:--|:--|
+| `FileNotFoundError` | mauvais nom ou mauvais dossier |
+| `PermissionError` | fichier ouvert dans Excel, ou dossier protégé |
+| `UnicodeDecodeError` | le fichier n'est pas enregistré en UTF-8 |
+| `ValueError` | une ligne ne contient pas le nombre attendu |
+
+## Explication ligne par ligne : un journal de dépenses
+
+```{python}
+#| include: false
+import os
+if os.path.exists("depenses.csv"): os.remove("depenses.csv")
+```
+
+```{python}
+import csv
+
+FICHIER = "depenses.csv"
+
+def ajouter(libelle, montant):
+    """Ajoute une dépense à la fin du fichier."""
+    with open(FICHIER, "a", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow([libelle, montant])
+
+def charger():
+    """Renvoie la liste des dépenses sous forme de tuples."""
+    depenses = []
+    try:
+        with open(FICHIER, encoding="utf-8", newline="") as f:
+            for libelle, montant in csv.reader(f):
+                depenses.append((libelle, int(montant)))
+    except FileNotFoundError:
+        pass
+    return depenses
+
+print(charger())
+ajouter("Transport", 2000)
+ajouter("Photocopies", 1500)
+print(charger())
+print("Total :", sum(montant for _, montant in charger()), "FC")
+```
+
+- **Ligne 3.** Le nom du fichier est écrit une seule fois. Les majuscules signalent une constante, une valeur qui ne changera pas.
+- **Lignes 5 à 8.** Le mode `"a"` conserve les dépenses précédentes.
+- **Ligne 12.** On part d'une liste vide.
+- **Lignes 14 à 16.** `csv.reader` donne une liste par ligne, que l'on déballe en deux variables. Le montant est converti en entier.
+- **Lignes 17 et 18.** Au premier lancement, le fichier n'existe pas encore. Ce n'est pas une erreur : `pass` signifie « ne rien faire », et la liste reste vide.
+- **Lignes 21 à 24.** Le premier appel affiche `[]`, puis les dépenses enregistrées réapparaissent. Relancez le programme : elles seront toujours là.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Ouvrir en mode `"w"` pour ajouter une ligne.** Tout l'ancien contenu est effacé, sans avertissement. Utilisez `"a"`.
+
+**Oublier `\n`.** Toutes les données se retrouvent sur une seule ligne.
+
+**Oublier de convertir.** Les nombres lus sont des chaînes : `"14" + "16"` donne `"1416"`.
+
+**Utiliser le fichier après le bloc `with`.** Il est déjà fermé : `ValueError: I/O operation on closed file`.
+
+**Écrire un chemin Windows avec des `\`.** `"C:\notes"` contient `\n`, interprété comme un retour à la ligne. Écrivez `"C:/notes"`.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Numéroter les lignes
+
+Affichez le contenu de `courses.txt` en numérotant les lignes.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+with open("courses.txt", encoding="utf-8") as fichier:
+    for numero, ligne in enumerate(fichier, start=1):
+        print(f"{numero}. {ligne.strip()}")
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Ne garder que les réussites
+
+À partir de `notes.csv`, créez `reussites.txt` contenant le nom des étudiants qui ont au moins 10 en Python.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+On peut ouvrir les deux fichiers l'un après l'autre : d'abord lire et construire une liste, ensuite écrire.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+noms = []
+with open("notes.csv", encoding="utf-8", newline="") as f:
+    for ligne in csv.DictReader(f):
+        if float(ligne["python"]) >= 10:
+            noms.append(ligne["nom"])
+
+with open("reussites.txt", "w", encoding="utf-8") as f:
+    f.write("\n".join(noms) + "\n")
+
+print(noms)
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Ignorer les lignes incorrectes
+
+Un fichier de relevés contient parfois du texte à la place d'un nombre. Additionnez les valeurs valides et comptez les lignes ignorées.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+with open("pluie.txt", "w", encoding="utf-8") as f:
+    f.write("12.5\n8\npanne\n0\n4.5\n")
+
+total = 0
+ignorees = 0
+with open("pluie.txt", encoding="utf-8") as f:
+    for ligne in f:
+        try:
+            total += float(ligne)
+        except ValueError:
+            ignorees += 1
+print(f"Total : {total} mm ({ignorees} ligne ignorée)")
+```
+Le `try` est placé **dans** la boucle : une mauvaise ligne n'empêche pas de lire les suivantes.
+:::
+
+## Exercices à résoudre
+
+Les fichiers de test sont créés automatiquement au début de chaque fichier d'exercice.
+
+{{< include _exercices/ch09.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `with open(nom, mode, encoding="utf-8") as f:` ouvre un fichier et le ferme automatiquement.
+- `"r"` lit, `"w"` écrase, `"a"` ajoute.
+- `write()` n'écrit que du texte et n'ajoute pas de retour à la ligne.
+- Tout ce qui est lu est du texte : `strip()` nettoie, `int()` et `float()` convertissent.
+- Le module `csv` lit et écrit des tableaux.
+- `try` / `except FileNotFoundError` traite l'absence du fichier.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Quel mode ajoute du contenu sans effacer l'ancien ?
+
+- [ ] `"w"`
+- [ ] `"r"`
+- [x] `"a"`
+
+> Oui. *Append*, « ajouter à la fin ».
+:::
+
+::: {.quiz}
+**2.** Pourquoi utiliser `with` ?
+
+- [x] Le fichier est fermé automatiquement.
+- [ ] La lecture est plus rapide.
+- [ ] Le fichier est créé s'il n'existe pas.
+
+> Oui, y compris lorsqu'une erreur survient dans le bloc.
+:::
+
+::: {.quiz}
+**3.** Quel est le type de `ligne["python"]` avec `csv.DictReader` ?
+
+- [ ] `int`
+- [ ] `float`
+- [x] `str`
+
+> Oui. Tout contenu de fichier est lu comme du texte.
+:::
+
+::: {.quiz}
+**4.** Que produisent `f.write("a")` puis `f.write("b")` dans le fichier ?
+
+- [ ] `a` et `b` sur deux lignes
+- [x] `ab` sur une ligne
+- [ ] Une erreur
+
+> Oui. Il faut écrire `\n` pour changer de ligne.
+:::
+
+## Pour aller plus loin
+
+- [Lecture et écriture de fichiers](https://docs.python.org/fr/3/tutorial/inputoutput.html#reading-and-writing-files), tutoriel officiel en français.
+- [Le module `csv`](https://docs.python.org/fr/3/library/csv.html), documentation de référence.
+- [Notebook 7 : les fichiers](../notebooks/index.qmd).

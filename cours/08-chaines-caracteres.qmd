@@ -1,0 +1,320 @@
+---
+title: "Chapitre 8. Chaînes de caractères"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- accéder aux caractères et aux parties d'une chaîne ;
+- nettoyer, chercher et remplacer du texte ;
+- découper une phrase en mots et la recomposer ;
+- écrire de petits programmes de traitement de texte.
+
+**Prérequis :** listes et indices ([chapitre 6](06-structures-donnees.qmd)), fonctions ([chapitre 7](07-fonctions.qmd)).
+:::
+
+## Introduction
+
+Noms, adresses, messages, matricules : une grande partie des données est du texte, souvent mal saisi. L'un écrit `amina`, l'autre `AMINA `, un troisième `Amina`. Pour l'ordinateur, ce sont trois textes différents. Avant de les comparer, il faut les nettoyer.
+
+## Une suite de caractères
+
+Une chaîne se comporte comme une liste de caractères : longueur, indices, tranches et boucle `for` fonctionnent de la même manière.
+
+| Caractère | `B` | `u` | `k` | `a` | `v` | `u` |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Indice | 0 | 1 | 2 | 3 | 4 | 5 |
+| Indice négatif | -6 | -5 | -4 | -3 | -2 | -1 |
+
+```{python}
+ville = "Bukavu"
+print(len(ville))
+print(ville[0], ville[-1])
+print(ville[0:3])
+print(ville[3:])
+print(ville[::-1])
+```
+
+Une différence importante : une chaîne est **non modifiable**.
+
+```{python}
+#| error: true
+ville[0] = "b"
+```
+
+Pour « changer » un texte, on en construit un nouveau :
+
+```{python}
+nouvelle = "b" + ville[1:]
+print(nouvelle)
+```
+
+### Opérateurs utiles
+
+```{python}
+print("UCB" + "-" + "2026")     # concaténation
+print("=" * 20)                 # répétition
+print("kav" in "Bukavu")        # appartenance
+print("Amina" < "Baraka")       # ordre alphabétique
+```
+
+L'ordre alphabétique de Python place toutes les majuscules non accentuées avant les minuscules : `"Zoé" < "amina"` est vrai. Convertissez en minuscules avant de comparer.
+
+## Les méthodes importantes
+
+Une **méthode** est une fonction attachée à une valeur. On l'appelle avec un point : `texte.upper()`. Aucune de ces méthodes ne modifie la chaîne d'origine ; chacune **renvoie** une nouvelle valeur.
+
+| Méthode | Effet | Exemple | Résultat |
+|:--|:--|:--|:--|
+| `upper()` | majuscules | `"ucb".upper()` | `"UCB"` |
+| `lower()` | minuscules | `"UCB".lower()` | `"ucb"` |
+| `capitalize()` | première lettre en majuscule | `"amina".capitalize()` | `"Amina"` |
+| `title()` | majuscule à chaque mot | `"amina furaha".title()` | `"Amina Furaha"` |
+| `strip()` | enlève les espaces des extrémités | `"  riz ".strip()` | `"riz"` |
+| `replace(a, b)` | remplace `a` par `b` | `"1,5".replace(",", ".")` | `"1.5"` |
+| `split(s)` | découpe en liste | `"a;b;c".split(";")` | `["a", "b", "c"]` |
+| `s.join(liste)` | recolle une liste | `"-".join(["a", "b"])` | `"a-b"` |
+| `find(s)` | position de `s`, ou -1 | `"Bukavu".find("k")` | `2` |
+| `count(s)` | nombre d'occurrences | `"Bukavu".count("u")` | `2` |
+| `startswith(s)` | commence par ? | `"UCB01".startswith("UCB")` | `True` |
+| `endswith(s)` | finit par ? | `"a.py".endswith(".py")` | `True` |
+| `isdigit()` | que des chiffres ? | `"2026".isdigit()` | `True` |
+| `isalpha()` | que des lettres ? | `"Goma".isalpha()` | `True` |
+
+### Nettoyer une saisie
+
+Les méthodes s'enchaînent, de gauche à droite :
+
+```{python}
+saisie = "  aMINA furaha  "
+propre = saisie.strip().title()
+print(repr(saisie), "->", repr(propre))
+```
+
+`repr()` affiche les guillemets et rend visibles les espaces. C'est utile pour chercher une erreur.
+
+### Découper et recoller
+
+```{python}
+phrase = "Python est un langage lisible"
+mots = phrase.split()
+print(mots)
+print(len(mots), "mots")
+print(" ".join(mots[::-1]))
+```
+
+Sans argument, `split()` découpe selon les espaces, même multiples. `join` s'écrit à l'envers de ce que l'on attend : le **séparateur** d'abord, la liste ensuite.
+
+```{python}
+ligne = "Amina;14;16"
+nom, note1, note2 = ligne.split(";")
+print(nom, int(note1) + int(note2))
+```
+
+Les morceaux sont toujours du texte : il faut les convertir pour calculer. Cette technique servira à lire des fichiers au chapitre suivant.
+
+## Rechercher et remplacer
+
+```{python}
+message = "Le cours commence à 8h. Le cours finit à 10h."
+
+print("cours" in message)
+print(message.count("cours"))
+print(message.find("cours"))
+print(message.find("examen"))
+print(message.replace("cours", "TP"))
+```
+
+`find` renvoie -1 si le texte est absent. Pour une simple question « présent ou non ? », utilisez `in`, plus clair.
+
+## Formater : rappels et compléments
+
+```{python}
+matricule = 7
+print(f"UCB-{matricule:04d}")       # complété par des zéros
+print(f"[{'riz':<8}]")              # à gauche
+print(f"[{'riz':>8}]")              # à droite
+print(f"[{'riz':^8}]")              # au centre
+```
+
+Un texte sur plusieurs lignes s'écrit entre triples guillemets :
+
+```{python}
+nom = "Neema"
+lettre = f"""Bonjour {nom},
+Votre inscription est confirmée.
+Bonne année académique !"""
+print(lettre)
+```
+
+## Explication ligne par ligne : compter les mots
+
+```{python}
+def compter_mots(texte):
+    """Renvoie un dictionnaire : mot -> nombre d'apparitions."""
+    for signe in ".,;:!?":
+        texte = texte.replace(signe, " ")
+    compte = {}
+    for mot in texte.lower().split():
+        compte[mot] = compte.get(mot, 0) + 1
+    return compte
+
+avis = "Le riz est bon. Le prix du riz est élevé !"
+print(compter_mots(avis))
+```
+
+- **Lignes 3 et 4.** Chaque signe de ponctuation est remplacé par une espace, pour que `bon.` et `bon` comptent pour le même mot.
+- **Ligne 5.** Un dictionnaire vide servira de tableau de comptage.
+- **Ligne 6.** On passe en minuscules (`Le` et `le` se confondent), puis on découpe en mots.
+- **Ligne 7.** Le modèle de comptage du chapitre 6.
+- **Ligne 8.** Le résultat est renvoyé, pas affiché : on pourra le trier ou l'analyser.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Oublier de récupérer le résultat.** `nom.upper()` seul ne change rien. Écrivez `nom = nom.upper()`.
+
+**Comparer sans normaliser.** `"Oui" == "oui"` est faux. Utilisez `reponse.strip().lower() == "oui"`.
+
+**Appliquer `join` à des nombres.** `", ".join([1, 2])` échoue : les éléments doivent être des chaînes.
+
+**Confondre `split` et `strip`.** Le premier découpe, le second nettoie les bords.
+:::
+
+```{python}
+nom = "neema"
+nom.upper()
+print(nom)
+nom = nom.upper()
+print(nom)
+```
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Initiales
+
+Écrivez `initiales(nom_complet)` qui renvoie `"A.F."` pour `"Amina Furaha"`.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def initiales(nom_complet):
+    resultat = ""
+    for mot in nom_complet.split():
+        resultat += mot[0].upper() + "."
+    return resultat
+
+print(initiales("Amina Furaha"))
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Compter les voyelles
+
+Écrivez `compter_voyelles(texte)`, qui compte les voyelles non accentuées, majuscules ou minuscules.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Mettez le texte en minuscules, puis testez chaque lettre avec `in "aeiouy"`.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def compter_voyelles(texte):
+    compteur = 0
+    for lettre in texte.lower():
+        if lettre in "aeiouy":
+            compteur += 1
+    return compteur
+
+print(compter_voyelles("Universite"))
+```
+:::
+
+::: {.exercice}
+#### Exemple 3. Nettoyer un numéro de téléphone
+
+Les numéros sont saisis de plusieurs façons : `"099 123 45 67"`, `"099-123-45-67"`. Écrivez une fonction qui ne garde que les chiffres.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def garder_chiffres(texte):
+    resultat = ""
+    for c in texte:
+        if c.isdigit():
+            resultat += c
+    return resultat
+
+print(garder_chiffres("099-123-45-67"))
+```
+On garde le numéro en texte pour conserver le zéro initial.
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch08.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- Une chaîne s'indexe et se découpe comme une liste, mais elle n'est pas modifiable.
+- Les méthodes renvoient une nouvelle chaîne : il faut récupérer le résultat.
+- `strip()` et `lower()` préparent une saisie avant comparaison.
+- `split()` transforme un texte en liste ; `join()` fait l'inverse.
+- `in` teste la présence, `find` donne la position, `replace` substitue.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Que vaut `"Python"[1:4]` ?
+
+- [ ] `"Pyt"`
+- [x] `"yth"`
+- [ ] `"ytho"`
+
+> Oui. Indices 1, 2 et 3.
+:::
+
+::: {.quiz}
+**2.** Après `s = "ucb"` puis `s.upper()`, que contient `s` ?
+
+- [x] `"ucb"`
+- [ ] `"UCB"`
+- [ ] `None`
+
+> Oui. La nouvelle chaîne n'a pas été récupérée.
+:::
+
+::: {.quiz}
+**3.** Que renvoie `"a,b,c".split(",")` ?
+
+- [ ] `"abc"`
+- [x] `["a", "b", "c"]`
+- [ ] `("a", "b", "c")`
+
+> Oui. `split` renvoie toujours une liste.
+:::
+
+::: {.quiz}
+**4.** Que renvoie `"Goma".find("z")` ?
+
+- [ ] `0`
+- [ ] Une erreur
+- [x] `-1`
+
+> Oui. -1 signifie « introuvable ».
+:::
+
+## Pour aller plus loin
+
+- [Méthodes des chaînes de caractères](https://docs.python.org/fr/3/library/stdtypes.html#string-methods), la liste complète, en français.
+- [Notebook 2](../notebooks/index.qmd) pour revoir les types de base.

@@ -1,0 +1,432 @@
+---
+title: "Chapitre 2. Variables et types de données"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- créer une variable et changer sa valeur ;
+- choisir un nom clair et valide ;
+- reconnaître les types `int`, `float`, `str` et `bool` et convertir l'un vers l'autre ;
+- écrire des calculs, des comparaisons et des conditions logiques ;
+- prévoir l'ordre dans lequel Python effectue les opérations.
+
+**Prérequis :** savoir exécuter un programme et utiliser `print()` ([chapitre 1](01-premiers-pas-python.qmd)).
+:::
+
+## Introduction : pourquoi des variables ?
+
+Supposons qu'une vendeuse du marché de Kadutu calcule le prix de 12 savons à 800 FC :
+
+```{python}
+print(12 * 800)
+```
+
+Demain, le prix passe à 900 FC. Si ce nombre apparaît à dix endroits du programme, il faudra le modifier dix fois. Une **variable** règle ce problème : on donne un nom à la valeur, puis on utilise ce nom.
+
+```{python}
+quantite = 12
+prix_unitaire = 800
+total = quantite * prix_unitaire
+print("Total :", total, "FC")
+```
+
+Le programme se lit maintenant comme une phrase, et changer le prix ne demande qu'une modification.
+
+## La notion de variable
+
+Une variable est un **nom** associé à une **valeur** gardée en mémoire. On peut l'imaginer comme une étiquette collée sur un objet. Quand Python rencontre le nom, il le remplace par la valeur.
+
+| Nom (étiquette) | Valeur | Type |
+|:--|:--|:--|
+| `quantite` | `12` | entier |
+| `prix_unitaire` | `800` | entier |
+| `total` | `9600` | entier |
+
+::: {.distinguer}
+**À distinguer : variable et valeur**
+
+Dans `age = 19`, `age` est la **variable** (le nom) et `19` est la **valeur** (la donnée). Le nom reste le même pendant tout le programme ; la valeur peut changer.
+:::
+
+## L'affectation
+
+Le symbole `=` réalise une **affectation**. Il se lit de droite à gauche : Python calcule d'abord ce qui est à droite, puis associe le résultat au nom de gauche.
+
+```{python}
+solde = 50000
+print("Solde de départ :", solde)
+
+solde = solde - 12000
+print("Après un retrait :", solde)
+```
+
+La ligne `solde = solde - 12000` choque souvent, car elle serait absurde en mathématiques. En Python, elle signifie : « prends l'ancienne valeur de `solde`, enlève 12 000 et range le résultat dans `solde` ». L'ancienne valeur est perdue.
+
+| Étape | Instruction | `solde` |
+|:--|:--|--:|
+| 1 | `solde = 50000` | 50000 |
+| 2 | `solde = solde - 12000` | 38000 |
+
+Python offre une écriture abrégée : `solde -= 12000` équivaut à `solde = solde - 12000`. Il existe de même `+=`, `*=` et `/=`.
+
+::: {.distinguer}
+**À distinguer : affectation et comparaison**
+
+- `note = 14` **donne** la valeur 14 à `note`.
+- `note == 14` **demande** si `note` vaut 14. La réponse est `True` (vrai) ou `False` (faux).
+
+Un seul signe pour ranger, deux signes pour comparer.
+:::
+
+## Nommer ses variables
+
+**Règles obligatoires**
+
+- Le nom contient des lettres, des chiffres et le tiret bas `_`, sans espace ni tiret `-`.
+- Il ne commence pas par un chiffre.
+- Il n'est pas un mot réservé de Python (`if`, `for`, `class`, `True`…).
+- Majuscules et minuscules sont différentes : `Note` et `note` sont deux variables.
+
+**Conventions du cours**
+
+- Lettres minuscules et mots séparés par `_` : `prix_total`, `nombre_etudiants`.
+- Pas d'accents. Python les accepte, mais ils compliquent la saisie sur certains claviers.
+- Un nom qui dit ce que contient la variable : `moyenne` plutôt que `m`.
+
+| Nom | Valide ? | Remarque |
+|:--|:--|:--|
+| `frais_scolaires` | oui | clair |
+| `note1` | oui | |
+| `1note` | non | commence par un chiffre |
+| `prix-total` | non | Python lit « prix moins total » |
+| `x` | oui | mais peu informatif |
+
+## Les quatre types de base
+
+Chaque valeur possède un **type**, qui détermine ce que l'on peut en faire.
+
+| Type | Nom complet | Exemple | Usage |
+|:--|:--|:--|:--|
+| `int` | nombre entier | `45`, `-3` | compter |
+| `float` | nombre décimal | `12.5`, `0.16` | mesurer |
+| `str` | chaîne de caractères | `"Bukavu"` | texte |
+| `bool` | booléen | `True`, `False` | vrai ou faux |
+
+::: {.callout-important title="Le point, pas la virgule"}
+En Python, la partie décimale s'écrit avec un **point** : `12.5`. L'écriture `12,5` crée deux valeurs séparées.
+:::
+
+La fonction `type()` indique le type d'une valeur :
+
+```{python}
+nom = "Neema"
+age = 19
+moyenne = 13.75
+est_inscrite = True
+
+print(type(nom))
+print(type(age))
+print(type(moyenne))
+print(type(est_inscrite))
+```
+
+Le type compte, car le même symbole peut avoir des effets différents :
+
+```{python}
+print(12 + 5)        # addition de deux nombres
+print("12" + "5")    # mise bout à bout de deux textes
+```
+
+## Convertir un type en un autre
+
+```{python}
+texte = "25"
+nombre = int(texte)      # texte vers entier
+print(nombre + 1)
+
+print(float("12.5"))     # texte vers décimal
+print(str(2026) + " !")  # nombre vers texte
+print(int(12.9))         # décimal vers entier
+```
+
+`int(12.9)` donne 12 : la partie décimale est **supprimée**, pas arrondie. Pour arrondir, utilisez `round()` :
+
+```{python}
+print(round(12.9))
+print(round(13.7568, 2))   # deux chiffres après la virgule
+```
+
+Toutes les conversions ne sont pas possibles :
+
+```{python}
+#| error: true
+int("douze")
+```
+
+## Les opérations arithmétiques
+
+| Opérateur | Opération | Exemple | Résultat |
+|:-:|:--|:--|--:|
+| `+` | addition | `7 + 2` | 9 |
+| `-` | soustraction | `7 - 2` | 5 |
+| `*` | multiplication | `7 * 2` | 14 |
+| `/` | division | `7 / 2` | 3.5 |
+| `//` | division entière | `7 // 2` | 3 |
+| `%` | reste (modulo) | `7 % 2` | 1 |
+| `**` | puissance | `7 ** 2` | 49 |
+
+La division `/` donne toujours un `float`, même si elle tombe juste : `8 / 2` vaut `4.0`.
+
+Les opérateurs `//` et `%` vont ensemble. Avec 17 étudiants et des bancs de 5 places :
+
+```{python}
+etudiants = 17
+places = 5
+print("Bancs remplis :", etudiants // places)
+print("Étudiants restants :", etudiants % places)
+```
+
+Le reste sert aussi à savoir si un nombre est pair : `n % 2` vaut 0 pour un nombre pair et 1 pour un nombre impair.
+
+## Comparer des valeurs
+
+Une comparaison produit un booléen.
+
+| Opérateur | Signification | Exemple avec `note = 12` | Résultat |
+|:-:|:--|:--|:--|
+| `==` | égal à | `note == 12` | `True` |
+| `!=` | différent de | `note != 12` | `False` |
+| `<` | inférieur à | `note < 10` | `False` |
+| `<=` | inférieur ou égal | `note <= 12` | `True` |
+| `>` | supérieur à | `note > 12` | `False` |
+| `>=` | supérieur ou égal | `note >= 10` | `True` |
+
+```{python}
+note = 12
+a_reussi = note >= 10
+print("Réussite :", a_reussi)
+```
+
+## Les opérateurs logiques
+
+Ils combinent des booléens.
+
+| `a` | `b` | `a and b` | `a or b` | `not a` |
+|:--|:--|:--|:--|:--|
+| `True` | `True` | `True` | `True` | `False` |
+| `True` | `False` | `False` | `True` | `False` |
+| `False` | `True` | `False` | `True` | `True` |
+| `False` | `False` | `False` | `False` | `True` |
+
+- `and` (et) : vrai si les **deux** sont vrais.
+- `or` (ou) : vrai si **au moins un** est vrai.
+- `not` (non) : inverse la réponse.
+
+```{python}
+moyenne = 14
+frais_payes = False
+
+print("Peut recevoir son relevé :", moyenne >= 10 and frais_payes)
+print("Doit passer au bureau :", moyenne < 10 or not frais_payes)
+```
+
+## La priorité des opérations
+
+Python respecte les règles des mathématiques, du plus prioritaire au moins prioritaire :
+
+1. les parenthèses `( )` ;
+2. la puissance `**` ;
+3. `*`, `/`, `//`, `%` ;
+4. `+`, `-` ;
+5. les comparaisons ;
+6. `not`, puis `and`, puis `or`.
+
+```{python}
+print(12 + 14 + 16 / 3)      # seul 16 est divisé par 3
+print((12 + 14 + 16) / 3)    # la moyenne voulue
+```
+
+En cas de doute, ajoutez des parenthèses. Elles ne coûtent rien et rendent votre intention visible.
+
+## Explication ligne par ligne : la facture d'électricité
+
+Les montants sont fictifs.
+
+```{python}
+ancien_index = 1240
+nouvel_index = 1385
+prix_kwh = 250
+frais_fixes = 2000
+
+consommation = nouvel_index - ancien_index
+montant = consommation * prix_kwh + frais_fixes
+
+print("Consommation :", consommation, "kWh")
+print("Montant à payer :", montant, "FC")
+```
+
+- **Lignes 1 à 4.** Les données connues. Chacune reçoit un nom clair. Pour un autre ménage, il suffira de modifier ces lignes.
+- **Ligne 6.** La consommation est la différence entre les deux relevés : 1385 − 1240 = 145.
+- **Ligne 7.** La multiplication est faite avant l'addition : 145 × 250 = 36 250, puis + 2 000.
+- **Lignes 9 et 10.** L'affichage des deux résultats.
+
+Remarquez l'organisation : **données, calculs, affichage**. Gardez-la dans tous vos programmes.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Utiliser une variable avant de la créer.** Python exécute de haut en bas ; la variable doit exister avant d'être utilisée.
+
+**Additionner un texte et un nombre.** `"Âge : " + 19` provoque un `TypeError`. Convertissez avec `str(19)`, ou séparez par une virgule dans `print()`.
+
+**Confondre `=` et `==`.** Le premier modifie la variable, le second pose une question.
+
+**Être surpris par `0.1 + 0.2`.** Les `float` sont stockés de manière approchée. Le résultat s'affiche `0.30000000000000004`. Pour l'argent, préférez des entiers ou arrondissez à l'affichage.
+:::
+
+```{python}
+#| error: true
+print("Âge : " + 19)
+```
+
+```{python}
+print(0.1 + 0.2)
+```
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Moyenne pondérée
+
+Une étudiante a 13 en Algorithmique (coefficient 4) et 10 en Anglais (coefficient 2). Calculez sa moyenne pondérée.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Moyenne pondérée = somme des (note × coefficient) divisée par la somme des coefficients. Pensez aux parenthèses.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+algo = 13
+anglais = 10
+moyenne = (algo * 4 + anglais * 2) / (4 + 2)
+print("Moyenne :", moyenne)
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Échanger deux variables
+
+`a` contient 5 et `b` contient 8. Écrivez les instructions qui échangent leurs valeurs.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Pour échanger le contenu de deux verres, il faut un troisième verre.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+a = 5
+b = 8
+temporaire = a
+a = b
+b = temporaire
+print("a =", a, "et b =", b)
+```
+Écrire `a = b` puis `b = a` ne marche pas : la valeur 5 est perdue dès la première ligne. Python propose aussi le raccourci `a, b = b, a`.
+:::
+
+::: {.exercice}
+#### Exemple 3. Heures et minutes
+
+Un trajet Bukavu–Uvira a duré 275 minutes (valeur d'exemple). Convertissez cette durée en heures et minutes.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+duree = 275
+heures = duree // 60
+minutes = duree % 60
+print(heures, "h", minutes, "min")
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch02.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `nom = valeur` crée ou modifie une variable ; le côté droit est calculé en premier.
+- Les types de base sont `int`, `float`, `str` et `bool` ; `type()` les révèle.
+- `int()`, `float()` et `str()` convertissent ; `round()` arrondit.
+- `/` donne un décimal, `//` le quotient entier et `%` le reste.
+- `==` compare, `=` affecte.
+- `and`, `or` et `not` combinent des conditions.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Que vaut `x` après `x = 5` puis `x = x + 2` ?
+
+- [ ] `5`
+- [x] `7`
+- [ ] Une erreur se produit.
+
+> Oui. Python calcule 5 + 2, puis range 7 dans `x`.
+:::
+
+::: {.quiz}
+**2.** Quel est le type de `10 / 2` ?
+
+- [ ] `int`
+- [x] `float`
+- [ ] `str`
+
+> Oui. La division `/` donne toujours un `float`, ici `5.0`.
+:::
+
+::: {.quiz}
+**3.** Que vaut `17 % 5` ?
+
+- [ ] `3`
+- [x] `2`
+- [ ] `3.4`
+
+> Oui. 17 = 3 × 5 + 2 ; le reste est 2.
+:::
+
+::: {.quiz}
+**4.** Que vaut `"4" + "2"` ?
+
+- [ ] `6`
+- [x] `"42"`
+- [ ] Une erreur se produit.
+
+> Oui. Avec des textes, `+` met bout à bout.
+:::
+
+::: {.quiz}
+**5.** Quel nom de variable est valide ?
+
+- [ ] `2e_note`
+- [ ] `note finale`
+- [x] `note_finale`
+
+> Oui. Ni espace, ni chiffre au début.
+:::
+
+## Pour aller plus loin
+
+- [Utiliser Python comme une calculatrice](https://docs.python.org/fr/3/tutorial/introduction.html), tutoriel officiel en français.
+- [Arithmétique en nombres à virgule flottante](https://docs.python.org/fr/3/tutorial/floatingpoint.html), pour comprendre pourquoi `0.1 + 0.2` surprend.
+- [Python Tutor](https://pythontutor.com/), un site qui dessine les variables à chaque étape du programme.

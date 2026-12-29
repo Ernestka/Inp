@@ -1,0 +1,77 @@
+::: {.exercice}
+#### Exercice 3.1. Bienvenue [★]{.niveau}
+
+Demandez le prénom et la ville de l'utilisateur, puis affichez par exemple : `Bonjour Neema, il fait beau à Goma ?`
+
+[Fichier : `ch03/ex03_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.2. Aire d'un terrain [★]{.niveau}
+
+Demandez la longueur et la largeur d'un terrain rectangulaire en mètres (nombres décimaux). Affichez son aire et son périmètre avec une décimale.
+
+[Fichier : `ch03/ex03_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.3. Âge en fin d'études [★]{.niveau}
+
+Demandez l'âge de l'utilisateur et le nombre d'années d'études restantes. Affichez son âge à la fin de ses études.
+
+[Fichier : `ch03/ex03_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.4. Reçu de vente [★★]{.niveau}
+
+Demandez le nom d'un article, la quantité et le prix unitaire. Affichez un reçu aligné contenant le total avec séparateur de milliers.
+
+[Fichier : `ch03/ex03_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.5. Partager un taxi [★★]{.niveau}
+
+Demandez le prix total d'une course et le nombre de passagers. Affichez la part de chacun avec deux décimales.
+
+[Fichier : `ch03/ex03_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.6. Pourcentage de réussite [★★]{.niveau}
+
+Demandez le nombre d'inscrits et le nombre de réussites. Affichez le taux de réussite avec le format `:.1%`.
+
+[Fichier : `ch03/ex03_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.7. Trouver l'erreur [★★]{.niveau}
+
+Ce programme affiche `Total : 25002500` quand on tape 2500 et 2500. Expliquez pourquoi et corrigez-le.
+
+```python
+prix1 = input("Premier prix : ")
+prix2 = input("Second prix : ")
+print("Total :", prix1 + prix2)
+```
+
+[Fichier : `ch03/ex03_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 3.8. Facture avec taxe [★★★]{.niveau}
+
+Demandez un prix hors taxe et un taux de taxe en pourcentage (par exemple 16). Affichez, alignés à droite sur 12 caractères, le prix hors taxe, le montant de la taxe et le prix à payer.
+
+[Fichier : `ch03/ex03_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 3. Bulletin de trois cours [★★★]{.niveau}
+
+Demandez le nom d'un étudiant, puis trois notes avec leurs coefficients. Affichez un bulletin sous forme de tableau aligné (note, coefficient, note × coefficient) suivi de la moyenne pondérée à deux décimales.
+
+[Fichier : `ch03/ex03_9.py`]{.niveau}
+:::

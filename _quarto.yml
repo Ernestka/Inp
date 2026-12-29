@@ -1,0 +1,169 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  pre-render: _outils/preparer_archives.py
+  render:
+    - "*.qmd"
+    - "cours/*.qmd"
+    - "guide/*.qmd"
+    - "evaluations/*.qmd"
+    - "exercices/index.qmd"
+    - "notebooks/index.qmd"
+    - "projets/**/*.qmd"
+    - "ressources/*.qmd"
+  resources:
+    - "notebooks/*.ipynb"
+    - "projets/**/*.py"
+    - "projets/**/*.csv"
+    - "assets/telechargements/*.zip"
+    - "assets/fonts/*.woff2"
+
+lang: fr
+
+website:
+  title: "Introduction à la programmation avec Python"
+  description: "Cours d'introduction à la programmation, Bac 0 Informatique, Université Catholique de Bukavu."
+  site-url: https://ernestka.github.io/intro-programmation-python-ucb/
+  repo-url: https://github.com/Ernestka/intro-programmation-python-ucb
+  repo-actions: [source, issue]
+  favicon: assets/favicon.svg
+  page-navigation: true
+  back-to-top-navigation: true
+  bread-crumbs: true
+  search:
+    location: sidebar
+    type: textbox
+  navbar:
+    title: "Programmation Python · UCB"
+    left:
+      - text: "Cours"
+        href: cours/00-presentation.qmd
+      - text: "Exercices"
+        href: exercices/index.qmd
+      - text: "Notebooks"
+        href: notebooks/index.qmd
+      - text: "Projets"
+        href: projets/index.qmd
+      - text: "Évaluation"
+        href: evaluation.qmd
+    right:
+      - icon: github
+        href: https://github.com/Ernestka/intro-programmation-python-ucb
+        aria-label: "Dépôt GitHub du cours"
+  sidebar:
+    style: docked
+    collapse-level: 1
+    contents:
+      - text: "Accueil"
+        href: index.qmd
+      - section: "À propos du cours"
+        contents:
+          - text: "Plan détaillé du cours"
+            href: syllabus.qmd
+          - text: "Objectifs pédagogiques"
+            href: guide/objectifs.qmd
+          - text: "Méthodes d'enseignement"
+            href: guide/methodes.qmd
+          - text: "Calendrier prévisionnel"
+            href: schedule.qmd
+          - text: "Modalités d'évaluation"
+            href: evaluation.qmd
+          - text: "Installation des outils"
+            href: installation.qmd
+          - text: "Soumettre un travail"
+            href: guide/soumission.qmd
+          - text: "Apprendre à programmer"
+            href: guide/conseils.qmd
+          - text: "Demander de l'aide"
+            href: guide/aide.qmd
+      - section: "I. Découverte"
+        contents:
+          - text: "0. Présentation"
+            href: cours/00-presentation.qmd
+          - text: "1. Premiers pas avec Python"
+            href: cours/01-premiers-pas-python.qmd
+      - section: "II. Fondamentaux"
+        contents:
+          - text: "2. Variables et types"
+            href: cours/02-variables-types.qmd
+          - text: "3. Entrées et sorties"
+            href: cours/03-entrees-sorties.qmd
+          - text: "4. Structures conditionnelles"
+            href: cours/04-conditions.qmd
+          - text: "5. Structures répétitives"
+            href: cours/05-boucles.qmd
+          - text: "6. Structures de données"
+            href: cours/06-structures-donnees.qmd
+      - section: "III. Structurer ses programmes"
+        contents:
+          - text: "7. Fonctions"
+            href: cours/07-fonctions.qmd
+          - text: "8. Chaînes de caractères"
+            href: cours/08-chaines-caracteres.qmd
+          - text: "9. Fichiers et données"
+            href: cours/09-fichiers.qmd
+          - text: "10. Erreurs et exceptions"
+            href: cours/10-exceptions.qmd
+      - section: "IV. Algorithmique"
+        contents:
+          - text: "11. Introduction à l'algorithmique"
+            href: cours/11-algorithmique.qmd
+          - text: "12. Résolution et complexité"
+            href: cours/12-complexite.qmd
+      - section: "V. Applications et projets"
+        contents:
+          - text: "13. Applications pratiques"
+            href: cours/13-applications.qmd
+          - text: "14. Projet final"
+            href: cours/14-projet-final.qmd
+          - text: "Sujets de projet"
+            href: projets/index.qmd
+      - section: "S'entraîner et s'évaluer"
+        contents:
+          - text: "Fichiers d'exercices"
+            href: exercices/index.qmd
+          - text: "Notebooks Jupyter"
+            href: notebooks/index.qmd
+          - text: "Quiz courts"
+            href: evaluations/quiz.qmd
+          - text: "Travaux pratiques notés"
+            href: evaluations/travaux-pratiques.qmd
+          - text: "Défis individuels"
+            href: evaluations/defis.qmd
+          - text: "Examen blanc"
+            href: evaluations/examen-blanc.qmd
+      - section: "Ressources"
+        contents:
+          - text: "Bonnes pratiques"
+            href: ressources/bonnes-pratiques.qmd
+          - text: "Glossaire"
+            href: ressources/glossaire.qmd
+          - text: "Références"
+            href: ressources/references.qmd
+  page-footer:
+    left: "Université Catholique de Bukavu · Bac 0 Informatique"
+    right: "Ernest Katembo Muhasa · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/custom.scss]
+      dark: [cosmo, styles/custom.scss, styles/custom-dark.scss]
+    css: styles/polices.css
+    include-after-body: styles/cours.html
+    toc: true
+    toc-title: "Sur cette page"
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: a11y
+    html-math-method: katex
+    anchor-sections: true
+
+execute:
+  echo: true
+  warning: true
+  cache: false
+
+jupyter: python3

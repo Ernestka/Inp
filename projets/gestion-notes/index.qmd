@@ -1,0 +1,97 @@
+---
+title: "Projet. Gestion des notes"
+---
+
+**Niveau :** ★★ (intermédiaire)
+
+## Énoncé
+
+Un enseignant saisit les notes de ses étudiants dans plusieurs cours affectés de coefficients. Il veut obtenir les moyennes pondérées, les mentions, le classement et les statistiques de la promotion, puis retrouver ses données le lendemain.
+
+## Objectifs pédagogiques
+
+- Concevoir une structure de données imbriquée.
+- Écrire des fonctions de calcul testables.
+- Lire et écrire un fichier CSV.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Ajouter un étudiant et ses notes | 8 |
+| 2 | Moyenne pondérée et mention | 8 |
+| 3 | Bulletin individuel | 6 |
+| 4 | Classement, en gérant les ex æquo | 6 |
+| 5 | Statistiques : moyenne, minimum, maximum, taux de réussite | 6 |
+| 6 | Chargement et enregistrement CSV | 6 |
+
+### Règles à respecter
+
+- Une note est comprise entre 0 et 20.
+- Deux étudiants ne peuvent pas porter le même nom complet ; proposez une solution pour les homonymes.
+- Deux moyennes égales donnent le même rang, et le rang suivant est sauté : 1, 2, 2, 4.
+
+## Concepts Python à mobiliser
+
+Dictionnaires, listes, fonctions, tri, f-strings, `csv`, exceptions (chapitres 6 à 11).
+
+## Étapes de réalisation
+
+1. Définir le dictionnaire des coefficients et la structure des étudiants.
+2. Écrire et tester `moyenne_ponderee`.
+3. Écrire `mention` et vérifier les seuils.
+4. Écrire `classement`, puis `statistiques`.
+5. Lire `notes.csv`.
+6. Construire le menu.
+
+## Exemples d'entrée et de sortie
+
+Le fichier [`notes.csv`](notes.csv) contient cinq étudiants fictifs :
+
+```text
+nom,algorithmique,python,anglais
+Amina,14,16,12
+Baraka,9,11,10
+```
+
+Avec les coefficients 4, 4 et 2 :
+
+```text
+=== Bulletin : Amina ===
+algorithmique   14.0   x4
+python          16.0   x4
+anglais         12.0   x2
+Moyenne : 14.40/20   Mention : Distinction
+
+=== Classement ===
+1. Neema     16.20
+2. Amina     14.40
+2. Bahati    14.40
+4. Baraka    10.00
+5. Furaha     8.60
+Réussite : 4 sur 5 (80 %)
+```
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Bulletins individuels dans des fichiers texte.
+- Modification ou suppression d'une note, avec confirmation.
+- Histogramme textuel de la répartition des moyennes.

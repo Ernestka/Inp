@@ -1,0 +1,28 @@
+---
+title: "Méthodes d'enseignement"
+---
+
+## Principe
+
+On apprend à programmer en programmant. Chaque notion suit le même chemin : une situation connue, une explication, un exemple commenté, un exercice accompagné, puis un problème à résoudre seul.
+
+## Déroulement proposé d'une semaine
+
+| Moment | Durée | Activité |
+|:--|:-:|:--|
+| Avant le cours | 45 min | Lire l'introduction et les exemples du chapitre |
+| Cours | 2 h | Explications, programmation en direct, prédictions en binôme |
+| Travaux pratiques | 2 h | Notebook, puis exercices de niveau ★ et ★★ |
+| Travail personnel | 2 h | Exercices restants, défi facultatif, questionnaire |
+
+## Activités pendant le cours
+
+- **Prédire, exécuter, expliquer.** Un programme est projeté. Chacun écrit ce qu'il va afficher, compare avec son voisin, puis on l'exécute.
+- **Programmation en direct.** L'enseignant écrit le code devant la classe, erreurs comprises, et les corrige à voix haute.
+- **Programmation en binôme.** Une personne tape, l'autre relit et questionne. Les rôles changent toutes les quinze minutes. Cette organisation convient aussi quand il y a un ordinateur pour deux.
+- **Chasse aux erreurs.** Les étudiants réparent un programme volontairement fautif.
+- **Séance sans ordinateur.** Tableaux de suivi, pseudocode et organigrammes se travaillent sur papier. Utile aussi en cas de coupure d'électricité.
+
+## Connexion limitée
+
+Le site, les exercices et les notebooks se téléchargent à l'avance. Python et VS Code fonctionnent sans internet une fois installés. L'enseignant peut distribuer les fichiers d'installation et le contenu du cours sur une clé USB.

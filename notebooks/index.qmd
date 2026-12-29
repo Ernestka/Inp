@@ -1,0 +1,27 @@
+---
+title: "Notebooks Jupyter"
+---
+
+Un notebook par grande notion. Chacun alterne courtes explications, code à exécuter et cellules « À vous » à compléter, du niveau ★ au défi ★★★.
+
+| N° | Notebook | Chapitre | Fichier | En ligne |
+|:-:|:--|:-:|:--|:--|
+| 1 | Premiers pas avec Python | 1 | [Télécharger](01-premiers-pas.ipynb){download="01-premiers-pas.ipynb"} | [![Ouvrir le notebook 1 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/01-premiers-pas.ipynb){.colab} |
+| 2 | Variables, types et saisie | 2 et 3 | [Télécharger](02-variables-types.ipynb){download="02-variables-types.ipynb"} | [![Ouvrir le notebook 2 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/02-variables-types.ipynb){.colab} |
+| 3 | Prendre des décisions | 4 | [Télécharger](03-conditions.ipynb){download="03-conditions.ipynb"} | [![Ouvrir le notebook 3 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/03-conditions.ipynb){.colab} |
+| 4 | Répéter des instructions | 5 | [Télécharger](04-boucles.ipynb){download="04-boucles.ipynb"} | [![Ouvrir le notebook 4 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/04-boucles.ipynb){.colab} |
+| 5 | Listes, tuples, ensembles et dictionnaires | 6 | [Télécharger](05-structures-donnees.ipynb){download="05-structures-donnees.ipynb"} | [![Ouvrir le notebook 5 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/05-structures-donnees.ipynb){.colab} |
+| 6 | Écrire ses propres fonctions | 7 | [Télécharger](06-fonctions.ipynb){download="06-fonctions.ipynb"} | [![Ouvrir le notebook 6 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/06-fonctions.ipynb){.colab} |
+| 7 | Lire et écrire des fichiers | 9 et 10 | [Télécharger](07-fichiers.ipynb){download="07-fichiers.ipynb"} | [![Ouvrir le notebook 7 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/07-fichiers.ipynb){.colab} |
+| 8 | Trois mini-projets guidés | 13 | [Télécharger](08-mini-projets.ipynb){download="08-mini-projets.ipynb"} | [![Ouvrir le notebook 8 dans Google Colab](../assets/colab.svg)](https://colab.research.google.com/github/Ernestka/intro-programmation-python-ucb/blob/main/notebooks/08-mini-projets.ipynb){.colab} |
+
+[Télécharger les huit notebooks (.zip)](../assets/telechargements/notebooks-python.zip)
+
+## Utilisation
+
+- **Sur votre ordinateur :** téléchargez le fichier, puis ouvrez-le avec Jupyter ou VS Code ([guide d'installation](../installation.qmd)).
+- **Dans Google Colab :** cliquez sur le badge, puis choisissez *Fichier → Enregistrer une copie dans Drive* avant de travailler. Sans cette copie, vos réponses sont perdues à la fermeture.
+
+Les cellules marquées `# TODO` sont à compléter. Certaines contiennent des lignes `assert` en commentaire : retirez le `#` pour vérifier votre réponse.
+
+En cas de résultat étrange, redémarrez le noyau et exécutez toutes les cellules dans l'ordre.

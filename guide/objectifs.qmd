@@ -1,0 +1,26 @@
+---
+title: "Objectifs pédagogiques"
+---
+
+## Objectif général
+
+À la fin du cours, l'étudiant est capable d'analyser un problème simple, de concevoir une solution, de la programmer en Python, de la tester et de l'expliquer.
+
+## Compétences visées
+
+| L'étudiant sait… | Chapitres | Évalué par |
+|:--|:--|:--|
+| décrire un problème par ses entrées, son traitement et ses sorties | 0, 11 | quiz, examen |
+| lire un programme et prévoir son résultat | 1 à 7 | quiz, examen |
+| choisir les types et structures de données adaptés | 2, 6 | travaux pratiques |
+| écrire des conditions et des boucles correctes | 4, 5 | exercices, examen |
+| découper un programme en fonctions | 7 | travaux pratiques, projet |
+| conserver et relire des données | 9 | travaux pratiques, projet |
+| interpréter une erreur et la corriger | 1, 10 | travaux pratiques, défis |
+| construire un jeu de tests, avec des cas limites | 4, 12 | projet, examen |
+| comparer deux solutions selon leur efficacité | 12 | examen |
+| expliquer son code à l'oral | 14 | projet |
+
+## Ce que le cours ne couvre pas
+
+La programmation orientée objet, les interfaces graphiques, les bases de données et le développement web relèvent de cours ultérieurs. Ils sont évoqués seulement comme prolongements.

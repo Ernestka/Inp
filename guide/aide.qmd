@@ -1,0 +1,40 @@
+---
+title: "Demander de l'aide efficacement"
+---
+
+Savoir poser une bonne question est une compétence professionnelle. Bien souvent, en la rédigeant, on trouve soi-même la réponse.
+
+## Avant de demander
+
+- [ ] J'ai lu le message d'erreur en entier, en commençant par la fin.
+- [ ] J'ai relu la section « Erreurs fréquentes » du chapitre.
+- [ ] J'ai affiché les variables avec `print()`.
+- [ ] J'ai cherché pendant au moins vingt minutes.
+
+## Les quatre éléments d'une bonne question
+
+1. **Ce que je veux obtenir.**
+2. **Ce que j'obtiens** : le résultat ou le message exact, copié en entier.
+3. **Le plus petit programme** qui montre le problème.
+4. **Ce que j'ai déjà essayé.**
+
+| Question difficile à traiter | Bonne question |
+|:--|:--|
+| « Mon code ne marche pas, aidez-moi. » | « Je veux additionner deux nombres saisis. Avec 3 et 5, j'obtiens 35 au lieu de 8. Voici mes trois lignes de code. J'ai essayé d'ajouter des parenthèses. » |
+
+Envoyez le code sous forme de **texte**, et non en photo : on pourra l'exécuter.
+
+## À qui demander ?
+
+1. **Un camarade**, d'abord. Expliquer aide autant celui qui répond.
+2. **La documentation** : [docs.python.org/fr/3](https://docs.python.org/fr/3/).
+3. **L'assistant ou l'enseignant**, pendant les travaux pratiques.
+4. **Un forum**, comme [Stack Overflow](https://stackoverflow.com/), en cherchant d'abord si la question existe déjà.
+
+## Bien aider les autres
+
+Ne donnez pas la solution. Posez plutôt des questions : « Que vaut cette variable ici ? », « Que dit la dernière ligne du message ? ». Ne prenez pas le clavier : c'est à l'autre de taper.
+
+## Signaler une erreur dans le cours
+
+Une faute, un lien cassé, une explication obscure ? Utilisez le lien « Faire part d'un problème » présent sur chaque page. Il demande un compte GitHub. Vous pouvez aussi prévenir l'enseignant en classe.

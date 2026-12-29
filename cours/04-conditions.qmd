@@ -1,0 +1,378 @@
+---
+title: "Chapitre 4. Structures conditionnelles"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- faire prendre une décision à un programme avec `if`, `else` et `elif` ;
+- utiliser l'indentation pour délimiter un bloc ;
+- combiner des conditions avec `and`, `or` et `not` ;
+- choisir entre conditions successives et conditions imbriquées ;
+- tester les valeurs limites d'une condition.
+
+**Prérequis :** comparaisons et booléens ([chapitre 2](02-variables-types.qmd)), lecture au clavier ([chapitre 3](03-entrees-sorties.qmd)).
+:::
+
+## Introduction : prendre une décision
+
+« S'il pleut, je prends un parapluie ; sinon, je prends mes lunettes de soleil. » Nous prenons des décisions de ce genre toute la journée. Jusqu'à présent, nos programmes exécutaient toujours les mêmes lignes. Les **structures conditionnelles** leur permettent de choisir.
+
+```{mermaid}
+%%| echo: false
+%%| fig-cap: "Une décision : un seul des deux chemins est suivi."
+flowchart TD
+  A["Lire la note"] --> B{"note >= 10 ?"}
+  B -- oui --> C["Afficher « Réussite »"]
+  B -- non --> D["Afficher « Échec »"]
+  C --> E["Suite du programme"]
+  D --> E
+```
+
+## L'instruction `if`
+
+```{python}
+note = 14
+if note >= 10:
+    print("Réussite")
+    print("Félicitations !")
+print("Fin du programme")
+```
+
+La structure comporte trois éléments :
+
+- le mot `if` suivi d'une **condition**, c'est-à-dire une expression qui vaut `True` ou `False` ;
+- le **deux-points** `:` en fin de ligne ;
+- un **bloc** décalé de quatre espaces, exécuté seulement si la condition est vraie.
+
+La dernière ligne n'est pas décalée : elle ne fait pas partie du bloc et s'exécute toujours. Avec `note = 8`, seul « Fin du programme » s'afficherait.
+
+::: {.callout-important title="L'indentation a un sens"}
+Dans beaucoup de langages, le décalage des lignes est une question d'esthétique. En Python, il **définit** ce qui appartient au `if`. Utilisez toujours quatre espaces ; dans VS Code, la touche `Tab` les insère pour vous.
+:::
+
+```python
+if note >= 10:
+print("Réussite")
+```
+
+```{python}
+#| echo: false
+montrer_erreur('if note >= 10:\nprint("Réussite")\n')
+```
+
+## L'alternative `if` / `else`
+
+`else` (sinon) prévoit le cas contraire. Exactement un des deux blocs est exécuté.
+
+```{python}
+solde = 15000
+retrait = 20000
+
+if retrait <= solde:
+    solde = solde - retrait
+    print("Retrait accepté")
+else:
+    print("Solde insuffisant")
+
+print(f"Solde : {solde} FC")
+```
+
+`else` n'est jamais suivi d'une condition : il ramasse tous les cas restants.
+
+## Plusieurs cas : `if` / `elif` / `else`
+
+`elif` est la contraction de *else if* (« sinon, si »). Python teste les conditions **dans l'ordre** et s'arrête à la première qui est vraie.
+
+```{python}
+moyenne = 14.5
+
+if moyenne >= 18:
+    mention = "La plus grande distinction"
+elif moyenne >= 16:
+    mention = "Grande distinction"
+elif moyenne >= 14:
+    mention = "Distinction"
+elif moyenne >= 10:
+    mention = "Satisfaction"
+else:
+    mention = "Échec"
+
+print(f"{moyenne}/20 : {mention}")
+```
+
+Les seuils de cet exemple servent à l'exercice ; les seuils officiels sont fixés par l'université.
+
+Il est inutile d'écrire `elif moyenne >= 14 and moyenne < 16`. Si Python arrive à cette ligne, c'est que les tests précédents ont échoué : on sait déjà que la moyenne est inférieure à 16.
+
+**L'ordre compte.** Regardez ce programme fautif :
+
+```{python}
+moyenne = 17
+if moyenne >= 10:
+    print("Satisfaction")
+elif moyenne >= 16:
+    print("Grande distinction")
+```
+
+Avec 17, la première condition est déjà vraie ; la seconde n'est jamais examinée. Placez le cas le plus exigeant en premier.
+
+### `elif` ou plusieurs `if` ?
+
+Une suite de `elif` choisit **un seul** cas. Plusieurs `if` indépendants sont **tous** examinés.
+
+```{python}
+temperature = 31
+pluie = True
+
+if temperature > 28:
+    print("Prenez de l'eau")
+if pluie:
+    print("Prenez un parapluie")
+```
+
+Ici les deux conseils sont compatibles, donc deux `if` séparés conviennent.
+
+## Combiner des conditions
+
+```{python}
+moyenne = 12
+presence = 0.85
+frais_payes = True
+
+if moyenne >= 10 and presence >= 0.75:
+    print("Conditions académiques remplies")
+
+if not frais_payes or presence < 0.5:
+    print("Dossier à vérifier")
+else:
+    print("Dossier en ordre")
+```
+
+Pour vérifier qu'une valeur est dans un intervalle, Python accepte l'écriture mathématique :
+
+```{python}
+note = 13
+if 0 <= note <= 20:
+    print("Note valide")
+```
+
+::: {.callout-warning title="Le piège du « ou » français"}
+On dit en français « si la réponse est oui ou o ». La traduction mot à mot `if reponse == "oui" or "o":` est **toujours vraie**, car Python considère un texte non vide comme vrai. Il faut répéter la comparaison :
+
+```python
+if reponse == "oui" or reponse == "o":
+```
+:::
+
+## Conditions imbriquées
+
+Un bloc peut contenir une autre structure conditionnelle. Cela convient quand la seconde question n'a de sens que si la première a reçu une certaine réponse.
+
+```{python}
+age = 20
+a_carte = False
+
+if age >= 18:
+    if a_carte:
+        print("Accès à la salle informatique autorisé")
+    else:
+        print("Présentez votre carte d'étudiant")
+else:
+    print("Accompagnement par un responsable requis")
+```
+
+Évitez d'aller au-delà de deux ou trois niveaux. Souvent, un `and` ou un `elif` rend le programme plus clair.
+
+## Explication ligne par ligne : la facture par tranches
+
+Une société d'électricité (fictive) facture 100 FC par kWh pour les 100 premiers kWh, puis 180 FC pour chaque kWh supplémentaire.
+
+```{python}
+#| include: false
+simuler("150")
+```
+
+```{python}
+kwh = int(input("Consommation (kWh) : "))
+
+if kwh < 0:
+    print("Erreur : la consommation ne peut pas être négative.")
+elif kwh <= 100:
+    montant = kwh * 100
+    print(f"Montant : {montant:,} FC")
+else:
+    montant = 100 * 100 + (kwh - 100) * 180
+    print(f"Montant : {montant:,} FC")
+```
+
+- **Ligne 1.** On lit un entier.
+- **Lignes 3 et 4.** On écarte d'abord la donnée impossible. C'est une bonne habitude : **valider avant de calculer**.
+- **Lignes 5 à 7.** Jusqu'à 100 kWh inclus, un seul tarif s'applique.
+- **Lignes 8 à 10.** Au-delà, on paie les 100 premiers au tarif normal (10 000 FC), puis le dépassement, ici 50 kWh × 180 = 9 000 FC.
+
+### Tester les limites
+
+Les erreurs se cachent aux frontières. Pour ce programme, on teste au moins :
+
+| Entrée | Pourquoi ce test | Résultat attendu |
+|--:|:--|--:|
+| -5 | valeur impossible | message d'erreur |
+| 0 | plus petite valeur valide | 0 FC |
+| 100 | dernière valeur de la première tranche | 10 000 FC |
+| 101 | première valeur de la seconde tranche | 10 180 FC |
+| 150 | cas courant | 19 000 FC |
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Écrire `if note = 10:`.** Un seul `=` affecte. Pour comparer, il en faut deux. Python signale une `SyntaxError`.
+
+**Oublier les deux-points** à la fin de `if`, `elif` ou `else`.
+
+**Mal indenter la dernière ligne.** Une ligne décalée par erreur n'est exécutée que dans un cas sur deux, sans message d'erreur.
+
+**Confondre `>` et `>=`.** « Au moins 10 » s'écrit `>= 10`. « Plus de 10 » s'écrit `> 10`.
+
+**Comparer un texte et un nombre.** `input()` renvoie un texte : `input() >= 10` provoque un `TypeError`.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Pair ou impair
+
+Demandez un entier et dites s'il est pair ou impair.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("37")
+```
+```{python}
+n = int(input("Un entier : "))
+if n % 2 == 0:
+    print("pair")
+else:
+    print("impair")
+```
+:::
+
+::: {.exercice}
+#### Exemple 2. Le plus grand de trois nombres
+
+Trois notes sont données. Affichez la plus grande sans utiliser `max()`.
+:::
+
+::: {.callout-tip collapse="true" title="Indice"}
+Supposez que la première est la plus grande, puis corrigez cette supposition si les autres la dépassent.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+a, b, c = 11, 17, 14
+plus_grande = a
+if b > plus_grande:
+    plus_grande = b
+if c > plus_grande:
+    plus_grande = c
+print("Plus grande note :", plus_grande)
+```
+On utilise deux `if` séparés, et non `elif`, car les deux comparaisons doivent être faites.
+:::
+
+::: {.exercice}
+#### Exemple 3. Remise au marché
+
+Un grossiste accorde 5 % de remise à partir de 50 000 FC d'achats et 10 % à partir de 100 000 FC. Demandez le montant des achats et affichez la somme à payer.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+#| include: false
+simuler("120000")
+```
+```{python}
+achats = int(input("Montant des achats (FC) : "))
+
+if achats >= 100000:
+    taux = 0.10
+elif achats >= 50000:
+    taux = 0.05
+else:
+    taux = 0
+
+a_payer = achats * (1 - taux)
+print(f"Remise : {taux:.0%}")
+print(f"À payer : {a_payer:,.0f} FC")
+```
+Les branches choisissent seulement le taux ; le calcul n'est écrit qu'une fois, après.
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch04.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- `if condition:` exécute un bloc seulement si la condition est vraie.
+- `else` traite tous les autres cas ; `elif` ajoute des cas intermédiaires.
+- Les conditions sont testées dans l'ordre et la première vraie l'emporte.
+- L'indentation de quatre espaces délimite les blocs.
+- On valide les données avant de calculer, et on teste les valeurs limites.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Avec `x = 10`, qu'affiche ce code ? `if x > 10: print("A")` suivi de `else: print("B")`
+
+- [ ] `A`
+- [x] `B`
+- [ ] Rien
+
+> Oui. 10 n'est pas strictement supérieur à 10.
+:::
+
+::: {.quiz}
+**2.** Dans une chaîne `if / elif / elif / else`, combien de blocs sont exécutés ?
+
+- [x] Exactement un
+- [ ] Tous ceux dont la condition est vraie
+- [ ] Au moins deux
+
+> Oui. Python s'arrête au premier test vrai ; sinon, il exécute le `else`.
+:::
+
+::: {.quiz}
+**3.** Quelle condition vérifie que `note` est comprise entre 0 et 20 inclus ?
+
+- [ ] `note >= 0 or note <= 20`
+- [x] `note >= 0 and note <= 20`
+- [ ] `0 < note < 20`
+
+> Oui. Avec `or`, n'importe quel nombre conviendrait ; la troisième réponse exclut 0 et 20.
+:::
+
+::: {.quiz}
+**4.** Quel est l'effet de `if reponse == "oui" or "o":` ?
+
+- [ ] La condition est vraie pour `oui` et `o` seulement.
+- [x] La condition est toujours vraie.
+- [ ] Une erreur de syntaxe se produit.
+
+> Oui. Le texte `"o"`, non vide, est considéré comme vrai.
+:::
+
+## Pour aller plus loin
+
+- [L'instruction `if`](https://docs.python.org/fr/3/tutorial/controlflow.html#if-statements), tutoriel officiel en français.
+- [Python Tutor](https://pythontutor.com/) pour suivre pas à pas le chemin emprunté par le programme.

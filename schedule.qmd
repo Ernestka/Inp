@@ -1,0 +1,31 @@
+---
+title: "Calendrier prévisionnel"
+---
+
+::: {.callout-note title="Proposition modifiable"}
+Ce calendrier de 15 semaines est une recommandation de l'enseignant. Les dates exactes, les congés et les sessions d'examens dépendent du calendrier académique officiel.
+:::
+
+| Sem. | Chapitre | Travaux pratiques | Exercices de la semaine | À remettre |
+|:-:|:--|:--|:--|:--|
+| 1 | [0](cours/00-presentation.qmd) et [1](cours/01-premiers-pas-python.qmd) | Installation, [notebook 1](notebooks/index.qmd) | 0.1 à 0.4 ; 1.1 à 1.4 | |
+| 2 | [2. Variables et types](cours/02-variables-types.qmd) | Notebook 2 | 2.1 à 2.6 | |
+| 3 | [3. Entrées et sorties](cours/03-entrees-sorties.qmd) | Exercices en binôme | 3.1 à 3.6 | Quiz 1 |
+| 4 | [4. Conditions](cours/04-conditions.qmd) | Notebook 3 | 4.1 à 4.7 | |
+| 5 | [5. Boucles](cours/05-boucles.qmd) | Notebook 4 | 5.1 à 5.6 | TP 1 |
+| 6 | [6. Listes et tuples](cours/06-structures-donnees.qmd) | Notebook 5, première moitié | 6.1 à 6.3, 6.6 | |
+| 7 | [6. Ensembles et dictionnaires](cours/06-structures-donnees.qmd#les-ensembles) | Notebook 5, seconde moitié | 6.4, 6.5, 6.7, 6.8 | Quiz 2 |
+| 8 | [7. Fonctions](cours/07-fonctions.qmd) | Notebook 6 | 7.1 à 7.7 | TP 2 |
+| 9 | [8. Chaînes de caractères](cours/08-chaines-caracteres.qmd) | Exercices en binôme | 8.1 à 8.6 | Défi 1 |
+| 10 | [9. Fichiers](cours/09-fichiers.qmd) | Notebook 7 | 9.1 à 9.7 | Choix du projet |
+| 11 | [10. Exceptions](cours/10-exceptions.qmd) | Chasse aux erreurs | 10.1 à 10.7 | Quiz 3, TP 3 |
+| 12 | [11. Algorithmique](cours/11-algorithmique.qmd) | Séance sans ordinateur, puis traduction | 11.1 à 11.7 | Projet, version 0 |
+| 13 | [12. Complexité](cours/12-complexite.qmd) | Construire des tests | 12.1 à 12.6 | Quiz 4 |
+| 14 | [13. Applications](cours/13-applications.qmd) | Notebook 8, aide au projet | 13.1 à 13.6 | Projet, version 2, et TP 4 |
+| 15 | [14. Projet final](cours/14-projet-final.qmd) | Présentations, [examen blanc](evaluations/examen-blanc.qmd) | Révisions | Projet final |
+
+Les exercices non cités servent d'approfondissement. Les défis sont facultatifs, sauf ceux de la page [Défis individuels](evaluations/defis.qmd).
+
+## Si le temps manque
+
+Gardez l'essentiel : chapitres 1 à 7, puis 9 et la première moitié du chapitre 11. Traitez les chapitres 8 et 10 par leurs exemples seulement, et remplacez le projet par le TP 3.

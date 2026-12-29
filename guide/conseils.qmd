@@ -1,0 +1,47 @@
+---
+title: "Conseils pour apprendre à programmer"
+---
+
+## Une routine qui fonctionne
+
+| Quand | Quoi | Durée |
+|:--|:--|:-:|
+| Chaque jour | Un petit exercice, ou refaire de mémoire celui de la veille | 30 min |
+| Après chaque cours | Retaper les exemples, puis les modifier | 45 min |
+| Chaque fin de semaine | Un exercice ★★★ ou un défi | 1 h |
+
+La régularité compte davantage que la durée. Une semaine sans pratique se rattrape difficilement.
+
+## Quand vous lisez du code
+
+1. Couvrez la sortie et prédisez-la.
+2. Exécutez et comparez.
+3. Expliquez chaque ligne à voix haute, comme à un ami.
+4. Changez une valeur et recommencez.
+
+## Quand vous êtes bloqué
+
+1. **Reformulez** le problème avec vos mots.
+2. **Résolvez un petit cas à la main**, sur papier, en notant chaque étape.
+3. **Simplifiez** : que feriez-vous avec une seule note au lieu de trente ?
+4. **Affichez** les variables intermédiaires.
+5. **Faites une pause.** Beaucoup de solutions apparaissent loin de l'écran.
+6. **Demandez de l'aide** en suivant [ces conseils](aide.qmd).
+
+## Tenir un carnet d'erreurs
+
+Pour chaque erreur qui vous a coûté plus de dix minutes, notez trois choses :
+
+| Message | Cause | Solution |
+|:--|:--|:--|
+| `TypeError: can only concatenate str` | `input()` renvoie du texte | ajouter `int(...)` |
+
+Relisez-le avant chaque travail noté. Vous constaterez que les mêmes erreurs reviennent, puis disparaissent.
+
+## Sans électricité ou sans connexion
+
+Écrivez des algorithmes sur papier, remplissez des tableaux de suivi, relisez un programme imprimé et cherchez ce qu'il affiche. Ce travail prépare aussi à l'examen.
+
+## Et les assistants d'intelligence artificielle ?
+
+Ils peuvent écrire en une seconde la solution d'un exercice de débutant. C'est justement le problème : l'exercice sert à former **votre** raisonnement. Un usage utile consiste à demander une explication ou un indice, après avoir cherché seul. Vérifiez toujours la réponse en l'exécutant, car ces outils se trompent.

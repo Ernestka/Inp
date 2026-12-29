@@ -1,0 +1,71 @@
+::: {.exercice}
+#### Exercice 5.1. Compte à rebours [★]{.niveau}
+
+Affichez les nombres de 10 à 1, puis `Partez !`.
+
+[Fichier : `ch05/ex05_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.2. Table de multiplication [★]{.niveau}
+
+Demandez un nombre et affichez sa table de 1 à 10.
+
+[Fichier : `ch05/ex05_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.3. Somme jusqu'à n [★]{.niveau}
+
+Demandez un entier `n` et affichez la somme des entiers de 1 à `n`. Comparez avec la formule n(n + 1) / 2.
+
+[Fichier : `ch05/ex05_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.4. Caisse du bus [★★]{.niveau}
+
+Un receveur saisit le montant payé par chaque passager et tape 0 pour terminer. Affichez le nombre de passagers et la recette.
+
+[Fichier : `ch05/ex05_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.5. Épargne avec intérêts [★★]{.niveau}
+
+On dépose 200 000 FC à 5 % d'intérêt par an (taux d'exemple). Après combien d'années le capital aura-t-il au moins doublé ?
+
+[Fichier : `ch05/ex05_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.6. Maximum d'une série [★★]{.niveau}
+
+Demandez combien de notes seront saisies, puis chaque note. Affichez la plus haute et la plus basse, sans utiliser de liste.
+
+[Fichier : `ch05/ex05_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.7. Rectangle d'étoiles [★★]{.niveau}
+
+Demandez une hauteur et une largeur, puis dessinez un rectangle **creux** : des étoiles sur le bord et des espaces à l'intérieur.
+
+[Fichier : `ch05/ex05_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 5.8. Nombre premier [★★★]{.niveau}
+
+Un nombre premier est un entier supérieur à 1 qui n'est divisible que par 1 et par lui-même. Demandez un entier et dites s'il est premier. Utilisez `break` dès qu'un diviseur est trouvé.
+
+[Fichier : `ch05/ex05_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 5. Deviner le nombre [★★★]{.niveau}
+
+Le programme choisit un nombre entre 1 et 100 avec `import random` puis `random.randint(1, 100)`. L'utilisateur propose des nombres ; le programme répond « plus grand », « plus petit » ou « gagné » et affiche le nombre d'essais. Limitez le jeu à 7 essais.
+
+[Fichier : `ch05/ex05_9.py`]{.niveau}
+:::

@@ -1,0 +1,357 @@
+---
+title: "Chapitre 12. Résolution de problèmes et complexité"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- suivre une méthode pour attaquer un problème nouveau ;
+- construire un jeu de tests, y compris les cas limites ;
+- estimer comment le travail d'un programme augmente avec la taille des données ;
+- reconnaître les complexités O(1), O(n) et O(n²) ;
+- comparer deux solutions correctes d'un même problème.
+
+**Prérequis :** algorithmes de base ([chapitre 11](11-algorithmique.qmd)).
+:::
+
+## Introduction
+
+Deux étudiants cherchent les doublons dans une liste de matricules. Leurs programmes donnent la même réponse sur 20 matricules. Sur 100 000, l'un répond immédiatement, l'autre fait attendre plusieurs minutes. Les deux sont **corrects**, mais pas équivalents. Ce chapitre traite des deux questions à poser devant toute solution : *est-elle juste ?* et *est-elle efficace ?*
+
+## Une méthode en six étapes
+
+| Étape | Question à se poser |
+|:--|:--|
+| 1. Comprendre | Puis-je expliquer le problème à un camarade ? Quelles sont les entrées et les sorties ? |
+| 2. Exemples | Quel est le résultat attendu sur deux ou trois petits cas, calculés à la main ? |
+| 3. Décomposer | Quels sous-problèmes ? Ressemblent-ils à un problème connu ? |
+| 4. Écrire l'algorithme | Quelles sont les étapes, en pseudocode ? |
+| 5. Programmer | Une fonction à la fois, testée aussitôt |
+| 6. Vérifier | Les cas limites passent-ils ? Peut-on simplifier ? |
+
+### Exemple complet : le vote pour le délégué
+
+*Une promotion vote pour son délégué. À partir de la liste des bulletins, trouver le gagnant et signaler une éventuelle égalité.*
+
+**Comprendre.** Entrée : une liste de noms. Sortie : la liste des noms ayant obtenu le plus de voix. Elle contient plusieurs noms en cas d'égalité.
+
+**Exemples.** `["A", "B", "A"]` donne `["A"]`. `["A", "B"]` donne `["A", "B"]`. Une liste vide donne `[]`.
+
+**Décomposer.** (1) Compter les voix par candidat : c'est le comptage par dictionnaire du chapitre 6. (2) Trouver le nombre maximal de voix. (3) Garder les candidats qui atteignent ce nombre.
+
+**Programmer.**
+
+```{python}
+def compter_voix(bulletins):
+    """Renvoie un dictionnaire : candidat -> nombre de voix."""
+    voix = {}
+    for nom in bulletins:
+        voix[nom] = voix.get(nom, 0) + 1
+    return voix
+
+def gagnants(bulletins):
+    """Renvoie la liste triée des candidats arrivés en tête."""
+    if not bulletins:
+        return []
+    voix = compter_voix(bulletins)
+    record = max(voix.values())
+    resultat = []
+    for nom, nombre in voix.items():
+        if nombre == record:
+            resultat.append(nom)
+    return sorted(resultat)
+
+print(gagnants(["Amina", "Baraka", "Amina", "Neema"]))
+```
+
+- **Première fonction.** Elle ne fait que compter. On peut la tester seule.
+- **`if not bulletins`.** Le cas limite de la liste vide est traité en premier, car `max()` échouerait sur une collection vide.
+- **`record`.** Le plus grand nombre de voix, calculé une seule fois.
+- **La boucle.** Elle garde tous les candidats à égalité.
+- **`sorted`.** L'ordre du résultat est ainsi prévisible, donc testable.
+
+**Vérifier.**
+
+```{python}
+assert gagnants(["A", "B", "A"]) == ["A"]
+assert gagnants(["B", "A"]) == ["A", "B"]
+assert gagnants(["A"]) == ["A"]
+assert gagnants([]) == []
+print("Tous les tests passent.")
+```
+
+## Tester un programme
+
+Un test compare un résultat obtenu à un résultat **calculé d'avance**. Recopier ce que le programme affiche en guise de résultat attendu ne prouve rien.
+
+Un bon jeu de tests contient :
+
+1. un ou deux **cas ordinaires** ;
+2. des **cas limites**, aux frontières de ce qui est permis ;
+3. des **cas invalides**, si l'énoncé demande de les traiter.
+
+| Type de donnée | Cas limites à essayer |
+|:--|:--|
+| Nombre | 0, 1, négatif, seuil exact, seuil ± 1 |
+| Liste | vide, un seul élément, tous égaux, déjà triée, ordre inverse |
+| Texte | vide, une lettre, espaces, majuscules, accents |
+| Recherche | premier élément, dernier, absent |
+
+::: {.callout-note title="Ce que les tests prouvent"}
+Des tests réussis augmentent la confiance, mais ne démontrent pas l'absence d'erreur. Un test qui échoue, en revanche, prouve qu'il y en a une.
+:::
+
+## La complexité, intuitivement
+
+On veut savoir comment le travail **augmente** quand les données deviennent plus nombreuses. Mesurer le temps en secondes n'est pas satisfaisant : le résultat dépend de l'ordinateur. On compte plutôt les **opérations** en fonction de la taille `n`.
+
+Imaginez que vous cherchez une information dans une salle de `n` étudiants.
+
+- **Regarder le premier rang, première place.** Une seule action, que la salle contienne 10 ou 1 000 personnes.
+- **Demander son nom à chacun.** `n` actions. Deux fois plus d'étudiants, deux fois plus de temps.
+- **Faire se serrer la main à toutes les paires.** Environ `n × n / 2` actions. Deux fois plus d'étudiants, **quatre** fois plus de temps.
+
+## La notation Big-O
+
+La notation **O(…)**, prononcée « grand O de… », décrit l'allure de cette croissance. On garde le terme qui grandit le plus vite et on oublie les constantes : `3n + 5` opérations donnent O(n).
+
+### O(1) : temps constant
+
+```{python}
+def premier(liste):
+    return liste[0]
+```
+
+Accéder à un élément par son indice prend le même temps quelle que soit la longueur de la liste. La recherche d'une clé dans un dictionnaire ou d'un élément dans un ensemble est aussi O(1) en moyenne.
+
+### O(n) : temps linéaire
+
+```{python}
+def contient(liste, cible):
+    for element in liste:
+        if element == cible:
+            return True
+    return False
+```
+
+Au pire, on parcourt toute la liste. On s'intéresse en général au **pire cas** : il donne une garantie. L'écriture `cible in liste` fait la même chose en coulisse.
+
+### O(n²) : temps quadratique
+
+```{python}
+def paires(liste):
+    for a in liste:
+        for b in liste:
+            print(a, b, end=" | ")
+
+paires([1, 2, 3])
+```
+
+Deux boucles imbriquées sur les mêmes données donnent n × n opérations.
+
+### Pourquoi cela compte
+
+| n | O(1) | O(n) | O(n²) |
+|--:|--:|--:|--:|
+| 10 | 1 | 10 | 100 |
+| 100 | 1 | 100 | 10 000 |
+| 1 000 | 1 | 1 000 | 1 000 000 |
+| 100 000 | 1 | 100 000 | 10 000 000 000 |
+
+À dix millions d'opérations par seconde, la dernière ligne représente 0,01 seconde en O(n) et environ 17 minutes en O(n²).
+
+### Reconnaître la complexité
+
+| Dans le code | Complexité habituelle |
+|:--|:--|
+| Aucune boucle, accès par indice ou par clé | O(1) |
+| Une boucle sur les données | O(n) |
+| Deux boucles **l'une après l'autre** | O(n), car n + n = 2n |
+| Deux boucles **l'une dans l'autre** | O(n²) |
+
+Ces règles sont des repères. Une boucle `for i in range(10)` fait toujours 10 tours : elle est O(1). Et une opération comme `x in liste`, sans boucle visible, coûte O(n).
+
+## Comparer deux solutions : les doublons
+
+**Solution A.** Comparer chaque élément à tous les suivants.
+
+```{python}
+def a_doublon_v1(liste):
+    comparaisons = 0
+    for i in range(len(liste)):
+        for j in range(i + 1, len(liste)):
+            comparaisons += 1
+            if liste[i] == liste[j]:
+                return True, comparaisons
+    return False, comparaisons
+```
+
+**Solution B.** Mémoriser les éléments déjà vus dans un ensemble.
+
+```{python}
+def a_doublon_v2(liste):
+    vus = set()
+    tests = 0
+    for element in liste:
+        tests += 1
+        if element in vus:
+            return True, tests
+        vus.add(element)
+    return False, tests
+```
+
+Comptons les opérations sur des listes sans doublon, qui sont le pire cas :
+
+```{python}
+print(f"{'n':>6}{'solution A':>14}{'solution B':>14}")
+for n in [10, 100, 1000]:
+    matricules = list(range(n))
+    _, a = a_doublon_v1(matricules)
+    _, b = a_doublon_v2(matricules)
+    print(f"{n:>6}{a:>14}{b:>14}")
+```
+
+La solution A fait $n(n-1)/2$ comparaisons, donc O(n²) ; la solution B fait $n$ tests, donc O(n). B est plus rapide, mais elle utilise davantage de mémoire pour l'ensemble `vus`. C'est un compromis courant.
+
+::: {.callout-tip title="Quand faut-il s'en préoccuper ?"}
+Écrivez d'abord un programme **juste** et **clair**. Pour une classe de 45 étudiants, une solution en O(n²) répond instantanément. L'efficacité devient importante quand les données sont nombreuses.
+:::
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Croire que deux boucles font toujours O(n²).** Il faut qu'elles soient imbriquées et dépendent toutes deux de n.
+
+**Compter les lignes de code.** Un programme court peut être lent.
+
+**Négliger la liste vide.** C'est le cas limite le plus souvent oublié.
+
+**Tester seulement ce qui marche.** Cherchez au contraire à mettre votre programme en défaut.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Donner la complexité
+
+```python
+def f(liste):
+    total = 0
+    for x in liste:
+        total += x
+    for x in liste:
+        print(x / total)
+```
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+Les deux boucles se suivent : n + n = 2n opérations. On ignore la constante 2 : **O(n)**.
+:::
+
+::: {.exercice}
+#### Exemple 2. Construire un jeu de tests
+
+La fonction `mention(moyenne)` renvoie « Échec » en dessous de 10, « Satisfaction » de 10 à 14 exclu et « Distinction » à partir de 14. Proposez des tests.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+Cas ordinaires : 5, 12, 17. Cas limites : 0, 9.99, **10**, 13.99, **14**, 20. Cas invalides, si l'énoncé les prévoit : -1 et 21. Les valeurs 10 et 14 détectent la confusion entre `>` et `>=`.
+:::
+
+::: {.exercice}
+#### Exemple 3. Améliorer une solution
+
+Cette fonction renvoie les étudiants présents dans les deux listes. Quelle est sa complexité ? Peut-on faire mieux ?
+
+```python
+def communs(a, b):
+    resultat = []
+    for x in a:
+        if x in b:
+            resultat.append(x)
+    return resultat
+```
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+Pour chacun des n éléments de `a`, `x in b` parcourt la liste `b` : O(n²) si les deux listes ont n éléments. En transformant `b` en ensemble, chaque test devient O(1) en moyenne, et l'ensemble O(n) :
+
+```{python}
+def communs(a, b):
+    ensemble_b = set(b)
+    resultat = []
+    for x in a:
+        if x in ensemble_b:
+            resultat.append(x)
+    return resultat
+
+print(communs(["Amina", "Neema", "Baraka"], ["Baraka", "Amina"]))
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch12.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- Comprendre, chercher des exemples, décomposer, écrire l'algorithme, programmer, vérifier.
+- Un test compare le résultat obtenu à un résultat calculé d'avance.
+- Les cas limites révèlent la plupart des erreurs.
+- O(1) : constant ; O(n) : proportionnel aux données ; O(n²) : quadruple quand les données doublent.
+- Un dictionnaire ou un ensemble remplace souvent une boucle intérieure.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Un algorithme O(n²) prend 2 secondes pour 1 000 éléments. Combien prendra-t-il environ pour 2 000 ?
+
+- [ ] 4 secondes
+- [x] 8 secondes
+- [ ] 2 secondes
+
+> Oui. Taille multipliée par 2, donc temps multiplié par 2² = 4.
+:::
+
+::: {.quiz}
+**2.** Quelle est la complexité de `liste[5]` ?
+
+- [x] O(1)
+- [ ] O(n)
+- [ ] O(5n)
+
+> Oui. L'accès par indice est immédiat.
+:::
+
+::: {.quiz}
+**3.** Quel test est un cas limite pour une fonction qui calcule une moyenne ?
+
+- [ ] `[12, 14, 9]`
+- [x] `[]`
+- [ ] `[10, 11]`
+
+> Oui. La liste vide provoque une division par zéro si elle n'est pas prévue.
+:::
+
+::: {.quiz}
+**4.** Deux boucles sur `n` éléments, écrites l'une après l'autre, donnent…
+
+- [x] O(n)
+- [ ] O(n²)
+- [ ] O(1)
+
+> Oui. Les nombres d'opérations s'additionnent ; ils ne se multiplient pas.
+:::
+
+## Pour aller plus loin
+
+- [Module `timeit`](https://docs.python.org/fr/3/library/timeit.html), pour mesurer la durée de petits morceaux de code.
+- [Module `unittest`](https://docs.python.org/fr/3/library/unittest.html), l'outil de test fourni avec Python, à découvrir après ce cours.

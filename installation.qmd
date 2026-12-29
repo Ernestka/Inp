@@ -1,0 +1,121 @@
+---
+title: "Installation des outils"
+---
+
+Comptez 30 à 45 minutes, avec une connexion pour télécharger. Si vous n'avez pas d'ordinateur personnel, passez directement à [Google Colab](#google-colab-sans-installation).
+
+| Outil | Indispensable ? | Site officiel |
+|:--|:--|:--|
+| Python 3.10 ou plus récent | oui | <https://www.python.org/downloads/> |
+| Visual Studio Code | recommandé | <https://code.visualstudio.com/> |
+| Jupyter | recommandé | <https://jupyter.org/> |
+
+::: {.callout-tip title="Économiser la connexion"}
+Téléchargez les installateurs une seule fois et partagez-les par clé USB avec vos camarades. Prenez-les uniquement sur les sites officiels.
+:::
+
+## 1. Installer Python
+
+::: {.panel-tabset}
+
+### Windows
+
+1. Ouvrez <https://www.python.org/downloads/> et téléchargez la version proposée pour Windows.
+2. Lancez l'installation. Si la fenêtre propose **« Add python.exe to PATH »**, cochez cette case **avant** de cliquer sur *Install Now*. Elle permet d'utiliser Python depuis le terminal.
+3. Ouvrez l'invite de commandes (touche Windows, tapez `cmd`) et vérifiez :
+
+```text
+python --version
+```
+
+Si la commande est inconnue, essayez `py --version`.
+
+### Linux (Ubuntu, Debian)
+
+Python 3 est généralement déjà installé. Vérifiez, puis complétez :
+
+```text
+python3 --version
+sudo apt install python3-pip python3-venv
+```
+
+### macOS
+
+1. Téléchargez l'installateur macOS depuis <https://www.python.org/downloads/>.
+2. Ouvrez le Terminal et vérifiez :
+
+```text
+python3 --version
+```
+
+:::
+
+Un numéro comme `Python 3.13.1` doit s'afficher. Tout numéro à partir de 3.10 convient.
+
+## 2. Installer VS Code
+
+1. Téléchargez-le depuis <https://code.visualstudio.com/> et installez-le.
+2. Ouvrez l'onglet *Extensions* (icône en forme de carrés, à gauche).
+3. Installez l'extension **Python**, publiée par Microsoft.
+4. Facultatif : installez aussi l'extension **Jupyter** et le module linguistique français.
+
+### Vérifier avec un premier programme
+
+1. Créez un dossier `cours-python`, sans espace ni accent dans le nom.
+2. Dans VS Code : *Fichier → Ouvrir le dossier*.
+3. Créez un fichier `test.py` contenant :
+
+```python
+print("Python fonctionne !")
+print(2 ** 10)
+```
+
+4. Cliquez sur ▷ en haut à droite. Le terminal doit afficher le message et `1024`.
+
+## 3. Installer Jupyter
+
+Dans un terminal :
+
+```text
+python -m pip install notebook
+python -m notebook
+```
+
+Sous Linux et macOS, remplacez `python` par `python3`. Une page s'ouvre dans le navigateur. Elle tourne sur votre ordinateur, sans internet. Pour l'arrêter, tapez `Ctrl + C` dans le terminal.
+
+::: {.callout-note title="« externally-managed-environment » sous Linux"}
+Les versions récentes d'Ubuntu et de Debian refusent `pip install` en dehors d'un environnement virtuel. Créez-en un dans votre dossier de cours :
+
+```text
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install notebook
+```
+
+Relancez la deuxième commande à chaque nouvelle session.
+:::
+
+## Google Colab, sans installation
+
+1. Ouvrez <https://colab.research.google.com/> et connectez-vous avec un compte Google.
+2. Choisissez *Nouveau notebook*.
+3. Tapez `print("Bonjour")` et appuyez sur `Maj + Entrée`.
+
+Les notebooks du cours s'ouvrent directement depuis la page [Notebooks](notebooks/index.qmd). Pour garder vos réponses, utilisez *Fichier → Enregistrer une copie dans Drive*.
+
+| Avantages | Limites |
+|:--|:--|
+| Rien à installer, fonctionne sur un vieil ordinateur | Connexion nécessaire |
+| Travail sauvegardé en ligne | Les fichiers créés par vos programmes disparaissent après la session |
+
+## Problèmes courants
+
+| Symptôme | Solution |
+|:--|:--|
+| `python` n'est pas reconnu (Windows) | Essayez `py`, ou réinstallez en cochant « Add python.exe to PATH » |
+| La commande `python` ouvre le Microsoft Store | Python n'est pas installé, ou n'est pas dans le PATH : même solution |
+| VS Code demande un interpréteur | `Ctrl + Maj + P`, puis *Python: Select Interpreter*, et choisissez Python 3 |
+| `can't open file` | Le terminal n'est pas dans le bon dossier : ouvrez le **dossier** dans VS Code |
+| `No module named notebook` | Relancez l'installation avec `python -m pip install notebook` |
+
+Toujours bloqué ? Notez le message exact et suivez les conseils de la page [Demander de l'aide](guide/aide.qmd).

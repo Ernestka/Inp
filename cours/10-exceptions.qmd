@@ -1,0 +1,410 @@
+---
+title: "Chapitre 10. Gestion des erreurs et exceptions"
+---
+
+```{python}
+#| include: false
+import sys; sys.path.insert(0, "_outils")
+from simulateur import *
+dossier_temporaire()
+```
+
+::: {.objectifs}
+**À la fin de ce chapitre, vous saurez :**
+
+- lire un message d'erreur complet ;
+- reconnaître les exceptions les plus courantes ;
+- empêcher un programme de s'arrêter avec `try` et `except` ;
+- signaler une donnée incorrecte avec `raise` ;
+- chercher une erreur avec méthode.
+
+**Prérequis :** fonctions ([chapitre 7](07-fonctions.qmd)) et premier contact avec `try` ([chapitre 9](09-fichiers.qmd)).
+:::
+
+## Introduction : l'erreur fait partie du métier
+
+Une caissière tape « deux » au lieu de « 2 » et le programme de vente se ferme, avec toutes les ventes de la journée. Un bon programme prévoit que les choses se passent mal : saisie incorrecte, fichier absent, division par zéro. Ce chapitre apprend à **comprendre** les erreurs, puis à les **traiter**.
+
+## Trois familles d'erreurs
+
+| Famille | Quand apparaît-elle ? | Exemple | Message ? |
+|:--|:--|:--|:--|
+| Erreur de **syntaxe** | avant l'exécution | `if x = 3:` | oui |
+| **Exception** | pendant l'exécution | `int("abc")` | oui |
+| Erreur de **logique** | jamais signalée | `a + b / 2` au lieu de `(a + b) / 2` | **non** |
+
+La troisième est la plus dangereuse : le programme fonctionne, mais donne un résultat faux. Seuls les tests la révèlent.
+
+## Lire un message d'erreur
+
+Enregistrons ce programme dans `bulletin.py` :
+
+```python
+def moyenne(notes):
+    return sum(notes) / len(notes)
+
+resultat = moyenne([])
+print(resultat)
+```
+
+À l'exécution, Python affiche un *traceback* (« trace de l'erreur ») :
+
+```text
+Traceback (most recent call last):
+  File "bulletin.py", line 4, in <module>
+    resultat = moyenne([])
+  File "bulletin.py", line 2, in moyenne
+    return sum(notes) / len(notes)
+           ~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+Lisez-le **de bas en haut** :
+
+1. **Dernière ligne :** le type, `ZeroDivisionError`, et l'explication, « division par zéro ».
+2. **Juste au-dessus :** la ligne 2, dans la fonction `moyenne`, où l'erreur s'est produite.
+3. **Plus haut :** la ligne 4, qui a appelé la fonction.
+
+La ligne 2 est l'endroit de l'accident, mais la cause est à la ligne 4 : on a transmis une liste vide.
+
+## Les exceptions courantes
+
+**`SyntaxError`** : le texte du programme n'est pas du Python correct.
+
+```python
+if True
+    print("ok")
+```
+
+```{python}
+#| echo: false
+montrer_erreur('if True\n    print("ok")\n')
+```
+
+**`NameError`** : un nom est inconnu, souvent à cause d'une faute de frappe.
+
+```{python}
+#| error: true
+moyenne = 12
+print(moyene)
+```
+
+**`TypeError`** : une opération est appliquée à un type qui ne convient pas.
+
+```{python}
+#| error: true
+"Note : " + 15
+```
+
+**`ValueError`** : le type est bon, mais la valeur est inacceptable.
+
+```{python}
+#| error: true
+int("quinze")
+```
+
+**`IndexError`** : l'indice dépasse la longueur.
+
+```{python}
+#| error: true
+notes = [12, 14]
+notes[2]
+```
+
+**`KeyError`** : la clé n'existe pas dans le dictionnaire.
+
+```{python}
+#| error: true
+{"riz": 3200}["sel"]
+```
+
+::: {.callout-note title="TypeError ou ValueError ?"}
+`int([3])` est un `TypeError` : on ne convertit pas une liste en entier. `int("abc")` est un `ValueError` : on peut convertir un texte, mais pas *celui-là*.
+:::
+
+## Traiter une exception : `try` / `except`
+
+```{python}
+#| include: false
+simuler("deux")
+```
+
+```{python}
+try:
+    quantite = int(input("Quantité : "))
+    print("Quantité enregistrée :", quantite)
+except ValueError:
+    print("Veuillez entrer un nombre entier.")
+print("Le programme continue.")
+```
+
+Python exécute le bloc `try`. Si une exception du type indiqué survient, il abandonne ce bloc et passe au bloc `except`. Sinon, il ignore `except`.
+
+On peut prévoir plusieurs types :
+
+```{python}
+def partager(total, personnes):
+    try:
+        return int(total) / int(personnes)
+    except ValueError:
+        return "Il faut des nombres entiers."
+    except ZeroDivisionError:
+        return "Il faut au moins une personne."
+
+print(partager("9000", "3"))
+print(partager("9000", "0"))
+print(partager("9000", "trois"))
+```
+
+Pour afficher le message d'origine, donnez un nom à l'exception :
+
+```{python}
+try:
+    int("12,5")
+except ValueError as erreur:
+    print("Détail :", erreur)
+```
+
+::: {.callout-warning title="N'écrivez pas `except:` tout seul"}
+Un `except:` sans type attrape **toutes** les erreurs, y compris vos fautes de frappe. Le programme se tait et vous ne trouvez plus rien. Nommez toujours l'exception attendue, et gardez le bloc `try` aussi court que possible.
+:::
+
+### Redemander jusqu'à obtenir une valeur correcte
+
+Voici la fonction la plus utile du chapitre. Gardez-la pour vos projets.
+
+```{python}
+#| include: false
+simuler("douze", "25", "12.5")
+```
+
+```{python}
+def lire_note(message):
+    """Demande une note jusqu'à obtenir un nombre entre 0 et 20."""
+    while True:
+        try:
+            note = float(input(message))
+        except ValueError:
+            print("Ce n'est pas un nombre.")
+            continue
+        if 0 <= note <= 20:
+            return note
+        print("La note doit être comprise entre 0 et 20.")
+
+print("Note retenue :", lire_note("Note : "))
+```
+
+**Explication ligne par ligne**
+
+- **Ligne 3.** Boucle volontairement infinie ; on en sort par `return`.
+- **Lignes 4 et 5.** Le `try` ne contient que la ligne susceptible d'échouer.
+- **Lignes 6 à 8.** Si la conversion échoue, on informe l'utilisateur et `continue` relance un tour.
+- **Lignes 9 et 10.** Le nombre est valide : `return` termine la boucle et la fonction.
+- **Ligne 11.** Atteinte seulement si le nombre est hors limites.
+
+## `else` et `finally`
+
+```{python}
+def ouvrir(nom):
+    try:
+        f = open(nom, encoding="utf-8")
+    except FileNotFoundError:
+        print("Fichier absent")
+    else:
+        print("Contenu :", f.read())
+        f.close()
+    finally:
+        print("Opération terminée")
+
+with open("test.txt", "w", encoding="utf-8") as f:
+    f.write("Bonjour")
+
+ouvrir("test.txt")
+ouvrir("absent.txt")
+```
+
+| Bloc | S'exécute… |
+|:--|:--|
+| `try` | toujours, jusqu'à une éventuelle erreur |
+| `except` | seulement si l'exception prévue survient |
+| `else` | seulement si **aucune** exception n'est survenue |
+| `finally` | **toujours**, à la fin, dans tous les cas |
+
+## Lever une exception avec `raise`
+
+Quand une fonction reçoit une donnée absurde, il vaut mieux refuser clairement que continuer avec un résultat faux.
+
+```{python}
+#| error: true
+def retirer(solde, montant):
+    """Renvoie le nouveau solde après un retrait."""
+    if montant <= 0:
+        raise ValueError("Le montant doit être positif.")
+    if montant > solde:
+        raise ValueError("Solde insuffisant.")
+    return solde - montant
+
+print(retirer(50000, 20000))
+print(retirer(50000, 80000))
+```
+
+La fonction **signale** le problème ; le programme qui l'appelle décide quoi en faire :
+
+```{python}
+try:
+    solde = retirer(50000, 80000)
+except ValueError as erreur:
+    print("Opération refusée :", erreur)
+```
+
+## Déboguer avec méthode
+
+*Déboguer*, c'est chercher et corriger une erreur. Ne modifiez pas le code au hasard.
+
+1. **Reproduire.** Trouvez la plus petite donnée qui provoque le problème.
+2. **Lire** le message en entier, en commençant par la fin.
+3. **Observer.** Ajoutez des `print()` pour afficher les variables à des endroits choisis.
+4. **Formuler une hypothèse** : « je pense que `total` est remis à zéro ».
+5. **Corriger une seule chose**, puis tester à nouveau.
+6. **Nettoyer** les `print()` ajoutés.
+
+Exemple : cette fonction devrait donner la moyenne, mais `moyenne_fausse([10, 14])` donne 7.
+
+```{python}
+def moyenne_fausse(notes):
+    total = 0
+    for note in notes:
+        total = note
+        print(f"  [debug] note={note}, total={total}")
+    return total / len(notes)
+
+print(moyenne_fausse([10, 14]))
+```
+
+L'affichage montre que `total` ne s'accumule pas : il est remplacé à chaque tour. Il faut écrire `total += note`. Dans une f-string, l'écriture `{total=}` affiche à la fois le nom et la valeur, ce qui est commode pour déboguer.
+
+VS Code possède aussi un débogueur : cliquez à gauche d'un numéro de ligne pour placer un point d'arrêt, puis appuyez sur `F5`.
+
+## Erreurs fréquentes
+
+::: {.callout-warning title="À surveiller"}
+**Un `try` qui entoure tout le programme.** On ne sait plus quelle ligne a échoué.
+
+**`except: pass`.** L'erreur est cachée, pas traitée.
+
+**Confondre afficher et lever.** `print("Erreur")` n'interrompt rien ; la fonction continue avec une donnée fausse.
+
+**Remplacer un test simple par une exception.** Pour vérifier qu'une liste n'est pas vide, un `if` est plus clair.
+:::
+
+## Exercices corrigés
+
+::: {.exercice}
+#### Exemple 1. Moyenne sans plantage
+
+Écrivez `moyenne_sure(notes)`, qui renvoie `None` si la liste est vide.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def moyenne_sure(notes):
+    if not notes:
+        return None
+    return sum(notes) / len(notes)
+
+print(moyenne_sure([12, 14]), moyenne_sure([]))
+```
+Un simple `if` suffit ; une liste vide est considérée comme fausse. On peut aussi écrire `if len(notes) == 0:`.
+:::
+
+::: {.exercice}
+#### Exemple 2. Prévoir l'exception
+
+Quel type d'erreur provoque chaque ligne ? (a) `[1, 2][5]` ; (b) `"a" * "b"` ; (c) `float("3,5")` ; (d) `10 % 0`.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+(a) `IndexError` : l'indice 5 n'existe pas. (b) `TypeError` : on ne multiplie pas deux textes. (c) `ValueError` : la virgule n'est pas acceptée. (d) `ZeroDivisionError` : le reste d'une division par zéro n'est pas défini.
+:::
+
+::: {.exercice}
+#### Exemple 3. Prix d'un article
+
+Écrivez `prix_article(prix, nom)`, qui lève une `KeyError` avec un message en français si l'article est inconnu.
+:::
+
+::: {.callout-tip collapse="true" title="Voir la solution"}
+```{python}
+def prix_article(prix, nom):
+    if nom not in prix:
+        raise KeyError(f"Article inconnu : {nom}")
+    return prix[nom]
+
+try:
+    prix_article({"riz": 3200}, "sel")
+except KeyError as e:
+    print(e)
+```
+:::
+
+## Exercices à résoudre
+
+{{< include _exercices/ch10.qmd >}}
+
+## Résumé
+
+::: {.resume}
+- Une erreur de syntaxe empêche le démarrage ; une exception survient pendant l'exécution ; une erreur de logique ne dit rien.
+- Un *traceback* se lit de bas en haut.
+- `try` / `except TypeErreur` traite une erreur prévue ; `else` et `finally` complètent la structure.
+- `raise ValueError("...")` signale une donnée inacceptable.
+- On débogue en observant et en testant une hypothèse à la fois.
+:::
+
+## Autoévaluation
+
+::: {.quiz}
+**1.** Quelle exception produit `int("3.7")` ?
+
+- [ ] `TypeError`
+- [x] `ValueError`
+- [ ] Aucune, le résultat est 3
+
+> Oui. Le texte `"3.7"` ne représente pas un entier. `int(float("3.7"))` donnerait 3.
+:::
+
+::: {.quiz}
+**2.** Quand le bloc `finally` est-il exécuté ?
+
+- [ ] Seulement en cas d'erreur
+- [ ] Seulement sans erreur
+- [x] Toujours
+
+> Oui. Il sert à terminer proprement.
+:::
+
+::: {.quiz}
+**3.** Dans un traceback, où trouve-t-on le type de l'erreur ?
+
+- [ ] À la première ligne
+- [x] À la dernière ligne
+- [ ] Au milieu
+
+> Oui. C'est pourquoi on commence la lecture par la fin.
+:::
+
+::: {.quiz}
+**4.** Un programme calcule `12 + 14 / 2` pour obtenir la moyenne de 12 et 14. De quelle erreur s'agit-il ?
+
+- [ ] Syntaxe
+- [ ] Exception
+- [x] Logique
+
+> Oui. Le programme s'exécute sans message, mais donne 19.0 au lieu de 13.
+:::
+
+## Pour aller plus loin
+
+- [Erreurs et exceptions](https://docs.python.org/fr/3/tutorial/errors.html), tutoriel officiel en français.
+- [Hiérarchie des exceptions](https://docs.python.org/fr/3/library/exceptions.html), pour consulter la liste complète.
+- [Déboguer du Python dans VS Code](https://code.visualstudio.com/docs/python/debugging), en anglais.

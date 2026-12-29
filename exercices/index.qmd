@@ -1,0 +1,57 @@
+---
+title: "Fichiers d'exercices"
+---
+
+[Télécharger tous les fichiers de départ (.zip)](../assets/telechargements/exercices-python.zip)
+
+L'archive contient un dossier par chapitre et un fichier par exercice. L'énoncé se trouve en tête de chaque fichier ; vous écrivez votre réponse en dessous.
+
+```text
+ch04/
+  ex04_1.py      exercice 4.1
+  ex04_2.py      exercice 4.2
+  ...
+```
+
+## Deux sortes de fichiers
+
+**Chapitres 1 à 6.** Le fichier est vide sous l'énoncé. Écrivez le programme, exécutez-le et testez-le avec plusieurs valeurs.
+
+**À partir du chapitre 7.** Le nom de la fonction est donné, ainsi que des vérifications automatiques à la fin du fichier. Remplacez `pass` par votre code et exécutez :
+
+- `Bravo, toutes les vérifications passent.` : la fonction répond à tous les tests ;
+- `AssertionError` : lisez la ligne indiquée, elle montre le cas qui échoue.
+
+Ne modifiez pas les vérifications ! Ajoutez-en plutôt de nouvelles.
+
+## Niveaux
+
+| Niveau | Signification |
+|:-:|:--|
+| ★ | Application directe du cours |
+| ★★ | Il faut combiner deux ou trois notions |
+| ★★★ | Il faut chercher une méthode |
+
+## Énoncés par chapitre
+
+| Chapitre | Exercices |
+|:--|:--|
+| [0. Présentation](../cours/00-presentation.qmd#exercices-à-résoudre) | 8 sur papier et 1 défi |
+| [1. Premiers pas](../cours/01-premiers-pas-python.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [2. Variables et types](../cours/02-variables-types.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [3. Entrées et sorties](../cours/03-entrees-sorties.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [4. Conditions](../cours/04-conditions.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [5. Boucles](../cours/05-boucles.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [6. Structures de données](../cours/06-structures-donnees.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [7. Fonctions](../cours/07-fonctions.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [8. Chaînes](../cours/08-chaines-caracteres.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [9. Fichiers](../cours/09-fichiers.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [10. Exceptions](../cours/10-exceptions.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [11. Algorithmique](../cours/11-algorithmique.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [12. Complexité](../cours/12-complexite.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [13. Applications](../cours/13-applications.qmd#exercices-à-résoudre) | 8 et 1 défi |
+| [14. Projet final](../cours/14-projet-final.qmd#exercices-de-préparation) | 8 activités de préparation |
+
+## Et les solutions ?
+
+Les exemples corrigés de chaque chapitre ont une solution dépliable. Les exercices à résoudre n'en ont pas : comparez votre travail avec celui d'un camarade, ou présentez-le à l'enseignant, qui dispose des corrigés.

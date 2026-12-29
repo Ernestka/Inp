@@ -1,0 +1,88 @@
+---
+title: "Projet. Gestion d'une bibliothèque"
+---
+
+**Niveau :** ★★★ (plus exigeant)
+
+## Énoncé
+
+La bibliothèque d'un quartier note ses prêts dans un cahier. Écrivez un programme qui gère les livres et les prêts, retrouve un livre par un mot de son titre et indique qui possède quoi.
+
+## Objectifs pédagogiques
+
+- Relier deux sortes de données : les livres et les prêts.
+- Faire respecter des règles de gestion.
+- Conserver l'état du programme dans un fichier.
+
+## Fonctionnalités demandées
+
+| N° | Fonctionnalité | Points |
+|:-:|:--|:-:|
+| 1 | Ajouter un livre avec un code unique | 6 |
+| 2 | Rechercher par mot du titre ou par auteur, sans tenir compte des majuscules | 8 |
+| 3 | Prêter un livre disponible | 8 |
+| 4 | Rendre un livre | 6 |
+| 5 | Lister les livres prêtés et leurs emprunteurs | 4 |
+| 6 | Enregistrer et recharger | 8 |
+
+### Règles à respecter
+
+- Chaque livre possède un code unique.
+- Un livre déjà prêté ne peut pas être prêté de nouveau.
+- Une personne ne peut pas avoir plus de deux livres à la fois.
+
+## Concepts Python à mobiliser
+
+Dictionnaires imbriqués, chaînes, fonctions, exceptions, fichiers (chapitres 6 à 13).
+
+## Étapes de réalisation
+
+1. Choisir la structure : un dictionnaire code → livre facilite l'unicité.
+2. Écrire `ajouter`, `preter` et `rendre`, avec leurs tests.
+3. Écrire `rechercher`.
+4. Ajouter la limite de deux prêts par personne.
+5. Enregistrer dans un fichier CSV.
+6. Construire le menu.
+
+## Exemples d'entrée et de sortie
+
+```text
+1. Ajouter  2. Rechercher  3. Prêter  4. Rendre  5. Prêts en cours  0. Quitter
+Choix : 2
+Mot recherché : python
+L2  Initiation à Python (K. Mugisho)  disponible
+Choix : 3
+Code : L2
+Emprunteur : Neema
+Prêt enregistré.
+Choix : 3
+Code : L2
+Emprunteur : Bahati
+Refusé : ce livre est déjà prêté à Neema.
+```
+
+Les titres et auteurs des exemples sont fictifs.
+
+## Pour commencer
+
+Le fichier [`squelette.py`](squelette.py) contient les fonctions à compléter et quelques tests. Il ne contient pas la solution.
+
+## Grille d'évaluation
+
+| Critère | Points |
+|:--|:-:|
+| Fonctionnalités (détail dans le tableau ci-dessus) | 40 |
+| Organisation du code en fonctions | 20 |
+| Robustesse face aux saisies incorrectes | 10 |
+| Lisibilité et documentation | 10 |
+| Tests | 5 |
+| Présentation et explication du code | 15 |
+| **Total** | **100** |
+
+Les critères sont décrits au [chapitre 14](../../cours/14-projet-final.qmd). Ce barème est une proposition que l'enseignant peut adapter.
+
+## Extensions facultatives
+
+- Date de prêt et liste des retards, avec le module `datetime`.
+- File d'attente pour un livre très demandé.
+- Statistiques : livres les plus empruntés.

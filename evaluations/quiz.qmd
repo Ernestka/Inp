@@ -1,0 +1,110 @@
+---
+title: "Quiz courts"
+---
+
+Quatre quiz de 15 minutes, sur papier et sans ordinateur, notés sur 10. Ils vérifient surtout la **lecture** de code. Les réponses sont réservées à l'enseignant ; pour vous entraîner avec une correction immédiate, utilisez l'autoévaluation à la fin de chaque chapitre.
+
+## Quiz 1. Variables, entrées et sorties (chapitres 1 à 3)
+
+**1.** (2 points) Qu'affiche ce programme ?
+
+```python
+a = 7
+b = a
+a = a + 3
+print(a, b)
+```
+
+**2.** (2 points) Expliquez en une phrase la différence entre `x = 5` et `x == 5`.
+
+**3.** (2 points) Donnez la valeur et le type de : `9 / 3` ; `9 // 2` ; `9 % 2` ; `"9" + "2"`.
+
+**4.** (2 points) L'utilisateur tape 4. Ce programme devait afficher 8, mais affiche 44. Pourquoi ? Corrigez une seule ligne.
+
+```python
+n = input("Nombre : ")
+print(n * 2)
+```
+
+**5.** (2 points) Écrivez une instruction qui affiche `Prix : 1250.50 FC` à partir de `prix = 1250.5`.
+
+## Quiz 2. Conditions, boucles et structures (chapitres 4 à 6)
+
+**1.** (2 points) Pour quelles valeurs de `n` ce programme affiche-t-il `B` ?
+
+```python
+if n > 10:
+    print("A")
+elif n > 5:
+    print("B")
+else:
+    print("C")
+```
+
+**2.** (2 points) Qu'affiche ce programme ?
+
+```python
+s = 0
+for i in range(1, 8, 2):
+    s += i
+print(s)
+```
+
+**3.** (2 points) Cette boucle ne s'arrête jamais. Expliquez pourquoi et ajoutez la ligne manquante.
+
+```python
+litres = 50
+while litres > 0:
+    print(litres)
+```
+
+**4.** (2 points) Avec `L = [5, 8, 2, 9]`, donnez : `L[1]` ; `L[-1]` ; `L[:2]` ; `len(L)`.
+
+**5.** (2 points) Quelle structure choisir pour : (a) les prix des articles d'une boutique, à retrouver par nom ; (b) la date de fondation d'une école ; (c) les matricules présents, sans répétition ; (d) les températures de chaque jour du mois ? Justifiez en quelques mots.
+
+## Quiz 3. Fonctions, chaînes, fichiers et exceptions (chapitres 7 à 10)
+
+**1.** (2 points) Qu'affiche ce programme ? Expliquez la seconde ligne affichée.
+
+```python
+def f(x):
+    print(x * 2)
+
+r = f(3)
+print(r)
+```
+
+**2.** (2 points) Dans le code précédent, quel est le paramètre ? Quel est l'argument ?
+
+**3.** (2 points) Que valent `"Bukavu"[2:4]` et `" Oui ".strip().lower()` ?
+
+**4.** (2 points) Un programme ouvre `ventes.txt` avec le mode `"w"` pour ajouter une vente. Que se passe-t-il ? Que faut-il changer ?
+
+**5.** (2 points) Quel message s'affiche pour `texte = "12a"`, puis pour `texte = "0"` ?
+
+```python
+try:
+    print(100 / int(texte))
+except ValueError:
+    print("nombre incorrect")
+except ZeroDivisionError:
+    print("zéro interdit")
+```
+
+## Quiz 4. Algorithmique et complexité (chapitres 11 et 12)
+
+**1.** (3 points) Complétez le tableau de suivi pour `L = [4, 9, 6]`, puis dites ce que calcule l'algorithme.
+
+```text
+m ← L[0]
+POUR chaque v de L FAIRE
+  SI v > m ALORS m ← v FIN SI
+FIN POUR
+AFFICHER m
+```
+
+**2.** (2 points) Donnez l'état de `[7, 3, 5, 1]` après chacune des deux premières étapes du tri par sélection.
+
+**3.** (2 points) Donnez la complexité : (a) deux boucles sur n, l'une après l'autre ; (b) deux boucles sur n, imbriquées.
+
+**4.** (3 points) Proposez trois cas de test, dont deux cas limites, pour une fonction qui renvoie la plus petite valeur d'une liste. Justifiez chacun.

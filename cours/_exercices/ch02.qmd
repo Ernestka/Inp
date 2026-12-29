@@ -1,0 +1,79 @@
+::: {.exercice}
+#### Exercice 2.1. Fiche d'un étudiant [★]{.niveau}
+
+Créez des variables pour le nom, l'âge, la moyenne et l'inscription (vrai ou faux) d'un étudiant. Affichez chaque valeur et son type.
+
+[Fichier : `ch02/ex02_1.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.2. Convertir des dollars [★]{.niveau}
+
+Avec un taux d'exemple de 2 800 FC pour 1 USD, calculez en francs congolais la valeur de 45 USD. Utilisez deux variables pour les données et une pour le résultat.
+
+[Fichier : `ch02/ex02_2.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.3. Noms valides [★]{.niveau}
+
+Pour chaque nom, dites s'il est valide et pourquoi, puis vérifiez avec Python : `total1`, `1total`, `prix-unitaire`, `prix_unitaire`, `for`, `Moyenne`.
+
+[Fichier : `ch02/ex02_3.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.4. Suivre les valeurs [★]{.niveau}
+
+Complétez un tableau de suivi sur papier, puis vérifiez. Que valent `a` et `b` à la fin ?
+
+```python
+a = 10
+b = 3
+a = a + b
+b = a - b
+a = a - b
+```
+
+[Fichier : `ch02/ex02_4.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.5. Bus et passagers [★★]{.niveau}
+
+214 étudiants partent en excursion dans des bus de 30 places. Calculez le nombre de bus complètement remplis, le nombre d'étudiants dans le dernier bus et le nombre total de bus nécessaires (sans utiliser `if`).
+
+[Fichier : `ch02/ex02_5.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.6. Moyenne pondérée [★★]{.niveau}
+
+Notes : 12 en Mathématiques (coefficient 5), 15 en Python (coefficient 4), 11 en Anglais (coefficient 2). Calculez la moyenne pondérée, arrondie à deux décimales.
+
+[Fichier : `ch02/ex02_6.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.7. Vrai ou faux ? [★★]{.niveau}
+
+Avec `age = 20`, `inscrit = True` et `dette = 0`, prévoyez la valeur de : (a) `age > 18 and inscrit` ; (b) `not inscrit or dette > 0` ; (c) `age == 20 and not dette > 0` ; (d) `age < 18 or dette == 0 and inscrit`. Vérifiez ensuite.
+
+[Fichier : `ch02/ex02_7.py`]{.niveau}
+:::
+
+::: {.exercice}
+#### Exercice 2.8. Durée d'une vidéo [★★★]{.niveau}
+
+Une vidéo dure 7 384 secondes. Affichez sa durée en heures, minutes et secondes.
+
+[Fichier : `ch02/ex02_8.py`]{.niveau}
+:::
+
+::: {.defi}
+### Défi 2. Rendre la monnaie [★★★]{.niveau}
+
+Un vendeur doit rendre 3 700 FC. Calculez le nombre de billets de 1 000, 500, 200 et 100 FC à donner pour en utiliser le moins possible. Vérifiez avec 2 900 FC en ne changeant qu'une ligne.
+
+[Fichier : `ch02/ex02_9.py`]{.niveau}
+:::
