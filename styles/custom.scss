@@ -123,6 +123,5 @@ main svg .edgeLabel, main svg .edgeLabel p, main svg .edgeLabel span, main svg .
 .enseignant img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--c-bord); }
 .enseignant p:has(> img), .enseignant figure { margin: 0; }
 main .enseignant h2 { margin-top: 0; border-bottom: 0; padding-bottom: 0; margin-bottom: .2rem; }
-.enseignant .btn-cours { display: inline-block; margin-top: .4rem; }
 .enseignant .fonction { color: var(--c-doux); font-weight: 600; }
 @media (max-width: 767px) { .enseignant { grid-template-columns: 1fr; gap: 1.2rem; } .enseignant img { max-width: 260px; } }

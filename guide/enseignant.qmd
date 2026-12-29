@@ -1,5 +1,6 @@
 ---
 title: "Enseignant"
+email-obfuscation: javascript
 ---
 
 ::: {.enseignant}
@@ -10,17 +11,26 @@ title: "Enseignant"
 
 ## Ernest Katembo Muhasa {.unnumbered}
 
-[Assistant d'enseignement et de recherche, Université Catholique de Bukavu]{.fonction}
+[Assistant d'enseignement et de recherche à l'Université Catholique de Bukavu]{.fonction}
 
-Ernest Katembo Muhasa enseigne l'informatique à l'Université Catholique de Bukavu, où il est assistant depuis janvier 2025. Il y a obtenu sa licence en informatique avec distinction, avant de poursuivre un master en épidémiologie mathématique à AIMS Cameroun. Ses travaux portent sur l'apprentissage automatique, l'apprentissage profond et leurs applications à la santé en Afrique.
+Ernest Katembo Muhasa est informaticien, enseignant et chercheur, actuellement assistant d'enseignement et de recherche à l'Université Catholique de Bukavu, où il exerce depuis janvier 2025. Il est titulaire d'un diplôme de licence en sciences de l'informatique (Bac+5) et d'un master en sciences mathématiques obtenu à l'African Institute for Mathematical Sciences (AIMS) au Cameroun.
 
-Il a également encadré un cours d'introduction à la science des données pour des étudiants de master à l'Université de Gambie. Depuis mars 2025, il initie bénévolement des enfants à l'intelligence artificielle et à la robotique avec FabKids, à Bukavu.
+Ses intérêts de recherche se situent à l'intersection de l'intelligence artificielle, de l'apprentissage automatique, de l'apprentissage profond et de la modélisation mathématique, avec un intérêt particulier pour leurs applications dans les domaines de la santé publique, des sciences du climat et de la finance.
 
-[Profil GitHub](https://github.com/Ernestka){.btn-cours .btn-second}
+Depuis mars 2025, il s'investit également dans l'initiation des jeunes à l'intelligence artificielle et à la robotique à travers le programme FabKids, à Bukavu.
+
+:::
 
 :::
 
-:::
+## Contact
+
+| | |
+|:--|:--|
+| **UCB** | [katembo.muhasa@ucbukavu.ac.cd](mailto:katembo.muhasa@ucbukavu.ac.cd) |
+| **Gmail** | [ernestmuhasa@gmail.com](mailto:ernestmuhasa@gmail.com) |
+| **AIMS** | [ernest.muhasa@aims-cameroon.org](mailto:ernest.muhasa@aims-cameroon.org) |
+| **LinkedIn** | [Ernest Katembo Muhasa](https://www.linkedin.com/in/ernest-katembo-muhasa-a0bab0271/) |
 
 ## Poser une question
 
