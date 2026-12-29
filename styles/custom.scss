@@ -130,3 +130,9 @@ main .enseignant h2 { margin-top: 0; border-bottom: 0; padding-bottom: 0; margin
 .contacts li, .contacts li p { display: flex; align-items: center; gap: .75rem; margin-top: 0; }
 .contacts .bi { color: var(--c-titre); font-size: 1.25rem; line-height: 1; }
 .contacts a { overflow-wrap: anywhere; }
+
+/* Accueil : texte et illustration côte à côte */
+.accueil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 2rem; align-items: center; }
+.accueil p:has(> img) { margin: 0; }
+.accueil-image { width: 100%; height: auto; }
+@media (max-width: 991px) { .accueil { grid-template-columns: 1fr; gap: 0; } .accueil-image { max-width: 240px; } }

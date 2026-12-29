@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-label="Un petit python vert regarde par-dessus un ordinateur portable qui affiche un programme">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 170C62 92 96 58 128 62s40 44 58 72 62 8 66-30" stroke="#2f7d5b" stroke-width="30"/>
+    <path d="M84 170C62 92 96 58 128 62s40 44 58 72 62 8 66-30" stroke="#7cc29d" stroke-width="7" stroke-dasharray="1 19"/>
+  </g>
+  <path d="M226 74c0-26 16-40 38-40 26 0 46 14 46 33 0 20-20 31-46 31-22 0-38-6-38-24z" fill="#2f7d5b"/>
+  <circle cx="262" cy="58" r="10" fill="#fff"/><circle cx="265" cy="60" r="5" fill="#14284b"/><circle cx="267" cy="58" r="1.6" fill="#fff"/>
+  <path d="M276 82c9 3 19 1 27-5" fill="none" stroke="#14452f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M309 72h14m0 0l8-5m-8 5l8 5" fill="none" stroke="#c0453a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="118" width="276" height="172" rx="12" fill="#14284b" stroke="#8fa6cc" stroke-width="2"/>
+  <rect x="54" y="130" width="252" height="148" rx="5" fill="#0d1a33"/>
+  <g font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="14">
+    <text x="68" y="158" fill="#f3b34c">&gt;&gt;&gt; <tspan fill="#ffffff">print(</tspan><tspan fill="#9bd8b7">"Bonjour !"</tspan><tspan fill="#ffffff">)</tspan></text>
+    <text x="68" y="181" fill="#c8d5ec">Bonjour !</text>
+    <text x="68" y="209" fill="#f3b34c">&gt;&gt;&gt; <tspan fill="#ffffff">(14 + 16) / 2</tspan></text>
+    <text x="68" y="232" fill="#c8d5ec">15.0</text>
+    <text x="68" y="260" fill="#f3b34c">&gt;&gt;&gt;</text>
+  </g>
+  <rect x="102" y="248" width="9" height="15" fill="#ffffff"/>
+  <path d="M18 292h324l-10 17a10 10 0 0 1-9 5H37a10 10 0 0 1-9-5z" fill="#33496f" stroke="#8fa6cc" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="150" y="292" width="60" height="6" rx="3" fill="#14284b"/>
+</svg>

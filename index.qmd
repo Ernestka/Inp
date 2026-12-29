@@ -7,6 +7,8 @@ page-navigation: false
 
 ::: {.accueil}
 
+:::: {.accueil-texte}
+
 [Université Catholique de Bukavu · Bac 0 Informatique]{.institution}
 
 # Introduction à la programmation avec Python {.unlisted .unnumbered}
@@ -16,6 +18,10 @@ page-navigation: false
 ::: {.actions}
 [Commencer le chapitre 0](cours/00-presentation.qmd){.btn-cours} [Installer Python](installation.qmd){.btn-cours .btn-second}
 :::
+
+::::
+
+![](assets/illustration-accueil.svg){.accueil-image fig-alt="Illustration : un petit python regarde par-dessus un ordinateur portable qui affiche un programme." width=360 height=330}
 
 :::
 
