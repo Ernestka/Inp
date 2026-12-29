@@ -2,7 +2,7 @@
 
 Site de cours complet, en français, pour les étudiants de **Bac 0 Informatique** de l'**Université Catholique de Bukavu** (UCB), République démocratique du Congo.
 
-**Site :** <https://ernestka.github.io/intro-programmation-python-ucb/>
+**Site :** <https://ernestka.github.io/Inp/>
 
 ## Contenu
 
@@ -39,11 +39,11 @@ _outils/             simulation des saisies, archives, vérifications
 
 ## Publier sur GitHub Pages
 
-1. Créez sur GitHub un dépôt **public** et vide nommé `intro-programmation-python-ucb`.
+1. Créez sur GitHub un dépôt **public** et vide nommé `Inp`.
 2. Envoyez-y ce dossier :
 
    ```bash
-   git remote add origin https://github.com/Ernestka/intro-programmation-python-ucb.git
+   git remote add origin https://github.com/Ernestka/Inp.git
    git push -u origin main
    ```
 
@@ -52,7 +52,7 @@ _outils/             simulation des saisies, archives, vérifications
 
 Ensuite, chaque modification envoyée sur `main` met le site à jour. La publication est annulée si une vérification échoue.
 
-**Autre nom de dépôt ou de compte ?** Remplacez `Ernestka/intro-programmation-python-ucb` et `ernestka.github.io` dans `_quarto.yml`, `README.md`, `notebooks/`, et relancez la publication.
+**Autre nom de dépôt ou de compte ?** Remplacez `Ernestka/Inp` et `ernestka.github.io` dans `_quarto.yml`, `README.md`, `notebooks/`, et relancez la publication.
 
 ## Travailler sur son ordinateur (facultatif)
 

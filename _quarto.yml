@@ -24,7 +24,7 @@ lang: fr
 website:
   title: "Introduction à la programmation avec Python"
   description: "Cours d'introduction à la programmation, Bac 0 Informatique, Université Catholique de Bukavu."
-  site-url: https://ernestka.github.io/intro-programmation-python-ucb/
+  site-url: https://ernestka.github.io/Inp/
   favicon: assets/favicon.svg
   page-navigation: true
   back-to-top-navigation: true
