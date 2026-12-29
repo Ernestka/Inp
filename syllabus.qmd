@@ -8,7 +8,7 @@ title: "Plan détaillé du cours"
 |:--|:--|
 | **Intitulé** | Introduction à la programmation avec Python |
 | **Public** | Bac 0 Informatique, Université Catholique de Bukavu |
-| **Enseignant** | Ernest Katembo Muhasa |
+| **Enseignant** | [Ernest Katembo Muhasa](guide/enseignant.qmd) |
 | **Prérequis** | Utiliser un clavier, créer un dossier, enregistrer un fichier |
 | **Langage** | Python 3 |
 | **Volume proposé** | 15 semaines : environ 2 h de cours, 2 h de travaux pratiques et 3 h de travail personnel par semaine |

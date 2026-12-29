@@ -59,6 +59,8 @@ website:
         href: index.qmd
       - section: "À propos du cours"
         contents:
+          - text: "Enseignant"
+            href: guide/enseignant.qmd
           - text: "Plan détaillé du cours"
             href: syllabus.qmd
           - text: "Objectifs pédagogiques"

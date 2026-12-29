@@ -1,0 +1,27 @@
+---
+title: "Enseignant"
+---
+
+::: {.enseignant}
+
+![](../assets/ernest-katembo-muhasa.jpg){fig-alt="Portrait d'Ernest Katembo Muhasa, en costume bleu marine et cravate à motifs." width=640 height=800}
+
+::: {.enseignant-texte}
+
+## Ernest Katembo Muhasa {.unnumbered}
+
+[Assistant d'enseignement et de recherche, Université Catholique de Bukavu]{.fonction}
+
+Ernest Katembo Muhasa enseigne l'informatique à l'Université Catholique de Bukavu, où il est assistant depuis janvier 2025. Il y a obtenu sa licence en informatique avec distinction, avant de poursuivre un master en épidémiologie mathématique à AIMS Cameroun. Ses travaux portent sur l'apprentissage automatique, l'apprentissage profond et leurs applications à la santé en Afrique.
+
+Il a également encadré un cours d'introduction à la science des données pour des étudiants de master à l'Université de Gambie. Depuis mars 2025, il initie bénévolement des enfants à l'intelligence artificielle et à la robotique avec FabKids, à Bukavu.
+
+[Profil GitHub](https://github.com/Ernestka){.btn-cours .btn-second}
+
+:::
+
+:::
+
+## Poser une question
+
+Avant d'écrire, lisez la page [Demander de l'aide](aide.qmd) : elle explique comment formuler une question à laquelle on peut répondre rapidement. Les questions sur les exercices se posent de préférence pendant les travaux pratiques. Pour signaler une faute ou un lien cassé, utilisez le lien « Faire part d'un problème » présent sur chaque page.
